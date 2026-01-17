@@ -1,0 +1,87 @@
+<section class="services">
+  <div class="services-header">
+    <h2>Nuestros servicios</h2>
+    <p>
+      Ofrecemos soluciones tecnológicas diseñadas para fortalecer la
+      infraestructura y conectividad empresarial.
+    </p>
+  </div>
+
+  <div class="services-grid">
+    <article class="service-card">
+      <h3>Infraestructura de red</h3>
+      <p>
+        Diseño e implementación de redes robustas y seguras que soportan
+        entornos corporativos exigentes.
+      </p>
+    </article>
+
+    <article class="service-card">
+      <h3>Conectividad empresarial</h3>
+      <p>
+        Soluciones de comunicación confiables que garantizan estabilidad
+        y continuidad operativa.
+      </p>
+    </article>
+
+    <article class="service-card">
+      <h3>Soporte y mantenimiento</h3>
+      <p>
+        Asistencia técnica especializada para asegurar el rendimiento
+        óptimo de los sistemas tecnológicos.
+      </p>
+    </article>
+  </div>
+
+  <style>
+.services {
+  padding: 5.5rem 2rem;
+  background: var(--color-bg-section);
+}
+
+
+    .services-header {
+      max-width: 720px;
+      margin: 0 auto 3.5rem auto;
+      text-align: center;
+    }
+
+    .services-header h2 {
+      margin-bottom: 1rem;
+    }
+
+    .services-header p {
+      color: var(--color-text-muted);
+      line-height: 1.6;
+    }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2.5rem;
+    }
+
+    .service-card {
+      background: #ffffff;
+      padding: 2.75rem 2.25rem;
+      border: 1px solid var(--color-border);
+      border-radius: 8px;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+
+    .service-card h3 {
+      margin-bottom: 0.75rem;
+    }
+
+    .service-card p {
+      color: var(--color-text-muted);
+    }
+
+    .service-card:hover {
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06);
+      transform: translateY(-3px);
+    }
+  </style>
+</section>

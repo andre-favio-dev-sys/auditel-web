@@ -1,0 +1,46 @@
+:root {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1e40af;
+
+  --color-bg-main: #f8fafc;
+  --color-bg-section: #f1f5f9;
+
+  --color-text-main: #0f172a;
+  --color-text-muted: #475569;
+
+  --color-border: #e2e8f0;
+}
+
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    Roboto, Ubuntu, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text-main);
+  background-color: #ffffff;
+}
+
+a {
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+h1,
+h2,
+h3 {
+  line-height: 1.3;
+}
+
+main {
+  padding: 2rem;
+}
