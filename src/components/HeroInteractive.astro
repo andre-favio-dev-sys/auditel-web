@@ -1,0 +1,103 @@
+---
+// src/components/HeroInteractive.astro
+
+interface HeroTab {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  image: string;
+}
+
+interface Props {
+  tabs: HeroTab[];
+}
+
+const { tabs } = Astro.props;
+---
+
+<section class="sectors-hero">
+  {tabs.map((tab, index) => (
+    <div 
+      class={`sectors-hero-bg ${index === 0 ? 'active' : ''}`}
+      id={`bg-${tab.id}`}
+      style={`background-image: url('${tab.image}');`}
+    ></div>
+  ))}
+  
+  <div class="container">
+    <div class="sectors-hero-content">
+      <h1 class="sectors-hero-title" id="heroTitle">
+        {tabs[0].title}
+      </h1>
+      <p class="sectors-hero-subtitle" id="heroDescription">
+        {tabs[0].description}
+      </p>
+      
+      <div class="sectors-tabs">
+        {tabs.map((tab, index) => (
+          <button 
+            class={`sector-tab ${index === 0 ? 'active' : ''}`}
+            data-sector={tab.id}
+            data-title={tab.title}
+            data-description={tab.description}
+          >
+            <div class="sector-tab-title">{tab.title}</div>
+            <div class="sector-tab-subtitle">{tab.subtitle}</div>
+          </button>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll('.sector-tab');
+  const backgrounds = document.querySelectorAll('.sectors-hero-bg');
+  const heroTitle = document.getElementById('heroTitle');
+  const heroDescription = document.getElementById('heroDescription');
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const sectorId = tab.getAttribute('data-sector');
+      const title = tab.getAttribute('data-title');
+      const description = tab.getAttribute('data-description');
+
+      tabs.forEach(t => t.classList.remove('active'));
+      backgrounds.forEach(bg => bg.classList.remove('active'));
+
+      tab.classList.add('active');
+      const targetBg = document.getElementById(`bg-${sectorId}`);
+      if (targetBg) targetBg.classList.add('active');
+
+      if (heroTitle && heroDescription) {
+        heroTitle.style.opacity = '0';
+        heroDescription.style.opacity = '0';
+        
+        setTimeout(() => {
+          heroTitle.textContent = title || '';
+          heroDescription.textContent = description || '';
+          heroTitle.style.opacity = '1';
+          heroDescription.style.opacity = '1';
+        }, 150);
+      }
+    });
+  });
+</script>
+
+<style>
+  .sectors-hero-bg {
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.8s ease;
+  }
+
+  .sectors-hero-bg.active {
+    opacity: 1;
+  }
+
+  .sectors-hero-title,
+  .sectors-hero-subtitle {
+    transition: opacity 0.3s ease;
+  }
+</style>

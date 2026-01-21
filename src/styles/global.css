@@ -1,16 +1,18 @@
+/* ===============================
+   Reset y variables
+================================ */
 :root {
-  --color-primary: #2563eb;
-  --color-primary-dark: #1e40af;
-
-  --color-bg-main: #f8fafc;
-  --color-bg-section: #f1f5f9;
-
-  --color-text-main: #0f172a;
-  --color-text-muted: #475569;
-
-  --color-border: #e2e8f0;
+  --color-primary: #124191;
+  --color-secondary: #0066cc;
+  --color-accent: #00d4ff;
+  --color-dark: #1a1a2e;
+  --color-light: #f5f7fa;
+  --color-white: #ffffff;
+  --color-text: #2c3e50;
+  --color-text-light: #6c757d;
+  --font-primary: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
 
 * {
   margin: 0;
@@ -18,29 +20,516 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
-    Roboto, Ubuntu, sans-serif;
+  font-family: var(--font-primary);
+  color: var(--color-text);
   line-height: 1.6;
-  color: var(--color-text-main);
-  background-color: #ffffff;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
 }
 
 a {
-  color: var(--color-primary);
   text-decoration: none;
+  color: inherit;
+  transition: var(--transition);
 }
 
-a:hover {
-  text-decoration: underline;
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  transition: var(--transition);
 }
 
-h1,
-h2,
-h3 {
-  line-height: 1.3;
+/* ===============================
+   Utilidades generales
+================================ */
+.container {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 2rem;
 }
 
-main {
-  padding: 2rem;
+.section {
+  padding: 5rem 0;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.section-subtitle {
+  font-size: 1.125rem;
+  color: var(--color-text-light);
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+/* ===============================
+   SECTORES PAGE - Hero Interactivo
+================================ */
+.sectors-hero {
+  position: relative;
+  min-height: 600px;
+  margin-top: 80px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.sectors-hero-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  transition: opacity 0.8s ease-in-out;
+  z-index: 0;
+}
+
+.sectors-hero-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(18, 65, 145, 0.85), rgba(0, 102, 204, 0.75));
+}
+
+.sectors-hero-content {
+  position: relative;
+  z-index: 2;
+  color: white;
+  max-width: 700px;
+}
+
+.sectors-hero-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.sectors-hero-subtitle {
+  font-size: 1.25rem;
+  line-height: 1.6;
+  opacity: 0.95;
+  margin-bottom: 3rem;
+  font-weight: 300;
+}
+
+/* Tabs de sectores */
+.sectors-tabs {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+  margin-top: 3rem;
+}
+
+.sector-tab {
+  flex: 1;
+  min-width: 180px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-right: none;
+  padding: 1.5rem 1rem;
+  color: white;
+  text-align: center;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.sector-tab:last-child {
+  border-right: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.sector-tab:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.sector-tab.active {
+  background: rgba(255, 255, 255, 0.25);
+  border-bottom: 3px solid var(--color-accent);
+}
+
+.sector-tab-title {
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  opacity: 0.9;
+}
+
+.sector-tab-subtitle {
+  font-size: 0.9rem;
+  font-weight: 300;
+  opacity: 0.85;
+}
+
+/* ===============================
+   SECTORES - Stats Overview
+================================ */
+.sectors-stats {
+  background: white;
+  padding: 4rem 0;
+  margin-top: -3rem;
+  position: relative;
+  z-index: 3;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3rem;
+  text-align: center;
+}
+
+.stat-item {
+  padding: 1rem;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 800;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 0.5rem;
+}
+
+.stat-label {
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+}
+
+/* ===============================
+   SECTORES - Alternating Content
+================================ */
+.sector-detail {
+  padding: 5rem 0;
+}
+
+.sector-detail:nth-child(even) {
+  background: var(--color-light);
+}
+
+.sector-content-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.sector-content-grid.reverse {
+  direction: rtl;
+}
+
+.sector-content-grid.reverse > * {
+  direction: ltr;
+}
+
+.sector-text h2 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--color-dark);
+  margin-bottom: 1.5rem;
+}
+
+.sector-text p {
+  color: var(--color-text-light);
+  line-height: 1.8;
+  margin-bottom: 1.5rem;
+  font-size: 1.05rem;
+}
+
+.sector-features {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin: 2rem 0;
+}
+
+.sector-features li {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: var(--color-text);
+  font-size: 0.95rem;
+}
+
+.sector-features li::before {
+  content: '✓';
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  background: var(--color-primary);
+  color: white;
+  border-radius: 50%;
+  flex-shrink: 0;
+  font-weight: 700;
+  font-size: 0.75rem;
+}
+
+.sector-image {
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.sector-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  min-height: 400px;
+}
+
+.btn-sector {
+  display: inline-block;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  color: white;
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  margin-top: 1rem;
+  transition: var(--transition);
+}
+
+.btn-sector:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(18, 65, 145, 0.3);
+}
+
+/* ===============================
+   SECTORES - Carousel
+================================ */
+.sectors-carousel {
+  background: white;
+  padding: 5rem 0;
+}
+
+.carousel-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.carousel-container {
+  position: relative;
+  overflow: hidden;
+  padding: 0 3rem;
+}
+
+.carousel-track {
+  display: flex;
+  gap: 1.5rem;
+  transition: transform 0.5s ease;
+}
+
+.carousel-card {
+  min-width: 300px;
+  flex-shrink: 0;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.carousel-card-image {
+  height: 200px;
+  background-size: cover;
+  background-position: center;
+}
+
+.carousel-card-content {
+  padding: 1.5rem;
+}
+
+.carousel-card h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-dark);
+  margin-bottom: 0.75rem;
+}
+
+.carousel-card p {
+  color: var(--color-text-light);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.carousel-controls {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.carousel-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.carousel-btn:hover {
+  background: var(--color-secondary);
+  transform: scale(1.1);
+}
+
+.carousel-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+/* ===============================
+   SECTORES - CTA
+================================ */
+.sectors-cta {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+  padding: 5rem 0;
+  text-align: center;
+  color: white;
+}
+
+.sectors-cta h2 {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 1rem;
+}
+
+.sectors-cta p {
+  font-size: 1.25rem;
+  opacity: 0.95;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.btn-cta-white {
+  background: white;
+  color: var(--color-primary);
+  padding: 1rem 2.5rem;
+  border-radius: 50px;
+  font-weight: 600;
+  display: inline-block;
+  transition: var(--transition);
+}
+
+.btn-cta-white:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+/* ===============================
+   RESPONSIVE
+================================ */
+@media (max-width: 968px) {
+  .sectors-hero-title {
+    font-size: 2.5rem;
+  }
+
+  .sector-content-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .sector-content-grid.reverse {
+    direction: ltr;
+  }
+
+  .sectors-tabs {
+    flex-direction: column;
+  }
+
+  .sector-tab {
+    border-right: 1px solid rgba(255, 255, 255, 0.2);
+    border-bottom: none;
+  }
+
+  .sector-tab:last-child {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .carousel-container {
+    padding: 0 1rem;
+  }
+
+  .carousel-card {
+    min-width: 250px;
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding: 3rem 0;
+  }
+
+  .section-title {
+    font-size: 2rem;
+  }
+
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .sectors-hero {
+    min-height: 500px;
+  }
+
+  .sectors-hero-title {
+    font-size: 2rem;
+  }
+
+  .sectors-hero-subtitle {
+    font-size: 1.1rem;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+
+  .sector-text h2 {
+    font-size: 1.75rem;
+  }
+
+  .sectors-cta h2 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .carousel-card {
+    min-width: 200px;
+  }
 }

@@ -1,0 +1,61 @@
+---
+// src/pages/sectors.astro
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import HeroInteractive from '../components/HeroInteractive.astro';
+import StatsGrid from '../components/StatsGrid.astro';
+import ContentSection from '../components/ContentSection.astro';
+import Carousel from '../components/Carousel.astro';
+
+// Importar datos
+import { heroTabs } from '../data/heroTabs';
+import { sectorsStats } from '../data/stats';
+import { sectorDetailSections } from '../data/contentSections';
+import { sectorSolutions } from '../data/carouselItems';
+---
+
+<BaseLayout 
+  title="Sectores - Auditel"
+  description="Soluciones de conectividad empresarial especializadas por sector industrial. Infraestructura diseñada para las necesidades específicas de tu industria."
+>
+  <main>
+    <!-- HERO INTERACTIVO -->
+    <HeroInteractive tabs={heroTabs} />
+
+    <!-- STATS -->
+    <section class="sectors-stats">
+      <div class="container">
+        <StatsGrid stats={sectorsStats} />
+      </div>
+    </section>
+
+    <!-- SECCIONES DETALLADAS ALTERNADAS -->
+    {sectorDetailSections.map((section, index) => (
+      <ContentSection 
+        {...section}
+        reverse={index % 2 !== 0}
+        bgColor={index % 2 !== 0 ? 'light' : 'white'}
+      />
+    ))}
+
+    <!-- CARRUSEL -->
+    <Carousel 
+      title="Soluciones especializadas"
+      subtitle="Tecnologías y servicios diseñados para las demandas específicas de cada sector"
+      items={sectorSolutions}
+      id="sectors-carousel"
+    />
+
+    <!-- CTA -->
+    <section class="sectors-cta">
+      <div class="container">
+        <h2>¿Listo para transformar tu sector?</h2>
+        <p>
+          Analizamos las necesidades específicas de tu industria y diseñamos soluciones 
+          de conectividad que impulsan resultados medibles
+        </p>
+        <a href="/contact" class="btn-cta-white">Agendar consultoría estratégica</a>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
