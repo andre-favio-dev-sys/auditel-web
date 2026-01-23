@@ -13,48 +13,72 @@ jobs:
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      # 1. ANALISIS: Detecta si el repo es Node o Estático
+      # 1. ANALISIS INTELIGENTE: Busca el proyecto en raíz o subcarpetas
       - name: Analyze Repository
         id: analyze
         shell: bash
         run: |
-          if [ ! -f "package.json" ] && [ ! -f "index.html" ]; then
-            echo "HAS_FILES=false" >> $GITHUB_ENV
-            echo "NEEDS_NODE=false" >> $GITHUB_ENV
-          else
+          # Busca package.json (profundidad máx 2 niveles)
+          PKG_PATH=$(find . -maxdepth 2 -not -path '*/.*' -name "package.json" -print -quit)
+          
+          if [ -n "$PKG_PATH" ]; then
+            # Si encuentra Node/Astro (sea raíz o subcarpeta)
+            PROJECT_DIR=$(dirname "$PKG_PATH")
+            echo "Proyecto Node detectado en: $PROJECT_DIR"
+            echo "PROJECT_ROOT=$PROJECT_DIR" >> $GITHUB_ENV
             echo "HAS_FILES=true" >> $GITHUB_ENV
-            if [ -f "package.json" ]; then
-               echo "NEEDS_NODE=true" >> $GITHUB_ENV
+            echo "NEEDS_NODE=true" >> $GITHUB_ENV
+          else
+            # Si no encuentra Node, busca index.html
+            HTML_PATH=$(find . -maxdepth 2 -not -path '*/.*' -name "index.html" -print -quit)
+            if [ -n "$HTML_PATH" ]; then
+                PROJECT_DIR=$(dirname "$HTML_PATH")
+                echo "Sitio Estático detectado en: $PROJECT_DIR"
+                echo "PROJECT_ROOT=$PROJECT_DIR" >> $GITHUB_ENV
+                echo "HAS_FILES=true" >> $GITHUB_ENV
+                echo "NEEDS_NODE=false" >> $GITHUB_ENV
             else
-               echo "NEEDS_NODE=false" >> $GITHUB_ENV
+                echo "No se encontraron archivos válidos."
+                echo "HAS_FILES=false" >> $GITHUB_ENV
             fi
           fi
 
-      # 2. Setup Node (SIN CACHE para máxima compatibilidad)
+      # 2. Setup Node
       - name: Setup Node.js
         if: env.NEEDS_NODE == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # 3. Construcción Universal
+      # 3. Construcción Universal (Con arreglo para Tailwind)
       - name: Build Project
         if: env.HAS_FILES == 'true'
         shell: bash
         run: |
+            # Nos movemos a la carpeta detectada (sea raíz . o carpeta)
+            cd "${{ env.PROJECT_ROOT }}"
+
             if [ "${{ env.NEEDS_NODE }}" == "true" ]; then
               npm install
+              
+              # --- CORRECCIÓN TAILWIND ---
+              # Intenta instalarlo. Si ya existe o falla, continúa (|| true).
+              npm install @tailwindcss/vite --save-dev || true
+              # ---------------------------
+
               npm run build --if-present
               
+              # Definimos la ruta para rsync
               if [ -d "dist" ]; then
-                echo "WEB_SOURCE=dist/" >> $GITHUB_ENV
+                echo "WEB_SOURCE=${{ env.PROJECT_ROOT }}/dist/" >> $GITHUB_ENV
               elif [ -d "build" ]; then
-                 echo "WEB_SOURCE=build/" >> $GITHUB_ENV
+                 echo "WEB_SOURCE=${{ env.PROJECT_ROOT }}/build/" >> $GITHUB_ENV
               else
-                 echo "WEB_SOURCE=./" >> $GITHUB_ENV
+                 echo "WEB_SOURCE=${{ env.PROJECT_ROOT }}/" >> $GITHUB_ENV
               fi
             else
-              echo "WEB_SOURCE=./" >> $GITHUB_ENV
+              # Si es HTML estático
+              echo "WEB_SOURCE=${{ env.PROJECT_ROOT }}/" >> $GITHUB_ENV
             fi
 
       # 4. SSH Setup
@@ -74,6 +98,7 @@ jobs:
         run: |
           USER=$(echo "${{ secrets.DEPLOY_USER }}" | xargs)
           HOST=$(echo "${{ secrets.DEPLOY_HOST }}" | xargs)
+          
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" \
             --exclude '.git*' --exclude 'node_modules/' \
@@ -87,12 +112,14 @@ jobs:
           USER=$(echo "${{ secrets.DEPLOY_USER }}" | xargs)
           HOST=$(echo "${{ secrets.DEPLOY_HOST }}" | xargs)
           ssh -i ~/.ssh/id_ed25519 ${USER}@${HOST} "mkdir -p ~/Sitio"
+          
+          # Copia todo el repositorio tal cual
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" \
             --exclude '.git/' --exclude 'node_modules/' \
             ./ ${USER}@${HOST}:~/Sitio/
 
-      # 7. Permisos
+      # 7. Permisos (Original, sin sudo)
       - name: Fix Permissions
         if: env.HAS_FILES == 'true'
         shell: bash
