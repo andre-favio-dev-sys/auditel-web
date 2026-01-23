@@ -1,4 +1,4 @@
-name: Publicacion Automatica de Pagina Web
+name: Publicacion Automatica Universal
 
 on:
   push:
@@ -10,24 +10,16 @@ jobs:
     runs-on: [self-hosted, astro]
 
     steps:
-      # 0. LIMPIEZA FORZADA (ESTO ARREGLA TU ERROR EACCES)
-      # Borra la carpeta bloqueada antes de intentar bajar el código
-      - name: Force Cleanup Workspace
-        shell: bash
-        run: |
-          sudo rm -rf ./* || true
-          sudo rm -rf ./.??* || true
-
-      # 1. Checkout normal
       - name: Checkout repo
         uses: actions/checkout@v4
 
-      # 2. ANALISIS INTELIGENTE (Universal: Raíz o Subcarpeta)
-      - name: Analyze Repository
+      # 1. ANALISIS DE ESTRUCTURA
+      # Busca donde esta el proyecto (raiz o subcarpeta)
+      - name: Analyze Repository Structure
         id: analyze
         shell: bash
         run: |
-          # Busca package.json con profundidad máx 2 niveles
+          # Busca package.json con profundidad max 2
           PKG_PATH=$(find . -maxdepth 2 -not -path '*/.*' -name "package.json" -print -quit)
           
           if [ -n "$PKG_PATH" ]; then
@@ -39,42 +31,44 @@ jobs:
           else
             # Si no hay package.json, busca index.html
             HTML_PATH=$(find . -maxdepth 2 -not -path '*/.*' -name "index.html" -print -quit)
+            
             if [ -n "$HTML_PATH" ]; then
                 PROJECT_DIR=$(dirname "$HTML_PATH")
-                echo "Sitio Estático detectado en: $PROJECT_DIR"
+                echo "Sitio Estatico detectado en: $PROJECT_DIR"
                 echo "PROJECT_ROOT=$PROJECT_DIR" >> $GITHUB_ENV
                 echo "HAS_FILES=true" >> $GITHUB_ENV
                 echo "NEEDS_NODE=false" >> $GITHUB_ENV
             else
+                echo "No se encontraron archivos validos."
                 echo "HAS_FILES=false" >> $GITHUB_ENV
             fi
           fi
 
-      # 3. Setup Node
+      # 2. INSTALACION DE NODE
       - name: Setup Node.js
         if: env.NEEDS_NODE == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: '20'
 
-      # 4. Construcción Universal
+      # 3. CONSTRUCCION INTELIGENTE
       - name: Build Project
         if: env.HAS_FILES == 'true'
         shell: bash
         run: |
-            # Entramos a la carpeta detectada
+            # Entrar a la carpeta detectada
             cd "${{ env.PROJECT_ROOT }}"
+            echo "Directorio de trabajo: $(pwd)"
 
             if [ "${{ env.NEEDS_NODE }}" == "true" ]; then
               npm install
               
-              # --- FIX: Instala Tailwind si hace falta ---
+              # Instalar Tailwind fix si es necesario
               npm install @tailwindcss/vite --save-dev || true
-              # -------------------------------------------
 
               npm run build --if-present
               
-              # Usamos rutas absolutas para asegurar que rsync encuentre la carpeta
+              # Detectar carpeta de salida (dist o build)
               CURRENT_DIR=$(pwd)
               if [ -d "dist" ]; then
                 echo "WEB_SOURCE=$CURRENT_DIR/dist/" >> $GITHUB_ENV
@@ -84,11 +78,11 @@ jobs:
                  echo "WEB_SOURCE=$CURRENT_DIR/" >> $GITHUB_ENV
               fi
             else
-              # Estático
+              # Sitio estatico simple
               echo "WEB_SOURCE=$(pwd)/" >> $GITHUB_ENV
             fi
 
-      # 5. SSH Setup
+      # 4. CONFIGURACION SSH
       - name: Setup SSH
         if: env.HAS_FILES == 'true'
         shell: bash
@@ -98,37 +92,36 @@ jobs:
           chmod 600 ~/.ssh/id_ed25519
           ssh-keyscan -H "${{ secrets.DEPLOY_HOST }}" >> ~/.ssh/known_hosts
 
-      # 6. Despliegue a Producción
-      - name: 1. Deploy to Web
+      # 5. DESPLIEGUE WEB
+      - name: Deploy Web to Server
         if: env.HAS_FILES == 'true'
         shell: bash
         run: |
           USER=$(echo "${{ secrets.DEPLOY_USER }}" | xargs)
           HOST=$(echo "${{ secrets.DEPLOY_HOST }}" | xargs)
           
-          # Desplegamos usando la ruta calculada
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" \
             --exclude '.git*' --exclude 'node_modules/' \
             ${{ env.WEB_SOURCE }} ${USER}@${HOST}:/var/www/astro-site/
 
-      # 7. Backup de Código Fuente
-      - name: 2. Sync Source Code to Home
+      # 6. RESPALDO DE CODIGO
+      - name: Sync Source Code Backup
         if: env.HAS_FILES == 'true'
         shell: bash
         run: |
           USER=$(echo "${{ secrets.DEPLOY_USER }}" | xargs)
           HOST=$(echo "${{ secrets.DEPLOY_HOST }}" | xargs)
+          
           ssh -i ~/.ssh/id_ed25519 ${USER}@${HOST} "mkdir -p ~/Sitio"
           
-          # Hacemos backup desde la raíz del repo
           rsync -avz --delete \
             -e "ssh -i ~/.ssh/id_ed25519 -o StrictHostKeyChecking=no" \
             --exclude '.git/' --exclude 'node_modules/' \
             ./ ${USER}@${HOST}:~/Sitio/
 
-      # 8. Permisos (Tal cual lo pediste)
-      - name: Fix Permissions
+      # 7. AJUSTE DE PERMISOS
+      - name: Fix Permissions on Server
         if: env.HAS_FILES == 'true'
         shell: bash
         run: |
