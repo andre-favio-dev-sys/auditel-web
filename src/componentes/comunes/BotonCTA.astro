@@ -1,0 +1,52 @@
+---
+// src/componentes/comunes/BotonCTA.astro
+interface Props {
+  href: string;
+  texto: string;
+  variante?: 'primario' | 'secundario' | 'outline';
+  tamano?: 'sm' | 'md' | 'lg';
+  iconoDerecha?: boolean;
+}
+
+const { 
+  href, 
+  texto, 
+  variante = 'primario', 
+  tamano = 'md',
+  iconoDerecha = true 
+} = Astro.props;
+
+const clasesPorVariante = {
+  primario: 'bg-blue-600 text-white hover:bg-blue-700 shadow-lg hover:shadow-xl',
+  secundario: 'bg-gray-900 text-white hover:bg-gray-800',
+  outline: 'border-2 border-blue-600 text-blue-600 hover:bg-blue-50'
+};
+
+const clasesPorTamano = {
+  sm: 'px-4 py-2 text-sm',
+  md: 'px-6 py-3 text-base',
+  lg: 'px-8 py-4 text-lg'
+};
+---
+
+<a 
+  href={href}
+  class={`inline-flex items-center gap-2 font-medium rounded-lg transicion-suave ${clasesPorVariante[variante]} ${clasesPorTamano[tamano]}`}
+>
+  <span>{texto}</span>
+  {iconoDerecha && (
+    <svg 
+      class="w-5 h-5 group-hover:translate-x-1 transicion-suave" 
+      fill="none" 
+      stroke="currentColor" 
+      viewBox="0 0 24 24"
+    >
+      <path 
+        stroke-linecap="round" 
+        stroke-linejoin="round" 
+        stroke-width="2" 
+        d="M17 8l4 4m0 0l-4 4m4-4H3"
+      ></path>
+    </svg>
+  )}
+</a>

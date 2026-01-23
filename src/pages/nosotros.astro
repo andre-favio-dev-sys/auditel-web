@@ -1,0 +1,222 @@
+---
+// src/pages/nosotros.astro
+import LayoutInterno from '../layouts/LayoutInterno.astro';
+import BotonCTA from '../componentes/comunes/BotonCTA.astro';
+import SeccionLlamada from '../componentes/internos/SeccionLlamada.astro';
+---
+
+<LayoutInterno
+  titulo="Acerca de AUDITEL"
+  descripcion="Conoce más sobre nuestra misión, visión y compromiso con la transformación digital"
+  heroTitulo="Acerca de AUDITEL"
+  heroSubtitulo="Nuestra historia"
+  heroDescripcion="Conectando el mundo mediante innovación tecnológica y excelencia operativa"
+  heroImagen="/assets/hero-nosotros.jpg"
+>
+  <!-- Nuestra misión -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+        <div>
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">
+            Nuestra misión
+          </h2>
+          <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+            <p>
+              En AUDITEL, nuestra misión es clara: empoderar a organizaciones de todo el mundo con soluciones de conectividad que impulsen la transformación digital y la innovación sostenible.
+            </p>
+            <p>
+              Creemos que la conectividad confiable, segura y de alto rendimiento es fundamental para el progreso de la sociedad moderna. Por eso, nos dedicamos a desarrollar tecnologías que no solo satisfagan las necesidades actuales, sino que anticipen los desafíos del futuro.
+            </p>
+            <p>
+              Nuestro compromiso va más allá de la tecnología: buscamos crear valor real para nuestros clientes, contribuir al desarrollo sostenible y fomentar un ecosistema de innovación colaborativa.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <div class="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl">
+            <div 
+              class="absolute inset-0 bg-cover bg-center"
+              style="background-image: url('/assets/mision-auditel.jpg');"
+            ></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Valores corporativos -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">
+          Nuestros valores
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Los principios que guían cada decisión y acción en AUDITEL
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transicion-suave">
+          <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Innovación continua</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Buscamos constantemente nuevas formas de resolver problemas complejos y mejorar nuestras soluciones.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transicion-suave">
+          <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Colaboración</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Trabajamos junto a nuestros clientes, socios y comunidades para crear valor compartido.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transicion-suave">
+          <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-teal-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Integridad</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Actuamos con transparencia, honestidad y responsabilidad en todas nuestras operaciones.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transicion-suave">
+          <div class="w-16 h-16 bg-gradient-to-br from-orange-500 to-red-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Sostenibilidad</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Diseñamos soluciones que minimizan el impacto ambiental sin comprometer el rendimiento.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transicion-suave">
+          <div class="w-16 h-16 bg-gradient-to-br from-indigo-500 to-purple-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Excelencia</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Nos esforzamos por superar expectativas en cada proyecto, producto y servicio que entregamos.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transicion-suave">
+          <div class="w-16 h-16 bg-gradient-to-br from-cyan-500 to-blue-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Adaptabilidad</h3>
+          <p class="text-gray-600 leading-relaxed">
+            Evolucionamos constantemente para responder a las necesidades cambiantes del mercado.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Presencia global -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">
+          Presencia global
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Conectando al mundo desde múltiples continentes
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <div class="text-5xl font-bold texto-gradiente mb-3">150+</div>
+          <p class="text-gray-700 font-medium">Países atendidos</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-5xl font-bold texto-gradiente mb-3">25K+</div>
+          <p class="text-gray-700 font-medium">Empleados globales</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-5xl font-bold texto-gradiente mb-3">40+</div>
+          <p class="text-gray-700 font-medium">Oficinas mundiales</p>
+        </div>
+
+        <div class="text-center">
+          <div class="text-5xl font-bold texto-gradiente mb-3">5K+</div>
+          <p class="text-gray-700 font-medium">Clientes empresariales</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Compromiso con la sostenibilidad -->
+  <section class="py-20 fondo-gradiente">
+    <div class="contenedor">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12">
+          <h2 class="text-3xl font-bold text-gray-900 mb-6">
+            Compromiso con la sostenibilidad
+          </h2>
+          <p class="text-xl text-gray-600">
+            Construyendo un futuro digital más verde
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="bg-white rounded-xl p-6 text-center shadow-md">
+            <div class="text-4xl font-bold text-green-600 mb-2">-40%</div>
+            <p class="text-gray-700">Reducción de emisiones de carbono desde 2020</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 text-center shadow-md">
+            <div class="text-4xl font-bold text-green-600 mb-2">100%</div>
+            <p class="text-gray-700">Energía renovable en nuestras operaciones</p>
+          </div>
+
+          <div class="bg-white rounded-xl p-6 text-center shadow-md">
+            <div class="text-4xl font-bold text-green-600 mb-2">85%</div>
+            <p class="text-gray-700">Materiales reciclables en productos</p>
+          </div>
+        </div>
+
+        <div class="text-center mt-12">
+          <BotonCTA 
+            href="/nosotros/sostenibilidad"
+            texto="Conoce más sobre nuestras iniciativas"
+            variante="primario"
+            tamano="lg"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <SeccionLlamada 
+    titulo="Únete a nuestro equipo"
+    descripcion="Explora oportunidades de carrera en AUDITEL y sé parte de la transformación digital global"
+    textoBoton="Ver oportunidades"
+    enlaceBoton="/nosotros/carreras"
+  />
+</LayoutInterno>

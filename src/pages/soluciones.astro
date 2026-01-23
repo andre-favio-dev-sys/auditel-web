@@ -1,0 +1,204 @@
+---
+// src/pages/soluciones.astro
+import LayoutInterno from '../layouts/LayoutInterno.astro';
+import SeccionLlamada from '../componentes/internos/SeccionLlamada.astro';
+import { soluciones } from '../datos/soluciones';
+---
+
+<LayoutInterno
+  titulo="Soluciones"
+  descripcion="Portafolio completo de soluciones de conectividad para cada necesidad empresarial"
+  heroTitulo="Soluciones"
+  heroSubtitulo="Portafolio de productos"
+  heroDescripcion="Conectividad avanzada diseñada para impulsar la transformación digital de tu organización"
+  heroImagen="/assets/hero-soluciones.jpg"
+>
+  <!-- Introducción -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="max-w-4xl">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">
+          Soluciones integrales de conectividad
+        </h2>
+        
+        <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+          <p>
+            En un mundo donde la velocidad, seguridad y confiabilidad determinan el éxito empresarial, AUDITEL ofrece un portafolio completo de soluciones diseñadas para satisfacer las necesidades más exigentes.
+          </p>
+          
+          <p>
+            Desde redes de próxima generación hasta infraestructura de misión crítica, nuestras soluciones están construidas sobre arquitecturas abiertas que garantizan interoperabilidad, escalabilidad y eficiencia operativa.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Soluciones destacadas con alternancia -->
+  {soluciones.map((solucion, index) => {
+    const esImpar = index % 2 === 1;
+    const fondoColor = esImpar ? 'bg-gray-50' : 'bg-white';
+    
+    return (
+      <section class={`py-20 ${fondoColor}`}>
+        <div class="contenedor">
+          <div class={`grid grid-cols-1 lg:grid-cols-2 gap-12 items-center ${esImpar ? 'lg:flex-row-reverse' : ''}`}>
+            <div class={esImpar ? 'lg:order-2' : ''}>
+              <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+                <div 
+                  class="absolute inset-0 bg-cover bg-center"
+                  style={`background-image: url('${solucion.imagen}');`}
+                ></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-blue-900/40 to-transparent"></div>
+              </div>
+            </div>
+
+            <div class={esImpar ? 'lg:order-1' : ''}>
+              <h3 class="text-3xl font-bold text-gray-900 mb-4">
+                {solucion.titulo}
+              </h3>
+              
+              <p class="text-xl text-gray-600 mb-6 leading-relaxed">
+                {solucion.descripcionCorta}
+              </p>
+              
+              <p class="text-lg text-gray-700 mb-8 leading-relaxed">
+                {solucion.descripcionLarga}
+              </p>
+
+              <div class="space-y-3 mb-8">
+                {solucion.beneficios.map((beneficio) => (
+                  <div class="flex items-start gap-3">
+                    <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                    </svg>
+                    <span class="text-gray-700">{beneficio}</span>
+                  </div>
+                ))}
+              </div>
+
+              <a 
+                href={`/soluciones/${solucion.id}`}
+                class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transicion-suave group"
+              >
+                <span>Explorar solución</span>
+                <svg class="w-5 h-5 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <!-- Sección de características clave -->
+  <section class="py-20 bg-gradient-to-br from-blue-600 to-cyan-600">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-white mb-6">
+          ¿Por qué elegir AUDITEL?
+        </h2>
+        <p class="text-xl text-white/90 max-w-3xl mx-auto">
+          Características que nos diferencian en el mercado
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+          <div class="w-14 h-14 bg-white/20 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            Seguridad avanzada
+          </h3>
+          <p class="text-white/80 leading-relaxed">
+            Protección multicapa contra amenazas emergentes con tecnologías de última generación.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+          <div class="w-14 h-14 bg-white/20 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            Alto rendimiento
+          </h3>
+          <p class="text-white/80 leading-relaxed">
+            Velocidades ultrarrápidas y latencia mínima para aplicaciones críticas y de tiempo real.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+          <div class="w-14 h-14 bg-white/20 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            Arquitectura abierta
+          </h3>
+          <p class="text-white/80 leading-relaxed">
+            Basada en estándares industriales para máxima flexibilidad e interoperabilidad.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+          <div class="w-14 h-14 bg-white/20 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            Escalabilidad
+          </h3>
+          <p class="text-white/80 leading-relaxed">
+            Crece con tu negocio sin necesidad de reemplazar infraestructura existente.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+          <div class="w-14 h-14 bg-white/20 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            Automatización
+          </h3>
+          <p class="text-white/80 leading-relaxed">
+            Gestión inteligente que reduce complejidad operativa y costos de mantenimiento.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-8 border border-white/20">
+          <div class="w-14 h-14 bg-white/20 rounded-lg flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-xl font-bold text-white mb-3">
+            Sostenibilidad
+          </h3>
+          <p class="text-white/80 leading-relaxed">
+            Eficiencia energética sin comprometer rendimiento ni confiabilidad.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <SeccionLlamada 
+    titulo="Explora nuestras soluciones en detalle"
+    descripcion="Agenda una consulta con nuestros expertos para descubrir la solución perfecta para tu organización"
+    textoBoton="Solicitar demostración"
+    enlaceBoton="/contacto"
+    fondoGradiente={false}
+  />
+</LayoutInterno>

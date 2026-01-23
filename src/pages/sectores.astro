@@ -1,0 +1,206 @@
+---
+// src/pages/sectores.astro
+import LayoutInterno from '../layouts/LayoutInterno.astro';
+import GridCategorias from '../componentes/internos/GridCategorias.astro';
+import SeccionLlamada from '../componentes/internos/SeccionLlamada.astro';
+import { sectores } from '../datos/sectores';
+---
+
+<LayoutInterno
+  titulo="Sectores"
+  descripcion="Conectividad de alto desempeño crítica para realizar el potencial de la era de la IA"
+  heroTitulo="Sectores"
+  heroSubtitulo="Industrias"
+  heroDescripcion="Conectividad de alto desempeño crítica para realizar el potencial de la era de la IA"
+  heroImagen="/assets/hero-sectores.jpg"
+>
+  <!-- Introducción -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="max-w-5xl">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">
+          Sectores industriales
+        </h2>
+        
+        <div class="space-y-6 text-lg text-gray-700 leading-relaxed">
+          <p>
+            La conectividad confiable y de alto rendimiento es fundamental para aprovechar el potencial de la era digital. Desde energía hasta manufactura, desde centros de datos hasta logística, cada sector requiere infraestructura especializada que garantice continuidad operativa.
+          </p>
+          
+          <p>
+            En AUDITEL, comprendemos las necesidades únicas de cada industria. Nuestras soluciones están diseñadas para enfrentar los desafíos más exigentes, proporcionando redes robustas, seguras y escalables que impulsan la innovación y eficiencia.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Listado de categorías -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <div class="mb-12">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">
+          Empresas críticas de misión
+        </h3>
+        <p class="text-lg text-gray-600">
+          Sectores donde la continuidad y seguridad son absolutamente esenciales
+        </p>
+      </div>
+
+      <GridCategorias 
+        categorias={[
+          {
+            titulo: "Energía y recursos",
+            descripcion: "Infraestructura robusta para operaciones críticas en generación y distribución de energía.",
+            imagen: "/assets/sector-energia.jpg",
+            enlace: "/sectores/energia"
+          },
+          {
+            titulo: "Infraestructura IT empresarial",
+            descripcion: "Soluciones para centros de datos y redes corporativas de alto rendimiento.",
+            imagen: "/assets/sector-it.jpg",
+            enlace: "/sectores/infraestructura-ti"
+          },
+          {
+            titulo: "Manufactura",
+            descripcion: "Conectividad industrial para automatización y producción inteligente.",
+            imagen: "/assets/sector-manufactura.jpg",
+            enlace: "/sectores/manufactura"
+          }
+        ]}
+        columnas={3}
+      />
+    </div>
+  </section>
+
+  <!-- Proveedores de servicios -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="mb-12">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">
+          Proveedores de servicios
+        </h3>
+        <p class="text-lg text-gray-600">
+          Infraestructura para operadores y proveedores de telecomunicaciones
+        </p>
+      </div>
+
+      <GridCategorias 
+        categorias={[
+          {
+            titulo: "Operadores de cable",
+            descripcion: "Redes de fibra óptica y cable para servicios de banda ancha de alta velocidad.",
+            imagen: "/assets/sector-cable.jpg",
+            enlace: "/sectores/operadores-cable"
+          },
+          {
+            titulo: "Proveedores de telecomunicaciones",
+            descripcion: "Soluciones para redes móviles, fijas y convergentes de próxima generación.",
+            imagen: "/assets/sector-telco.jpg",
+            enlace: "/sectores/telecomunicaciones"
+          },
+          {
+            titulo: "Hosts neutros",
+            descripcion: "Infraestructura compartida para múltiples operadores y servicios.",
+            imagen: "/assets/sector-neutral.jpg",
+            enlace: "/sectores/neutral-host"
+          }
+        ]}
+        columnas={3}
+      />
+    </div>
+  </section>
+
+  <!-- Sector público -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <div class="mb-12">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">
+          Sector público
+        </h3>
+        <p class="text-lg text-gray-600">
+          Soluciones seguras para gobierno, defensa y educación
+        </p>
+      </div>
+
+      <GridCategorias 
+        categorias={[
+          {
+            titulo: "Defensa",
+            descripcion: "Redes ultra-seguras para comunicaciones militares y de seguridad nacional.",
+            imagen: "/assets/sector-defensa.jpg",
+            enlace: "/sectores/defensa"
+          },
+          {
+            titulo: "Gobierno federal",
+            descripcion: "Infraestructura confiable para servicios gubernamentales y ciudadanos.",
+            imagen: "/assets/sector-gobierno.jpg",
+            enlace: "/sectores/gobierno"
+          },
+          {
+            titulo: "Banda ancha pública",
+            descripcion: "Conectividad inclusiva para reducir la brecha digital.",
+            imagen: "/assets/sector-banda-ancha.jpg",
+            enlace: "/sectores/banda-ancha-publica"
+          },
+          {
+            titulo: "Seguridad pública",
+            descripcion: "Comunicaciones críticas para servicios de emergencia y respuesta rápida.",
+            imagen: "/assets/sector-seguridad.jpg",
+            enlace: "/sectores/seguridad-publica"
+          },
+          {
+            titulo: "Investigación y educación",
+            descripcion: "Redes avanzadas para instituciones académicas y centros de investigación.",
+            imagen: "/assets/sector-educacion.jpg",
+            enlace: "/sectores/educacion"
+          },
+          {
+            titulo: "Ciudades inteligentes",
+            descripcion: "Infraestructura IoT para gestión urbana eficiente y sostenible.",
+            imagen: "/assets/sector-smart-city.jpg",
+            enlace: "/sectores/ciudades-inteligentes"
+          }
+        ]}
+        columnas={3}
+      />
+    </div>
+  </section>
+
+  <!-- Otros sectores -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="mb-12">
+        <h3 class="text-2xl font-bold text-gray-900 mb-4">
+          Otros sectores especializados
+        </h3>
+      </div>
+
+      <GridCategorias 
+        categorias={[
+          {
+            titulo: "Estadios, arenas y entretenimiento",
+            descripcion: "Experiencias conectadas para grandes eventos y audiencias masivas.",
+            imagen: "/assets/sector-estadios.jpg",
+            enlace: "/sectores/entretenimiento"
+          },
+          {
+            titulo: "Transporte y logística",
+            descripcion: "Conectividad para movilidad inteligente y optimización de cadenas de suministro.",
+            imagen: "/assets/sector-transporte.jpg",
+            enlace: "/sectores/transporte"
+          }
+        ]}
+        columnas={2}
+      />
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <SeccionLlamada 
+    titulo="¿Listo para transformar tu sector?"
+    descripcion="Descubre cómo nuestras soluciones especializadas pueden impulsar tu industria"
+    textoBoton="Hablar con un experto"
+    enlaceBoton="/contacto"
+  />
+</LayoutInterno>

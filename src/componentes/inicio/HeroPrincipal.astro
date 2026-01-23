@@ -1,0 +1,41 @@
+---
+// src/componentes/inicio/HeroPrincipal.astro
+import BotonCTA from '../comunes/BotonCTA.astro';
+---
+
+<section class="relative h-[600px] lg:h-[700px] overflow-hidden">
+  <!-- Imagen de fondo con overlay -->
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-900/90 via-blue-800/80 to-transparent z-10"></div>
+  
+  <div 
+    class="absolute inset-0 bg-cover bg-center"
+    style="background-image: url('/assets/hero-tecnologia.jpg');"
+  ></div>
+
+  <!-- Contenido -->
+  <div class="relative z-20 h-full contenedor flex items-center">
+    <div class="max-w-3xl">
+      <h1 class="text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
+        AUDITEL en el Congreso Mundial de Tecnología 2026
+      </h1>
+      
+      <p class="text-xl lg:text-2xl text-blue-100 mb-8 leading-relaxed">
+        Impulsando la conectividad para la era de la inteligencia artificial
+      </p>
+
+      <BotonCTA 
+        href="/innovacion" 
+        texto="Explorar innovaciones"
+        variante="primario"
+        tamano="lg"
+      />
+    </div>
+  </div>
+
+  <!-- Indicador de scroll -->
+  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+    <svg class="w-6 h-6 text-white opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+    </svg>
+  </div>
+</section>

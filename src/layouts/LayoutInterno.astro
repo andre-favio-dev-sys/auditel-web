@@ -1,0 +1,34 @@
+---
+// src/layouts/LayoutInterno.astro
+import LayoutBase from './LayoutBase.astro';
+import HeroInterno from '../componentes/internos/HeroInterno.astro';
+
+interface Props {
+  titulo: string;
+  descripcion?: string;
+  heroTitulo: string;
+  heroSubtitulo?: string;
+  heroDescripcion?: string;
+  heroImagen?: string;
+}
+
+const { 
+  titulo, 
+  descripcion,
+  heroTitulo,
+  heroSubtitulo,
+  heroDescripcion,
+  heroImagen
+} = Astro.props;
+---
+
+<LayoutBase titulo={titulo} descripcion={descripcion}>
+  <HeroInterno 
+    titulo={heroTitulo}
+    subtitulo={heroSubtitulo}
+    descripcion={heroDescripcion}
+    imagenFondo={heroImagen}
+  />
+  
+  <slot />
+</LayoutBase>

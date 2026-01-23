@@ -1,0 +1,72 @@
+---
+// src/componentes/comunes/PiePagina.astro
+---
+
+<footer class="bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white">
+  <div class="contenedor py-16">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+      
+      <!-- Columna 1: Acerca de -->
+      <div>
+        <h3 class="text-xl font-bold mb-6">AUDITEL</h3>
+        <p class="text-gray-300 leading-relaxed">
+          Transformando la conectividad del futuro mediante soluciones innovadoras y arquitecturas abiertas.
+        </p>
+      </div>
+
+      <!-- Columna 2: Sectores -->
+      <div>
+        <h4 class="font-semibold text-lg mb-6">Sectores</h4>
+        <ul class="space-y-3">
+          <li><a href="/sectores/empresas-criticas" class="text-gray-300 hover:text-white transicion-suave">Empresas críticas</a></li>
+          <li><a href="/sectores/infraestructura-digital" class="text-gray-300 hover:text-white transicion-suave">Infraestructura digital</a></li>
+          <li><a href="/sectores/manufactura" class="text-gray-300 hover:text-white transicion-suave">Manufactura</a></li>
+          <li><a href="/sectores/transporte" class="text-gray-300 hover:text-white transicion-suave">Transporte</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 3: Soluciones -->
+      <div>
+        <h4 class="font-semibold text-lg mb-6">Soluciones</h4>
+        <ul class="space-y-3">
+          <li><a href="/soluciones/proveedores-servicios" class="text-gray-300 hover:text-white transicion-suave">Proveedores de servicios</a></li>
+          <li><a href="/soluciones/telecomunicaciones" class="text-gray-300 hover:text-white transicion-suave">Telecomunicaciones</a></li>
+          <li><a href="/soluciones/sector-publico" class="text-gray-300 hover:text-white transicion-suave">Sector público</a></li>
+          <li><a href="/soluciones/ciudades-inteligentes" class="text-gray-300 hover:text-white transicion-suave">Ciudades inteligentes</a></li>
+        </ul>
+      </div>
+
+      <!-- Columna 4: Empresa -->
+      <div>
+        <h4 class="font-semibold text-lg mb-6">Empresa</h4>
+        <ul class="space-y-3">
+          <li><a href="/nosotros" class="text-gray-300 hover:text-white transicion-suave">Quiénes somos</a></li>
+          <li><a href="/nosotros/carreras" class="text-gray-300 hover:text-white transicion-suave">Carreras</a></li>
+          <li><a href="/nosotros/sostenibilidad" class="text-gray-300 hover:text-white transicion-suave">Sostenibilidad</a></li>
+          <li><a href="/contacto" class="text-gray-300 hover:text-white transicion-suave">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Línea divisoria -->
+    <div class="border-t border-gray-700 mt-12 pt-8">
+      <div class="flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+        <p class="text-gray-400 text-sm">
+          © 2026 AUDITEL. Todos los derechos reservados.
+        </p>
+        
+        <div class="flex space-x-6">
+          <a href="/privacidad" class="text-gray-400 hover:text-white text-sm transicion-suave">
+            Privacidad
+          </a>
+          <a href="/terminos" class="text-gray-400 hover:text-white text-sm transicion-suave">
+            Términos de uso
+          </a>
+          <a href="/cookies" class="text-gray-400 hover:text-white text-sm transicion-suave">
+            Cookies
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>

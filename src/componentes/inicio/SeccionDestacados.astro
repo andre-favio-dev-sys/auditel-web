@@ -1,0 +1,33 @@
+---
+// src/componentes/inicio/SeccionDestacados.astro
+import { temasDestacados } from '../../datos/soluciones';
+---
+
+<section class="bg-gradient-to-br from-cyan-600 via-blue-600 to-blue-700 py-20">
+  <div class="contenedor">
+    <h2 class="text-3xl lg:text-4xl font-bold text-white mb-12 text-center">
+      Temas destacados
+    </h2>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      {temasDestacados.map((tema) => (
+        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transicion-suave border border-white/20">
+          <h3 class="text-xl font-bold text-white mb-3 tracking-wide">
+            {tema.titulo}
+          </h3>
+          
+          <p class="text-blue-100 mb-6 leading-relaxed">
+            {tema.descripcion}
+          </p>
+
+          <button class="inline-flex items-center text-white font-medium hover:gap-3 transicion-suave">
+            <span>{tema.ctaTexto}</span>
+            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </button>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

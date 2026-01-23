@@ -1,308 +1,173 @@
 ---
 // src/pages/index.astro
-
-import BaseLayout from '../layouts/BaseLayout.astro';
-import HeroInteractive from '../components/HeroInteractive.astro';
-import StatsGrid from '../components/StatsGrid.astro';
-import ContentSection from '../components/ContentSection.astro';
-import Carousel from '../components/Carousel.astro';
-
-// Importar datos
-import { heroTabs } from '../data/heroTabs';
-import { homeStats } from '../data/stats';
-import { homeContentSections } from '../data/contentSections';
-import { homeSolutions } from '../data/carouselItems';
+import LayoutBase from '../layouts/LayoutBase.astro';
+import HeroPrincipal from '../componentes/inicio/HeroPrincipal.astro';
+import SeccionDestacados from '../componentes/inicio/SeccionDestacados.astro';
+import SeccionTransformacion from '../componentes/inicio/SeccionTransformacion.astro';
+import TarjetaServicio from '../componentes/inicio/TarjetaServicio.astro';
+import BotonCTA from '../componentes/comunes/BotonCTA.astro';
 ---
 
-<BaseLayout 
-  title="Auditel - Soluciones Tecnológicas Empresariales"
-  description="Transformamos negocios con conectividad avanzada, ciberseguridad robusta y soporte técnico 24/7. Tu aliado estratégico en transformación digital."
+<LayoutBase 
+  titulo="Inicio" 
+  descripcion="AUDITEL - Soluciones innovadoras de conectividad para la transformación digital empresarial"
 >
-  <main>
-    <!-- HERO INTERACTIVO -->
-    <HeroInteractive tabs={heroTabs} />
+  <!-- Hero Principal -->
+  <HeroPrincipal />
 
-    <!-- STATS -->
-    <section class="sectors-stats">
-      <div class="container">
-        <StatsGrid stats={homeStats} />
-      </div>
-    </section>
-
-    <!-- SECCIONES ALTERNADAS -->
-    {homeContentSections.map((section, index) => (
-      <ContentSection 
-        {...section}
-        reverse={index % 2 !== 0}
-        bgColor={index % 2 !== 0 ? 'light' : 'white'}
-      />
-    ))}
-
-    <!-- CARRUSEL DE SOLUCIONES -->
-    <Carousel 
-      title="Soluciones tecnológicas"
-      subtitle="Tecnologías de vanguardia para impulsar la eficiencia de tu organización"
-      items={homeSolutions}
-      id="home-carousel"
-    />
-
-    <!-- NOSOTROS -->
-    <section class="about-section section" id="nosotros">
-      <div class="container">
-        <div class="about-grid">
-          <div class="about-content">
-            <h2 class="about-title">Impulsando la transformación digital empresarial</h2>
-            <p class="about-text">
-              Somos especialistas en desarrollar ecosistemas tecnológicos que potencian 
-              la productividad y competitividad de organizaciones de todos los tamaños. Con más de 
-              una década de experiencia, nos hemos consolidado como aliados estratégicos 
-              en la evolución digital corporativa.
-            </p>
-            <p class="about-text">
-              Nuestro enfoque combina innovación tecnológica con un profundo entendimiento de los 
-              desafíos operativos del mundo empresarial. Cada solución que implementamos está diseñada 
-              para generar valor medible y sostenible en el tiempo.
-            </p>
-            
-            <div class="about-values">
-              <div class="value-item">
-                <div class="value-icon">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                    <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-                <div class="value-content">
-                  <h3>Excelencia técnica</h3>
-                  <p>Certificaciones internacionales y actualización constante</p>
-                </div>
-              </div>
-              
-              <div class="value-item">
-                <div class="value-icon">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                    <path d="M12 8V12L15 15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-                <div class="value-content">
-                  <h3>Compromiso total</h3>
-                  <p>Disponibilidad permanente para tu continuidad operativa</p>
-                </div>
-              </div>
-              
-              <div class="value-item">
-                <div class="value-icon">
-                  <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
-                    <path d="M13 10V3L4 14H11V21L20 10H13Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </div>
-                <div class="value-content">
-                  <h3>Innovación continua</h3>
-                  <p>Tecnologías emergentes para mantenerte a la vanguardia</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          
-          <div class="about-visual">
-            <div class="visual-card card-1">
-              <div class="card-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M17 21V19C17 17.9391 16.5786 16.9217 15.8284 16.1716C15.0783 15.4214 14.0609 15 13 15H5C3.93913 15 2.92172 15.4214 2.17157 16.1716C1.42143 16.9217 1 17.9391 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M9 11C11.2091 11 13 9.20914 13 7C13 4.79086 11.2091 3 9 3C6.79086 3 5 4.79086 5 7C5 9.20914 6.79086 11 9 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M23 21V19C22.9993 18.1137 22.7044 17.2528 22.1614 16.5523C21.6184 15.8519 20.8581 15.3516 20 15.13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                  <path d="M16 3.13C16.8604 3.35031 17.623 3.85071 18.1676 4.55232C18.7122 5.25392 19.0078 6.11683 19.0078 7.005C19.0078 7.89318 18.7122 8.75608 18.1676 9.45769C17.623 10.1593 16.8604 10.6597 16 10.88" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <h4>Equipo Experto</h4>
-              <p>Profesionales certificados</p>
-            </div>
-            
-            <div class="visual-card card-2">
-              <div class="card-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M9 12L11 14L15 10M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <h4>Calidad Garantizada</h4>
-              <p>SLA's verificables</p>
-            </div>
-            
-            <div class="visual-card card-3">
-              <div class="card-icon">
-                <svg width="48" height="48" viewBox="0 0 24 24" fill="none">
-                  <path d="M13 7H21M13 12H21M13 17H21M3 7L4 8L7 5M3 12L4 13L7 10M3 17L4 18L7 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <h4>Soluciones Integrales</h4>
-              <p>Todo en un solo lugar</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA FINAL -->
-    <section class="sectors-cta">
-      <div class="container">
-        <h2>¿Listo para transformar tu infraestructura tecnológica?</h2>
-        <p>
-          Agenda una consultoría técnica gratuita con nuestros especialistas y descubre 
-          cómo podemos impulsar el crecimiento de tu organización
+  <!-- Introducción -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
+          Ofreciendo rendimiento confiable con arquitecturas verdaderamente abiertas
+        </h2>
+        <p class="text-xl text-gray-600 leading-relaxed mb-4">
+          Conectamos redes con rendimiento superior y seguridad sólida, diseñadas para garantizar continuidad operativa.
         </p>
-        <a href="/contact" class="btn-cta-white">Solicitar consultoría gratuita</a>
+        <p class="text-xl text-gray-600 leading-relaxed">
+          Ofrecemos soluciones basadas en estándares abiertos para integrarse con infraestructura existente y automatización, reduciendo complejidad operativa mientras creamos mayor valor.
+        </p>
       </div>
-    </section>
-  </main>
-</BaseLayout>
+    </div>
+  </section>
 
-<style>
-  /* About section */
-  .about-section {
-    background: white;
-  }
+  <!-- Sección de Temas Destacados -->
+  <SeccionDestacados />
 
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 5rem;
-    align-items: center;
-  }
+  <!-- Explorar Áreas de Solución -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
+          Explora nuestras áreas de solución
+        </h2>
+        <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
+          En AUDITEL, somos líderes globales en soluciones de conectividad, ofreciendo un portafolio integral de productos y servicios diseñados para ayudar a empresas y organizaciones a conectar, comunicar e innovar en un mundo digital en constante evolución, empoderándolas para alcanzar su máximo potencial.
+        </p>
+      </div>
 
-  .about-title {
-    font-size: 2.5rem;
-    font-weight: 700;
-    color: var(--color-dark);
-    margin-bottom: 1.5rem;
-    line-height: 1.3;
-    text-align: left;
-  }
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <TarjetaServicio 
+          titulo="Proveedores de nube e IA"
+          descripcion="Infraestructura rápida con conectividad avanzada y compatibilidad con IP."
+          enlace="/soluciones/proveedores-nube"
+          imagen="/assets/servicio-nube.jpg"
+        />
 
-  .about-text {
-    color: var(--color-text-light);
-    font-size: 1.05rem;
-    line-height: 1.8;
-    margin-bottom: 1.5rem;
-  }
+        <TarjetaServicio 
+          titulo="Proveedores de telecomunicaciones"
+          descripcion="Redes habilitadas para ofrecer conectividad de alto rendimiento y segura."
+          enlace="/soluciones/telecomunicaciones"
+          imagen="/assets/servicio-telco.jpg"
+        />
 
-  .about-values {
-    display: flex;
-    flex-direction: column;
-    gap: 1.5rem;
-    margin-top: 2.5rem;
-  }
+        <TarjetaServicio 
+          titulo="Empresas de misión crítica"
+          descripcion="Seguridad operativa con conectividad ultra-confiable de alto desempeño."
+          enlace="/sectores/empresas-criticas"
+          imagen="/assets/servicio-critico.jpg"
+        />
+      </div>
+    </div>
+  </section>
 
-  .value-item {
-    display: flex;
-    gap: 1.25rem;
-    align-items: flex-start;
-  }
+  <!-- Sección de Transformación -->
+  <SeccionTransformacion />
 
-  .value-icon {
-    background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
-    color: white;
-    width: 56px;
-    height: 56px;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
+  <!-- Banner final con gradiente -->
+  <section class="relative py-32 overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-600"></div>
+    
+    <div class="relative z-10 contenedor text-center">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-8">
+          Transformando el futuro de la conectividad y más allá
+        </h2>
+        
+        <p class="text-xl text-white/90 mb-12">
+          Descubre cómo nuestras soluciones están dando forma al futuro
+        </p>
 
-  .value-content h3 {
-    font-size: 1.125rem;
-    font-weight: 600;
-    color: var(--color-dark);
-    margin-bottom: 0.25rem;
-  }
+        <BotonCTA 
+          href="/innovacion" 
+          texto="Conoce más sobre AUDITEL Labs"
+          variante="secundario"
+          tamano="lg"
+        />
+      </div>
+    </div>
 
-  .value-content p {
-    color: var(--color-text-light);
-    font-size: 0.95rem;
-  }
+    <!-- Decoración geométrica -->
+    <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-300/10 rounded-full blur-3xl"></div>
+  </section>
 
-  .about-visual {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.5rem;
-  }
+  <!-- Últimas novedades -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-12 text-center">
+        Explora lo último de AUDITEL
+      </h2>
 
-  .visual-card {
-    background: white;
-    padding: 2rem;
-    border-radius: 16px;
-    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
-    transition: var(--transition);
-  }
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <article class="group">
+          <div class="relative h-56 rounded-xl overflow-hidden mb-4">
+            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-700" 
+                 style="background-image: url('/assets/noticia-1.jpg');"></div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transicion-suave">
+            Avances en tecnología cuántica para comunicaciones
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Exploramos cómo la computación cuántica está revolucionando la seguridad en redes.
+          </p>
+          <a href="/noticias/tecnologia-cuantica" class="text-blue-600 font-medium hover:gap-2 inline-flex items-center group">
+            Leer más
+            <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+        </article>
 
-  .visual-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.12);
-  }
+        <article class="group">
+          <div class="relative h-56 rounded-xl overflow-hidden mb-4">
+            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-700" 
+                 style="background-image: url('/assets/noticia-2.jpg');"></div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transicion-suave">
+            Alianzas estratégicas para ciudades inteligentes
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Nuevas colaboraciones que impulsan la infraestructura urbana del futuro.
+          </p>
+          <a href="/noticias/ciudades-inteligentes" class="text-blue-600 font-medium hover:gap-2 inline-flex items-center group">
+            Leer más
+            <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+        </article>
 
-  .card-1 {
-    grid-column: 1 / 2;
-  }
-
-  .card-2 {
-    grid-column: 2 / 3;
-    margin-top: 2rem;
-  }
-
-  .card-3 {
-    grid-column: 1 / 3;
-  }
-
-  .card-icon {
-    background: linear-gradient(135deg, rgba(18, 65, 145, 0.1), rgba(0, 102, 204, 0.1));
-    color: var(--color-primary);
-    width: 72px;
-    height: 72px;
-    border-radius: 16px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 1.25rem;
-  }
-
-  .visual-card h4 {
-    font-size: 1.25rem;
-    font-weight: 600;
-    color: var(--color-dark);
-    margin-bottom: 0.5rem;
-  }
-
-  .visual-card p {
-    color: var(--color-text-light);
-    font-size: 0.95rem;
-  }
-
-  @media (max-width: 968px) {
-    .about-grid {
-      grid-template-columns: 1fr;
-      gap: 3rem;
-    }
-
-    .about-title {
-      font-size: 2rem;
-      text-align: center;
-    }
-
-    .about-visual {
-      order: -1;
-    }
-  }
-
-  @media (max-width: 600px) {
-    .about-visual {
-      grid-template-columns: 1fr;
-    }
-
-    .card-1,
-    .card-2,
-    .card-3 {
-      grid-column: 1;
-      margin-top: 0;
-    }
-  }
-</style>
+        <article class="group">
+          <div class="relative h-56 rounded-xl overflow-hidden mb-4">
+            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-700" 
+                 style="background-image: url('/assets/noticia-3.jpg');"></div>
+          </div>
+          <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transicion-suave">
+            Sostenibilidad en infraestructura tecnológica
+          </h3>
+          <p class="text-gray-600 mb-4">
+            Nuestro compromiso con soluciones energéticamente eficientes.
+          </p>
+          <a href="/noticias/sostenibilidad" class="text-blue-600 font-medium hover:gap-2 inline-flex items-center group">
+            Leer más
+            <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+            </svg>
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+</LayoutBase>

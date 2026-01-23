@@ -1,0 +1,284 @@
+---
+// src/pages/innovacion.astro
+import LayoutInterno from '../layouts/LayoutInterno.astro';
+import BotonCTA from '../componentes/comunes/BotonCTA.astro';
+import SeccionLlamada from '../componentes/internos/SeccionLlamada.astro';
+---
+
+<LayoutInterno
+  titulo="Innovación e Investigación"
+  descripcion="Dando forma al futuro de la conectividad mediante investigación de vanguardia"
+  heroTitulo="Innovación e Investigación"
+  heroSubtitulo="AUDITEL Labs"
+  heroDescripcion="Explorando las fronteras de la tecnología para construir el futuro de las comunicaciones"
+  heroImagen="/assets/hero-innovacion.jpg"
+>
+  <!-- Introducción -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
+          Investigación que transforma industrias
+        </h2>
+        
+        <p class="text-xl text-gray-600 leading-relaxed mb-8">
+          En AUDITEL Labs, estamos comprometidos con la innovación continua. Nuestros equipos de investigación trabajan en las tecnologías emergentes que definirán el futuro de la conectividad global.
+        </p>
+
+        <p class="text-lg text-gray-700 leading-relaxed">
+          Desde computación cuántica hasta redes inteligentes impulsadas por IA, exploramos las posibilidades que transformarán la forma en que el mundo se conecta, comunica y colabora.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Áreas de investigación -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Áreas de investigación activa
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Tecnologías cuánticas -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transicion-suave">
+          <div class="relative h-64">
+            <div 
+              class="absolute inset-0 bg-cover bg-center"
+              style="background-image: url('/assets/innovacion-cuantica.jpg');"
+            ></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-6 left-6">
+              <span class="inline-block px-4 py-1 bg-cyan-500 text-white text-sm font-semibold rounded-full mb-2">
+                Física Cuántica
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">
+              Tecnologías cuánticas
+            </h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              Explorando cómo la mecánica cuántica puede revolucionar la seguridad de las comunicaciones y el procesamiento de datos. Nuestras investigaciones abarcan criptografía cuántica, computación cuántica y redes cuánticas distribuidas.
+            </p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Distribución de claves cuánticas (QKD)</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Algoritmos resistentes a ataques cuánticos</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Entrelazamiento cuántico para comunicaciones</span>
+              </li>
+            </ul>
+            <BotonCTA 
+              href="/innovacion/tecnologias-cuanticas"
+              texto="Explorar investigación"
+              variante="outline"
+            />
+          </div>
+        </article>
+
+        <!-- Redes impulsadas por IA -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transicion-suave">
+          <div class="relative h-64">
+            <div 
+              class="absolute inset-0 bg-cover bg-center"
+              style="background-image: url('/assets/innovacion-ia.jpg');"
+            ></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-6 left-6">
+              <span class="inline-block px-4 py-1 bg-purple-500 text-white text-sm font-semibold rounded-full mb-2">
+                Inteligencia Artificial
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">
+              Redes impulsadas por IA
+            </h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              Desarrollando redes inteligentes que aprenden, se adaptan y optimizan automáticamente. Nuestras soluciones de IA permiten predicción de fallos, optimización de tráfico y autoconfiguración de redes complejas.
+            </p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Aprendizaje automático para optimización</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Predicción y prevención de fallos</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Auto-healing y resiliencia inteligente</span>
+              </li>
+            </ul>
+            <BotonCTA 
+              href="/innovacion/redes-ia"
+              texto="Explorar investigación"
+              variante="outline"
+            />
+          </div>
+        </article>
+
+        <!-- 6G y más allá -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transicion-suave">
+          <div class="relative h-64">
+            <div 
+              class="absolute inset-0 bg-cover bg-center"
+              style="background-image: url('/assets/innovacion-6g.jpg');"
+            ></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-6 left-6">
+              <span class="inline-block px-4 py-1 bg-blue-500 text-white text-sm font-semibold rounded-full mb-2">
+                Próxima Generación
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">
+              El camino hacia 6G
+            </h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              Preparando el terreno para la próxima evolución de las redes inalámbricas. Investigamos tecnologías que permitirán velocidades terabit, latencia sub-milisegundo y conectividad ubicua para miles de millones de dispositivos.
+            </p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Comunicaciones terahertz</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Superficies inteligentes reconfigurables</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Integración de sensores y comunicación</span>
+              </li>
+            </ul>
+            <BotonCTA 
+              href="/innovacion/camino-6g"
+              texto="Explorar investigación"
+              variante="outline"
+            />
+          </div>
+        </article>
+
+        <!-- Automatización de redes -->
+        <article class="bg-white rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transicion-suave">
+          <div class="relative h-64">
+            <div 
+              class="absolute inset-0 bg-cover bg-center"
+              style="background-image: url('/assets/innovacion-automatizacion.jpg');"
+            ></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+            <div class="absolute bottom-6 left-6">
+              <span class="inline-block px-4 py-1 bg-green-500 text-white text-sm font-semibold rounded-full mb-2">
+                Automatización
+              </span>
+            </div>
+          </div>
+          
+          <div class="p-8">
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">
+              Automatización avanzada
+            </h3>
+            <p class="text-gray-600 mb-6 leading-relaxed">
+              Simplificando la gestión de redes complejas mediante automatización inteligente. Desarrollamos sistemas que reducen dramáticamente el tiempo de despliegue y la intervención manual, mejorando eficiencia y confiabilidad.
+            </p>
+            <ul class="space-y-3 mb-6">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Orquestación de servicios</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Gestión de ciclo de vida automatizada</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Zero-touch provisioning</span>
+              </li>
+            </ul>
+            <BotonCTA 
+              href="/innovacion/automatizacion"
+              texto="Explorar investigación"
+              variante="outline"
+            />
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publicaciones y colaboraciones -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-6">
+          Compartiendo conocimiento
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Colaboramos con instituciones académicas, organizaciones de estándares y la comunidad científica global
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div class="text-center p-8 bg-gray-50 rounded-xl">
+          <div class="text-5xl font-bold texto-gradiente mb-4">250+</div>
+          <p class="text-gray-700 font-medium">Publicaciones científicas</p>
+        </div>
+
+        <div class="text-center p-8 bg-gray-50 rounded-xl">
+          <div class="text-5xl font-bold texto-gradiente mb-4">40+</div>
+          <p class="text-gray-700 font-medium">Universidades colaboradoras</p>
+        </div>
+
+        <div class="text-center p-8 bg-gray-50 rounded-xl">
+          <div class="text-5xl font-bold texto-gradiente mb-4">15+</div>
+          <p class="text-gray-700 font-medium">Patentes registradas</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Final -->
+  <SeccionLlamada 
+    titulo="Únete a la próxima generación de innovación"
+    descripcion="Explora oportunidades de investigación y colaboración con AUDITEL Labs"
+    textoBoton="Contactar al equipo de investigación"
+    enlaceBoton="/contacto"
+  />
+</LayoutInterno>

@@ -1,0 +1,58 @@
+---
+// src/componentes/internos/GridCategorias.astro
+interface Categoria {
+  titulo: string;
+  descripcion: string;
+  imagen: string;
+  enlace: string;
+}
+
+interface Props {
+  categorias: Categoria[];
+  columnas?: 2 | 3 | 4;
+}
+
+const { categorias, columnas = 3 } = Astro.props;
+
+const claseColumnas = {
+  2: 'md:grid-cols-2',
+  3: 'md:grid-cols-2 lg:grid-cols-3',
+  4: 'md:grid-cols-2 lg:grid-cols-4'
+};
+---
+
+<div class={`grid grid-cols-1 ${claseColumnas[columnas]} gap-8`}>
+  {categorias.map((categoria) => (
+    <article class="group bg-white rounded-xl overflow-hidden shadow-md hover:shadow-2xl transicion-suave border border-gray-100">
+      <!-- Imagen -->
+      <div class="relative h-56 overflow-hidden">
+        <div 
+          class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-700"
+          style={`background-image: url('${categoria.imagen}');`}
+        ></div>
+        <div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+      </div>
+
+      <!-- Contenido -->
+      <div class="p-6">
+        <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transicion-suave">
+          {categoria.titulo}
+        </h3>
+        
+        <p class="text-gray-600 mb-4 leading-relaxed">
+          {categoria.descripcion}
+        </p>
+
+        <a 
+          href={categoria.enlace}
+          class="inline-flex items-center text-blue-600 font-medium hover:gap-2 transicion-suave group"
+        >
+          <span>Conocer más</span>
+          <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+    </article>
+  ))}
+</div>

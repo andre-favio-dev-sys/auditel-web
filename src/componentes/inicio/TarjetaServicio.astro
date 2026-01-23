@@ -1,0 +1,43 @@
+---
+// src/componentes/inicio/TarjetaServicio.astro
+interface Props {
+  titulo: string;
+  descripcion: string;
+  enlace: string;
+  imagen: string;
+}
+
+const { titulo, descripcion, enlace, imagen } = Astro.props;
+---
+
+<article class="group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transicion-suave bg-white">
+  <!-- Imagen -->
+  <div class="relative h-64 overflow-hidden">
+    <div 
+      class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-500"
+      style={`background-image: url('${imagen}');`}
+    ></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="absolute bottom-0 left-0 right-0 p-6 text-white">
+    <h3 class="text-2xl font-bold mb-2 group-hover:text-cyan-300 transicion-suave">
+      {titulo}
+    </h3>
+    
+    <p class="text-gray-200 mb-4 leading-relaxed">
+      {descripcion}
+    </p>
+
+    <a 
+      href={enlace}
+      class="inline-flex items-center gap-2 text-cyan-300 font-medium group-hover:gap-3 transicion-suave"
+    >
+      <span>Explorar soluciones</span>
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+      </svg>
+    </a>
+  </div>
+</article>
