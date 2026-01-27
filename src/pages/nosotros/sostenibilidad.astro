@@ -1,0 +1,117 @@
+---
+// src/pages/nosotros/sostenibilidad.astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import { nosotrosDetalle } from '../../datos/subpaginas';
+
+const contenido = nosotrosDetalle['sostenibilidad'];
+---
+
+<LayoutInterno
+  titulo={contenido.titulo}
+  descripcion={contenido.descripcion}
+  heroTitulo={contenido.titulo}
+  heroSubtitulo={contenido.subtitulo}
+  heroDescripcion={contenido.descripcion}
+  heroImagen={contenido.imagenHero}
+>
+  <PaginaDetalle contenido={contenido} />
+  
+  <!-- Sección adicional: Objetivos 2030 -->
+  <section class="py-20 bg-gradient-to-br from-green-50 to-blue-50">
+    <div class="contenedor">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-16">
+          <h2 class="text-3xl font-bold text-gray-900 mb-4">
+            Objetivos de sostenibilidad 2030
+          </h2>
+          <p class="text-xl text-gray-600">
+            Compromisos medibles hacia un futuro más verde
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-xl p-8 shadow-md">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900">Carbono neutral</h3>
+            </div>
+            <p class="text-gray-600 mb-3">
+              Alcanzar cero emisiones netas en todas nuestras operaciones globales para 2030.
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-gray-200 rounded-full h-2">
+                <div class="bg-green-600 h-2 rounded-full" style="width: 65%"></div>
+              </div>
+              <span class="text-sm font-semibold text-gray-700">65%</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-8 shadow-md">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900">Economía circular</h3>
+            </div>
+            <p class="text-gray-600 mb-3">
+              95% de nuestros productos diseñados para remanufactura o reciclaje completo.
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-gray-200 rounded-full h-2">
+                <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
+              </div>
+              <span class="text-sm font-semibold text-gray-700">85%</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-8 shadow-md">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900">Agua responsable</h3>
+            </div>
+            <p class="text-gray-600 mb-3">
+              Reducir consumo de agua en manufactura en 50% mediante reciclaje y reutilización.
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-gray-200 rounded-full h-2">
+                <div class="bg-cyan-600 h-2 rounded-full" style="width: 42%"></div>
+              </div>
+              <span class="text-sm font-semibold text-gray-700">42%</span>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-8 shadow-md">
+            <div class="flex items-center gap-4 mb-4">
+              <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
+                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                </svg>
+              </div>
+              <h3 class="text-xl font-bold text-gray-900">Cadena responsable</h3>
+            </div>
+            <p class="text-gray-600 mb-3">
+              100% de proveedores críticos certificados en prácticas laborales éticas.
+            </p>
+            <div class="flex items-center gap-2">
+              <div class="flex-1 bg-gray-200 rounded-full h-2">
+                <div class="bg-purple-600 h-2 rounded-full" style="width: 78%"></div>
+              </div>
+              <span class="text-sm font-semibold text-gray-700">78%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</LayoutInterno>

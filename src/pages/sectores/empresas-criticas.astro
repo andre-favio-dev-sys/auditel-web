@@ -1,0 +1,125 @@
+---
+// src/pages/sectores/empresas-criticas.astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import { sectoresDetalle } from '../../datos/subpaginas';
+
+const contenido = sectoresDetalle['empresas-criticas'];
+---
+
+<LayoutInterno
+  titulo={contenido.titulo}
+  descripcion={contenido.descripcion}
+  heroTitulo={contenido.titulo}
+  heroSubtitulo={contenido.subtitulo}
+  heroDescripcion={contenido.descripcion}
+  heroImagen={contenido.imagenHero}
+>
+  <PaginaDetalle contenido={contenido} />
+  
+  <!-- Sección visual: Por los números -->
+  <section class="py-20 bg-gradient-to-br from-red-50 to-orange-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          El costo de la inactividad
+        </h2>
+        <p class="text-xl text-gray-600">
+          Por qué cada segundo cuenta en operaciones críticas
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+          <div class="text-5xl font-bold text-red-600 mb-3">$5.6M</div>
+          <p class="text-gray-700 font-medium">Costo promedio por hora de inactividad en refinerías</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+          <div class="text-5xl font-bold text-orange-600 mb-3">72%</div>
+          <p class="text-gray-700 font-medium">De incidentes causados por equipos de red obsoletos</p>
+        </div>
+        
+        <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+          <div class="text-5xl font-bold text-yellow-600 mb-3">15 min</div>
+          <p class="text-gray-700 font-medium">MTTR promedio con infraestructura AUDITEL</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Casos de uso con imágenes -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Casos de uso en entornos extremos
+      </h2>
+
+      <div class="space-y-16">
+        <!-- Caso 1 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div>
+            <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-sm font-semibold rounded-full mb-4">
+              Plataformas Offshore
+            </span>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">
+              Conectividad en alta mar
+            </h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              Plataformas petrolíferas a 300km de la costa requieren enlaces satelitales redundantes con conmutación automática. Nuestra solución hybrid (VSAT + LTE marítimo) garantiza control remoto de válvulas críticas incluso en tormentas categoría 5.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Equipos certificados IP67 resistentes a corrosión salina</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Fuentes de poder redundantes con baterías de 72 horas</span>
+              </li>
+            </ul>
+          </div>
+          <div class="relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/caso-offshore.jpg');"></div>
+          </div>
+        </div>
+
+        <!-- Caso 2 -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="lg:order-2">
+            <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full mb-4">
+              Plantas Solares
+            </span>
+            <h3 class="text-2xl font-bold text-gray-900 mb-4">
+              Gestión de 10,000+ inversores
+            </h3>
+            <p class="text-gray-700 leading-relaxed mb-6">
+              Parques solares de 500MW+ requieren monitoreo en tiempo real de cada panel. Nuestra red edge computing procesa 2 millones de métricas/segundo localmente, enviando solo alertas críticas al NOC central.
+            </p>
+            <ul class="space-y-3">
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Fibra óptica enterrada con redundancia geográfica</span>
+              </li>
+              <li class="flex items-start gap-3">
+                <svg class="w-5 h-5 text-green-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-gray-700">Switches industriales con rango de temperatura -40°C a +75°C</span>
+              </li>
+            </ul>
+          </div>
+          <div class="lg:order-1 relative h-96 rounded-2xl overflow-hidden shadow-2xl">
+            <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('/assets/caso-solar.jpg');"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</LayoutInterno>

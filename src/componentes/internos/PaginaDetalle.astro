@@ -1,0 +1,69 @@
+---
+// src/componentes/internos/PaginaDetalle.astro
+import type { ContenidoPagina } from '../../datos/subpaginas';
+
+interface Props {
+  contenido: ContenidoPagina;
+}
+
+const { contenido } = Astro.props;
+---
+
+<!-- Introducción -->
+<section class="py-16 lg:py-20 bg-white">
+  <div class="contenedor-estrecho">
+    <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+      {contenido.descripcion}
+    </p>
+
+    <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-8 lg:p-10">
+      <h3 class="text-2xl font-bold text-gray-900 mb-6">
+        Beneficios clave
+      </h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {contenido.beneficios.map((beneficio) => (
+          <div class="flex items-start gap-3">
+            <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+            </svg>
+            <span class="text-gray-700 font-medium">{beneficio}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Características principales -->
+<section class="py-16 lg:py-20 bg-gray-50">
+  <div class="contenedor">
+    <div class="text-center mb-16">
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+        Características principales
+      </h2>
+      <p class="text-xl text-gray-600">
+        Capacidades que marcan la diferencia
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+      {contenido.caracteristicas.map((caracteristica) => (
+        <article class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all duration-300 ease-in-out">
+          <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+            </svg>
+          </div>
+          
+          <h3 class="text-xl font-bold text-gray-900 mb-4">
+            {caracteristica.titulo}
+          </h3>
+          
+          <p class="text-gray-600 leading-relaxed">
+            {caracteristica.descripcion}
+          </p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

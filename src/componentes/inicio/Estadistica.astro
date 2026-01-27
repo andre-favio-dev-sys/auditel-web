@@ -1,0 +1,25 @@
+---
+// src/componentes/inicio/Estadistica.astro
+interface Props {
+  numero: string;
+  label: string;
+  acento?: 'azul' | 'cyan' | 'morado';
+}
+
+const { numero, label, acento = 'azul' } = Astro.props;
+
+const claseAcento = {
+  azul: 'from-blue-600 to-cyan-500',
+  cyan: 'from-cyan-600 to-blue-500',
+  morado: 'from-purple-600 to-pink-500'
+};
+---
+
+<div class="text-center">
+  <div class={`text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r ${claseAcento[acento]} bg-clip-text text-transparent`}>
+    {numero}
+  </div>
+  <p class="text-gray-700 font-medium text-lg">
+    {label}
+  </p>
+</div>

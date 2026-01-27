@@ -1,0 +1,203 @@
+---
+// src/pages/innovacion/automatizacion.astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import { innovacionDetalle } from '../../datos/subpaginas';
+
+const contenido = innovacionDetalle['automatizacion'];
+---
+
+<LayoutInterno
+  titulo={contenido.titulo}
+  descripcion={contenido.descripcion}
+  heroTitulo={contenido.titulo}
+  heroSubtitulo={contenido.subtitulo}
+  heroDescripcion={contenido.descripcion}
+  heroImagen={contenido.imagenHero}
+>
+  <PaginaDetalle contenido={contenido} />
+  
+  <!-- Before vs After -->
+  <section class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        El impacto de la automatización
+      </h2>
+
+      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- ANTES -->
+        <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-red-200">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
+              <svg class="w-7 h-7 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold text-gray-900">ANTES</h3>
+              <p class="text-sm text-red-600 font-medium">Operaciones manuales</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-red-50 rounded-lg p-4">
+              <p class="font-medium text-gray-900">Despliegue: 2-4 semanas</p>
+              <p class="text-sm text-gray-600 mt-1">Con planificación manual y configuración CLI</p>
+            </div>
+
+            <div class="bg-red-50 rounded-lg p-4">
+              <p class="font-medium text-gray-900">Errores: 35-40%</p>
+              <p class="text-sm text-gray-600 mt-1">Incidentes por cambios incorrectos</p>
+            </div>
+
+            <div class="bg-red-50 rounded-lg p-4">
+              <p class="font-medium text-gray-900">OpEx: 70% en mantenimiento</p>
+              <p class="text-sm text-gray-600 mt-1">Presupuesto IT en mantener status quo</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- DESPUÉS -->
+        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 shadow-xl text-white">
+          <div class="flex items-center gap-3 mb-6">
+            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
+              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <div>
+              <h3 class="text-2xl font-bold">DESPUÉS</h3>
+              <p class="text-sm text-white/90 font-medium">Automatización inteligente</p>
+            </div>
+          </div>
+
+          <div class="space-y-4">
+            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+              <p class="font-medium text-white">Despliegue: 3-5 minutos</p>
+              <p class="text-sm text-white/90 mt-1">Zero-touch provisioning automático</p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+              <p class="font-medium text-white">Errores: 90% reducción</p>
+              <p class="text-sm text-white/90 mt-1">Validación pre-deploy y rollback</p>
+            </div>
+
+            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
+              <p class="font-medium text-white">OpEx: 40% reducción</p>
+              <p class="text-sm text-white/90 mt-1">Enfoque en innovación vs mantenimiento</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Workflow de Automatización -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Flujo de automatización
+      </h2>
+
+      <div class="max-w-4xl mx-auto">
+        <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-10">
+          <div class="space-y-6">
+            <!-- Paso 1 -->
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Definición de intención</h3>
+                <p class="text-gray-700">El usuario define <strong>qué</strong> quiere lograr, no <strong>cómo</strong> hacerlo</p>
+              </div>
+            </div>
+
+            <!-- Paso 2 -->
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Traducción automática</h3>
+                <p class="text-gray-700">El orquestador traduce a configuraciones específicas de cada vendor</p>
+              </div>
+            </div>
+
+            <!-- Paso 3 -->
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Validación previa</h3>
+                <p class="text-gray-700">Simulación en gemelo digital antes de tocar la red real</p>
+              </div>
+            </div>
+
+            <!-- Paso 4 -->
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">4</div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Despliegue coordinado</h3>
+                <p class="text-gray-700">Configuración simultánea en todos los dispositivos</p>
+              </div>
+            </div>
+
+            <!-- Paso 5 -->
+            <div class="flex gap-4">
+              <div class="w-10 h-10 bg-cyan-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">5</div>
+              <div class="flex-1">
+                <h3 class="text-lg font-bold text-gray-900 mb-2">Verificación final</h3>
+                <p class="text-gray-700">Tests automáticos confirman funcionamiento correcto</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ROI y Métricas -->
+  <section class="py-20 bg-gradient-to-br from-green-50 to-emerald-50">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Retorno de inversión medible
+      </h2>
+
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+            <div class="text-5xl font-bold text-green-600 mb-3">90%</div>
+            <p class="text-gray-700 font-medium">Reducción en errores humanos</p>
+          </div>
+          
+          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+            <div class="text-5xl font-bold text-emerald-600 mb-3">40%</div>
+            <p class="text-gray-700 font-medium">Ahorro en OpEx anual</p>
+          </div>
+          
+          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+            <div class="text-5xl font-bold text-blue-600 mb-3">95%</div>
+            <p class="text-gray-700 font-medium">Reducción en tiempo de despliegue</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
+            <div class="text-5xl font-bold text-cyan-600 mb-3">18m</div>
+            <p class="text-gray-700 font-medium">ROI positivo promedio</p>
+          </div>
+        </div>
+
+        <!-- Caso de éxito -->
+        <div class="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-8 text-white">
+          <div class="flex items-start gap-4">
+            <svg class="w-12 h-12 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
+            </svg>
+            <div>
+              <h4 class="text-xl font-bold mb-3">Caso de éxito: Telco regional LATAM</h4>
+              <p class="text-white/90 leading-relaxed">
+                "Pasamos de desplegar un nuevo servicio en 3 semanas a hacerlo en 5 minutos. El ROI fue positivo en 14 meses."
+              </p>
+              <p class="text-white/80 text-sm mt-3">— CTO, Operador Móvil con 8M suscriptores</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</LayoutInterno>

@@ -1,0 +1,19 @@
+---
+// src/pages/sectores/manufactura.astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import { sectoresDetalle } from '../../datos/subpaginas';
+
+const contenido = sectoresDetalle['manufactura'];
+---
+
+<LayoutInterno
+  titulo={contenido.titulo}
+  descripcion={contenido.descripcion}
+  heroTitulo={contenido.titulo}
+  heroSubtitulo={contenido.subtitulo}
+  heroDescripcion={contenido.descripcion}
+  heroImagen={contenido.imagenHero}
+>
+  <PaginaDetalle contenido={contenido} />
+</LayoutInterno>

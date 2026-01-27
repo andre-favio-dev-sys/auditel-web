@@ -38,8 +38,15 @@ export function convertirASlug(texto: string): string {
 }
 
 /**
- * Obtiene clases condicionales
+ * Combina clases CSS condicionales
  */
-export function cn(...clases: (string | boolean | undefined)[]): string {
+export function cn(...clases: (string | boolean | undefined | null)[]): string {
   return clases.filter(Boolean).join(' ');
+}
+
+/**
+ * Formatea números con separadores
+ */
+export function formatearNumero(numero: number): string {
+  return new Intl.NumberFormat('es-ES').format(numero);
 }

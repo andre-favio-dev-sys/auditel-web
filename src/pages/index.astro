@@ -1,172 +1,285 @@
 ---
 // src/pages/index.astro
 import LayoutBase from '../layouts/LayoutBase.astro';
-import HeroPrincipal from '../componentes/inicio/HeroPrincipal.astro';
-import SeccionDestacados from '../componentes/inicio/SeccionDestacados.astro';
-import SeccionTransformacion from '../componentes/inicio/SeccionTransformacion.astro';
-import TarjetaServicio from '../componentes/inicio/TarjetaServicio.astro';
 import BotonCTA from '../componentes/comunes/BotonCTA.astro';
+import TarjetaTema from '../componentes/inicio/TarjetaTema.astro';
+import TarjetaNoticia from '../componentes/inicio/TarjetaNoticia.astro';
+import Estadistica from '../componentes/inicio/Estadistica.astro';
+import { 
+  heroPrincipal, 
+  temasDestacados, 
+  serviciosDestacados,
+  estadisticas,
+  ultimasNoticias 
+} from '../datos/contenidoHome';
 ---
 
 <LayoutBase 
   titulo="Inicio" 
-  descripcion="AUDITEL - Soluciones innovadoras de conectividad para la transformación digital empresarial"
+  descripcion="AUDITEL - Soluciones de conectividad de próxima generación para la era de la inteligencia artificial"
 >
-  <!-- Hero Principal -->
-  <HeroPrincipal />
-
-  <!-- Introducción -->
-  <section class="py-20 bg-white">
-    <div class="contenedor">
-      <div class="max-w-4xl mx-auto text-center">
-        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-          Ofreciendo rendimiento confiable con arquitecturas verdaderamente abiertas
-        </h2>
-        <p class="text-xl text-gray-600 leading-relaxed mb-4">
-          Conectamos redes con rendimiento superior y seguridad sólida, diseñadas para garantizar continuidad operativa.
-        </p>
-        <p class="text-xl text-gray-600 leading-relaxed">
-          Ofrecemos soluciones basadas en estándares abiertos para integrarse con infraestructura existente y automatización, reduciendo complejidad operativa mientras creamos mayor valor.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Sección de Temas Destacados -->
-  <SeccionDestacados />
-
-  <!-- Explorar Áreas de Solución -->
-  <section class="py-20 bg-gray-50">
-    <div class="contenedor">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-6">
-          Explora nuestras áreas de solución
-        </h2>
-        <p class="text-xl text-gray-600 max-w-4xl mx-auto leading-relaxed">
-          En AUDITEL, somos líderes globales en soluciones de conectividad, ofreciendo un portafolio integral de productos y servicios diseñados para ayudar a empresas y organizaciones a conectar, comunicar e innovar en un mundo digital en constante evolución, empoderándolas para alcanzar su máximo potencial.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-        <TarjetaServicio 
-          titulo="Proveedores de nube e IA"
-          descripcion="Infraestructura rápida con conectividad avanzada y compatibilidad con IP."
-          enlace="/soluciones/proveedores-nube"
-          imagen="/assets/servicio-nube.jpg"
-        />
-
-        <TarjetaServicio 
-          titulo="Proveedores de telecomunicaciones"
-          descripcion="Redes habilitadas para ofrecer conectividad de alto rendimiento y segura."
-          enlace="/soluciones/telecomunicaciones"
-          imagen="/assets/servicio-telco.jpg"
-        />
-
-        <TarjetaServicio 
-          titulo="Empresas de misión crítica"
-          descripcion="Seguridad operativa con conectividad ultra-confiable de alto desempeño."
-          enlace="/sectores/empresas-criticas"
-          imagen="/assets/servicio-critico.jpg"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- Sección de Transformación -->
-  <SeccionTransformacion />
-
-  <!-- Banner final con gradiente -->
-  <section class="relative py-32 overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-600"></div>
+  <!-- ========== HERO PRINCIPAL ========== -->
+  <section class="relative h-[650px] lg:h-[750px] overflow-hidden">
+    <!-- Fondo con imagen -->
+    <div 
+      class="absolute inset-0 bg-cover bg-center"
+      style={`background-image: url('${heroPrincipal.imagenFondo}');`}
+    ></div>
     
-    <div class="relative z-10 contenedor text-center">
-      <div class="max-w-4xl mx-auto">
-        <h2 class="text-4xl lg:text-5xl font-bold text-white mb-8">
-          Transformando el futuro de la conectividad y más allá
-        </h2>
+    <!-- Overlay con gradiente -->
+    <div class="overlay-azul"></div>
+
+    <!-- Contenido -->
+    <div class="relative z-20 h-full contenedor flex items-center">
+      <div class="max-w-3xl">
+        <p class="text-cyan-400 text-sm font-bold uppercase tracking-wider mb-4 animate-fade-in">
+          {heroPrincipal.subtitulo}
+        </p>
         
-        <p class="text-xl text-white/90 mb-12">
-          Descubre cómo nuestras soluciones están dando forma al futuro
+        <h1 class="text-white leading-tight mb-6 animate-slide-up">
+          {heroPrincipal.titulo}
+        </h1>
+        
+        <p class="text-xl lg:text-2xl text-blue-100 mb-10 leading-relaxed">
+          {heroPrincipal.descripcion}
         </p>
 
         <BotonCTA 
-          href="/innovacion" 
-          texto="Conoce más sobre AUDITEL Labs"
-          variante="secundario"
+          href={heroPrincipal.enlaceCTA}
+          texto={heroPrincipal.textoCTA}
+          variante="primario"
           tamano="lg"
         />
       </div>
     </div>
 
-    <!-- Decoración geométrica -->
-    <div class="absolute top-0 right-0 w-96 h-96 bg-white/5 rounded-full blur-3xl"></div>
-    <div class="absolute bottom-0 left-0 w-96 h-96 bg-cyan-300/10 rounded-full blur-3xl"></div>
+    <!-- Indicador de scroll -->
+    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
+      <svg class="w-6 h-6 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+      </svg>
+    </div>
   </section>
 
-  <!-- Últimas novedades -->
-  <section class="py-20 bg-white">
-    <div class="contenedor">
-      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-12 text-center">
-        Explora lo último de AUDITEL
+  <!-- ========== INTRODUCCIÓN ========== -->
+  <section class="seccion bg-white">
+    <div class="contenedor-estrecho text-center">
+      <h2 class="text-gray-900 mb-6">
+        Rendimiento confiable con arquitecturas verdaderamente abiertas
       </h2>
+      
+      <div class="space-y-6 text-lg text-gray-700">
+        <p>
+          Conectamos redes con rendimiento superior y seguridad sólida, diseñadas para garantizar 
+          continuidad operativa en entornos críticos.
+        </p>
+        
+        <p>
+          Nuestras soluciones se basan en estándares abiertos que se integran perfectamente con 
+          infraestructura existente, reduciendo complejidad operativa mientras creamos mayor valor 
+          para nuestros clientes.
+        </p>
+      </div>
+    </div>
+  </section>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <article class="group">
-          <div class="relative h-56 rounded-xl overflow-hidden mb-4">
-            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-700" 
-                 style="background-image: url('/assets/noticia-1.jpg');"></div>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transicion-suave">
-            Avances en tecnología cuántica para comunicaciones
-          </h3>
-          <p class="text-gray-600 mb-4">
-            Exploramos cómo la computación cuántica está revolucionando la seguridad en redes.
-          </p>
-          <a href="/noticias/tecnologia-cuantica" class="text-blue-600 font-medium hover:gap-2 inline-flex items-center group">
-            Leer más
-            <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
-          </a>
-        </article>
+  <!-- ========== TEMAS DESTACADOS ========== -->
+  <section class="seccion fondo-gradiente-azul">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-white mb-4">
+          Innovaciones que están transformando industrias
+        </h2>
+        <p class="text-xl text-blue-100 max-w-3xl mx-auto">
+          Exploramos las fronteras de la tecnología para crear soluciones que impulsan el futuro
+        </p>
+      </div>
 
-        <article class="group">
-          <div class="relative h-56 rounded-xl overflow-hidden mb-4">
-            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-700" 
-                 style="background-image: url('/assets/noticia-2.jpg');"></div>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transicion-suave">
-            Alianzas estratégicas para ciudades inteligentes
-          </h3>
-          <p class="text-gray-600 mb-4">
-            Nuevas colaboraciones que impulsan la infraestructura urbana del futuro.
-          </p>
-          <a href="/noticias/ciudades-inteligentes" class="text-blue-600 font-medium hover:gap-2 inline-flex items-center group">
-            Leer más
-            <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
-          </a>
-        </article>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {temasDestacados.map((tema) => (
+          <TarjetaTema {...tema} />
+        ))}
+      </div>
+    </div>
+  </section>
 
-        <article class="group">
-          <div class="relative h-56 rounded-xl overflow-hidden mb-4">
-            <div class="absolute inset-0 bg-cover bg-center group-hover:scale-110 transicion-suave duration-700" 
-                 style="background-image: url('/assets/noticia-3.jpg');"></div>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-2 group-hover:text-blue-600 transicion-suave">
-            Sostenibilidad en infraestructura tecnológica
-          </h3>
-          <p class="text-gray-600 mb-4">
-            Nuestro compromiso con soluciones energéticamente eficientes.
+  <!-- ========== SERVICIOS DESTACADOS ========== -->
+  <section class="seccion bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-gray-900 mb-6">
+          Soluciones diseñadas para tus necesidades
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Desde infraestructura de nube hasta operaciones críticas, ofrecemos conectividad 
+          que impulsa la transformación digital
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-12">
+        {serviciosDestacados.map((servicio) => (
+          <article class="group">
+            <!-- Icono -->
+            <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transicion-suave shadow-lg">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                {servicio.icono === 'nube' && (
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                )}
+                {servicio.icono === 'red' && (
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                )}
+                {servicio.icono === 'escudo' && (
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                )}
+              </svg>
+            </div>
+
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transicion-suave">
+              {servicio.titulo}
+            </h3>
+
+            <p class="text-gray-600 leading-relaxed mb-6">
+              {servicio.descripcion}
+            </p>
+
+            <a 
+              href={servicio.enlace}
+              class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transicion-suave group/link"
+            >
+              <span>Ver solución</span>
+              <svg class="w-5 h-5 group-hover/link:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ESTADÍSTICAS ========== -->
+  <section class="seccion fondo-gradiente">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-gray-900 mb-4">
+          Nuestro impacto global
+        </h2>
+        <p class="text-xl text-gray-600">
+          Conectando el mundo con excelencia y confiabilidad
+        </p>
+      </div>
+
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-12">
+        {estadisticas.map((stat, index) => {
+          const acentos = ['azul', 'cyan', 'morado', 'azul'] as const;
+          return (
+            <Estadistica 
+              numero={stat.numero}
+              label={stat.label}
+              acento={acentos[index % 4]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA PRINCIPAL ========== -->
+  <section class="relative seccion-xl overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-br from-purple-600 via-blue-600 to-cyan-600"></div>
+    
+    <!-- Decoración -->
+    <div class="absolute top-0 right-0 w-[500px] h-[500px] bg-white/5 rounded-full blur-3xl"></div>
+    <div class="absolute bottom-0 left-0 w-[500px] h-[500px] bg-cyan-300/10 rounded-full blur-3xl"></div>
+
+    <div class="relative z-10 contenedor text-center">
+      <div class="max-w-4xl mx-auto">
+        <h2 class="text-white leading-tight mb-8">
+          Transformando el futuro de la conectividad y más allá
+        </h2>
+        
+        <p class="text-xl lg:text-2xl text-white/90 mb-12 leading-relaxed">
+          Descubre cómo nuestras soluciones de vanguardia están dando forma 
+          al ecosistema tecnológico del mañana
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+          <BotonCTA 
+            href="/innovacion" 
+            texto="Explorar innovaciones"
+            variante="secundario"
+            tamano="lg"
+          />
+          <BotonCTA 
+            href="/soluciones" 
+            texto="Ver soluciones"
+            variante="outline"
+            tamano="lg"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ÚLTIMAS NOTICIAS ========== -->
+  <section class="seccion bg-white">
+    <div class="contenedor">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-12 gap-6">
+        <div>
+          <h2 class="text-gray-900 mb-3">
+            Lo último de AUDITEL
+          </h2>
+          <p class="text-xl text-gray-600">
+            Mantente informado sobre nuestros avances e iniciativas
           </p>
-          <a href="/noticias/sostenibilidad" class="text-blue-600 font-medium hover:gap-2 inline-flex items-center group">
-            Leer más
-            <svg class="w-5 h-5 ml-1 group-hover:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
-          </a>
-        </article>
+        </div>
+        
+        <a 
+          href="/noticias"
+          class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transicion-suave whitespace-nowrap"
+        >
+          <span>Ver todas las noticias</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
+        {ultimasNoticias.map((noticia) => (
+          <TarjetaNoticia {...noticia} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA FINAL ========== -->
+  <section class="seccion bg-gray-900">
+    <div class="contenedor">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="text-white mb-6">
+          ¿Listo para transformar tu infraestructura?
+        </h2>
+        
+        <p class="text-xl text-gray-300 mb-10 leading-relaxed">
+          Conecta con nuestros expertos y descubre cómo AUDITEL puede impulsar 
+          la evolución digital de tu organización
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-6 justify-center">
+          <BotonCTA 
+            href="/contacto"
+            texto="Hablar con un experto"
+            variante="primario"
+            tamano="lg"
+          />
+          <BotonCTA 
+            href="/nosotros"
+            texto="Conoce más sobre AUDITEL"
+            variante="outline"
+            tamano="lg"
+          />
+        </div>
       </div>
     </div>
   </section>

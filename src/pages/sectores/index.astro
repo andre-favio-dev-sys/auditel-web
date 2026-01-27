@@ -1,9 +1,9 @@
 ---
-// src/pages/sectores.astro
-import LayoutInterno from '../layouts/LayoutInterno.astro';
-import GridCategorias from '../componentes/internos/GridCategorias.astro';
-import SeccionLlamada from '../componentes/internos/SeccionLlamada.astro';
-import { sectores } from '../datos/sectores';
+// src/pages/sectores/index.astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import GridCategorias from '../../componentes/internos/GridCategorias.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
+import { sectores } from '../../datos/sectores';
 ---
 
 <LayoutInterno
@@ -53,13 +53,13 @@ import { sectores } from '../datos/sectores';
             titulo: "Energía y recursos",
             descripcion: "Infraestructura robusta para operaciones críticas en generación y distribución de energía.",
             imagen: "/assets/sector-energia.jpg",
-            enlace: "/sectores/energia"
+            enlace: "/sectores/empresas-criticas"
           },
           {
             titulo: "Infraestructura IT empresarial",
             descripcion: "Soluciones para centros de datos y redes corporativas de alto rendimiento.",
             imagen: "/assets/sector-it.jpg",
-            enlace: "/sectores/infraestructura-ti"
+            enlace: "/sectores/infraestructura-digital"
           },
           {
             titulo: "Manufactura",

@@ -1,0 +1,169 @@
+---
+// src/pages/sectores/infraestructura-digital.astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import { sectoresDetalle } from '../../datos/subpaginas';
+
+const contenido = sectoresDetalle['infraestructura-digital'];
+---
+
+<LayoutInterno
+  titulo={contenido.titulo}
+  descripcion={contenido.descripcion}
+  heroTitulo={contenido.titulo}
+  heroSubtitulo={contenido.subtitulo}
+  heroDescripcion={contenido.descripcion}
+  heroImagen={contenido.imagenHero}
+>
+  <PaginaDetalle contenido={contenido} />
+  
+  <!-- Comparativa Visual: Tradicional vs Moderna -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-4 text-center">
+        Arquitectura tradicional vs. Cloud-Native
+      </h2>
+      <p class="text-xl text-gray-600 mb-12 text-center max-w-3xl mx-auto">
+        Por qué las arquitecturas legacy no escalan para workloads modernos
+      </p>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+        <!-- Arquitectura Tradicional -->
+        <div class="bg-red-50 rounded-2xl p-8 border-2 border-red-200">
+          <div class="flex items-center gap-3 mb-6">
+            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+            </svg>
+            <h3 class="text-2xl font-bold text-gray-900">Arquitectura Legacy</h3>
+          </div>
+          
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">×</span>
+              <div>
+                <p class="font-semibold text-gray-900">Three-tier colapsado</p>
+                <p class="text-sm text-gray-600">Core-aggregation-access con uplinks sobresuscritos 20:1</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">×</span>
+              <div>
+                <p class="font-semibold text-gray-900">Spanning Tree Protocol</p>
+                <p class="text-sm text-gray-600">50% de enlaces bloqueados, convergencia en segundos</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">×</span>
+              <div>
+                <p class="font-semibold text-gray-900">Configuración manual</p>
+                <p class="text-sm text-gray-600">CLI por switch, días para provisioning de VLANs</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-red-600 font-bold">×</span>
+              <div>
+                <p class="font-semibold text-gray-900">Vendor lock-in</p>
+                <p class="text-sm text-gray-600">Protocolos propietarios, migración costosa</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Arquitectura Moderna -->
+        <div class="bg-green-50 rounded-2xl p-8 border-2 border-green-200">
+          <div class="flex items-center gap-3 mb-6">
+            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+            </svg>
+            <h3 class="text-2xl font-bold text-gray-900">Fabric Cloud-Native</h3>
+          </div>
+          
+          <ul class="space-y-4">
+            <li class="flex items-start gap-3">
+              <span class="text-green-600 font-bold">✓</span>
+              <div>
+                <p class="font-semibold text-gray-900">Spine-Leaf sin bloqueo</p>
+                <p class="text-sm text-gray-600">Bandwidth 1:1, cualquier-a-cualquier en <10μs</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-600 font-bold">✓</span>
+              <div>
+                <p class="font-semibold text-gray-900">ECMP multi-path</p>
+                <p class="text-sm text-gray-600">Todos los uplinks activos, convergencia <100ms</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-600 font-bold">✓</span>
+              <div>
+                <p class="font-semibold text-gray-900">SDN automatizado</p>
+                <p class="text-sm text-gray-600">API-driven, tenant en <60 segundos</p>
+              </div>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="text-green-600 font-bold">✓</span>
+              <div>
+                <p class="font-semibold text-gray-900">Multi-vendor con whitebox</p>
+                <p class="text-sm text-gray-600">Open networking, CapEx reducido 40%</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tabla de Specs Técnicas -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Especificaciones técnicas referenciales
+      </h2>
+
+      <div class="max-w-5xl mx-auto overflow-x-auto">
+        <table class="w-full bg-white rounded-xl shadow-md overflow-hidden">
+          <thead class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
+            <tr>
+              <th class="px-6 py-4 text-left font-semibold">Componente</th>
+              <th class="px-6 py-4 text-left font-semibold">Small (100 racks)</th>
+              <th class="px-6 py-4 text-left font-semibold">Medium (500 racks)</th>
+              <th class="px-6 py-4 text-left font-semibold">Large (2000+ racks)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
+              <td class="px-6 py-4 font-medium text-gray-900">Switches Spine</td>
+              <td class="px-6 py-4 text-gray-700">2x 3.2Tbps</td>
+              <td class="px-6 py-4 text-gray-700">4x 6.4Tbps</td>
+              <td class="px-6 py-4 text-gray-700">8x 25.6Tbps</td>
+            </tr>
+            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
+              <td class="px-6 py-4 font-medium text-gray-900">Switches Leaf</td>
+              <td class="px-6 py-4 text-gray-700">20x 100G</td>
+              <td class="px-6 py-4 text-gray-700">50x 100G</td>
+              <td class="px-6 py-4 text-gray-700">200x 400G</td>
+            </tr>
+            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
+              <td class="px-6 py-4 font-medium text-gray-900">Puertos por Server</td>
+              <td class="px-6 py-4 text-gray-700">2x 25G bonded</td>
+              <td class="px-6 py-4 text-gray-700">2x 100G bonded</td>
+              <td class="px-6 py-4 text-gray-700">2x 200G bonded</td>
+            </tr>
+            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
+              <td class="px-6 py-4 font-medium text-gray-900">Latencia E-W</td>
+              <td class="px-6 py-4 text-gray-700">&lt; 5μs</td>
+              <td class="px-6 py-4 text-gray-700">&lt; 8μs</td>
+              <td class="px-6 py-4 text-gray-700">&lt; 12μs</td>
+            </tr>
+            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
+              <td class="px-6 py-4 font-medium text-gray-900">Storage Fabric</td>
+              <td class="px-6 py-4 text-gray-700">FC 32G</td>
+              <td class="px-6 py-4 text-gray-700">NVMe-oF/TCP</td>
+              <td class="px-6 py-4 text-gray-700">NVMe-oF/RoCE</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</LayoutInterno>

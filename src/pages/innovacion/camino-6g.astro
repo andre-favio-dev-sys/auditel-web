@@ -1,0 +1,231 @@
+---
+// src/pages/innovacion/camino-6g.astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import { innovacionDetalle } from '../../datos/subpaginas';
+
+const contenido = innovacionDetalle['camino-6g'];
+---
+
+<LayoutInterno
+  titulo={contenido.titulo}
+  descripcion={contenido.descripcion}
+  heroTitulo={contenido.titulo}
+  heroSubtitulo={contenido.subtitulo}
+  heroDescripcion={contenido.descripcion}
+  heroImagen={contenido.imagenHero}
+>
+  <PaginaDetalle contenido={contenido} />
+  
+  <!-- Comparativa 5G vs 6G -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        5G vs 6G: El salto generacional
+      </h2>
+
+      <div class="max-w-5xl mx-auto overflow-x-auto">
+        <table class="w-full bg-white rounded-xl shadow-xl overflow-hidden">
+          <thead>
+            <tr class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
+              <th class="px-6 py-4 text-left font-semibold">Métrica</th>
+              <th class="px-6 py-4 text-center font-semibold">5G</th>
+              <th class="px-6 py-4 text-center font-semibold">6G</th>
+              <th class="px-6 py-4 text-center font-semibold">Mejora</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200">
+            <tr class="hover:bg-blue-50">
+              <td class="px-6 py-4 font-medium text-gray-900">Velocidad pico</td>
+              <td class="px-6 py-4 text-center text-gray-600">20 Gbps</td>
+              <td class="px-6 py-4 text-center font-bold text-blue-600">1 Tbps</td>
+              <td class="px-6 py-4 text-center">
+                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">50x</span>
+              </td>
+            </tr>
+            
+            <tr class="hover:bg-blue-50">
+              <td class="px-6 py-4 font-medium text-gray-900">Latencia</td>
+              <td class="px-6 py-4 text-center text-gray-600">1 ms</td>
+              <td class="px-6 py-4 text-center font-bold text-blue-600">0.1 ms</td>
+              <td class="px-6 py-4 text-center">
+                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">10x</span>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-blue-50">
+              <td class="px-6 py-4 font-medium text-gray-900">Densidad de conexión</td>
+              <td class="px-6 py-4 text-center text-gray-600">1M / km²</td>
+              <td class="px-6 py-4 text-center font-bold text-blue-600">10M / km²</td>
+              <td class="px-6 py-4 text-center">
+                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">10x</span>
+              </td>
+            </tr>
+
+            <tr class="hover:bg-blue-50">
+              <td class="px-6 py-4 font-medium text-gray-900">Eficiencia energética</td>
+              <td class="px-6 py-4 text-center text-gray-600">Baseline</td>
+              <td class="px-6 py-4 text-center font-bold text-blue-600">10-100x mejor</td>
+              <td class="px-6 py-4 text-center">
+                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">100x</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Espectro de Frecuencias -->
+  <section class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Espectro electromagnético: De 5G a 6G
+      </h2>
+
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-white rounded-2xl p-10 shadow-xl">
+          <div class="space-y-6">
+            <!-- 5G Sub-6 -->
+            <div class="flex items-center gap-4">
+              <span class="text-sm font-semibold text-blue-600 w-24">5G Sub-6</span>
+              <div class="flex-1 h-12 bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg flex items-center px-4">
+                <span class="text-white font-medium text-sm">600 MHz - 6 GHz</span>
+              </div>
+            </div>
+
+            <!-- 5G mmWave -->
+            <div class="flex items-center gap-4">
+              <span class="text-sm font-semibold text-purple-600 w-24">5G mmWave</span>
+              <div class="flex-1 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center px-4">
+                <span class="text-white font-medium text-sm">24 - 100 GHz</span>
+              </div>
+            </div>
+
+            <!-- 6G Terahertz -->
+            <div class="flex items-center gap-4">
+              <span class="text-sm font-semibold text-cyan-600 w-24">6G THz</span>
+              <div class="flex-1 h-14 bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-700 rounded-lg flex items-center px-4 shadow-lg">
+                <span class="text-white font-bold text-sm">100 - 300 GHz (Terahertz)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tecnologías Habilitadoras -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Tecnologías habilitadoras clave
+      </h2>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+        <!-- RIS -->
+        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 shadow-lg">
+          <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">
+            Superficies Inteligentes (RIS)
+          </h3>
+          <p class="text-gray-700">
+            Paneles con miles de elementos que moldean ondas electromagnéticas dinámicamente, eliminando zonas muertas.
+          </p>
+        </div>
+
+        <!-- AI-Native -->
+        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg">
+          <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">
+            AI-Native Architecture
+          </h3>
+          <p class="text-gray-700">
+            Inteligencia artificial integrada en cada capa de la red, permitiendo auto-optimización continua.
+          </p>
+        </div>
+
+        <!-- ISAC -->
+        <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg">
+          <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold text-gray-900 mb-4">
+            ISAC: Sensado + Comunicación
+          </h3>
+          <p class="text-gray-700">
+            Las mismas ondas transmiten datos y detectan objetos con precisión de radar.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap Temporal -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Roadmap hacia 6G
+      </h2>
+
+      <div class="max-w-5xl mx-auto">
+        <div class="relative">
+          <div class="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 transform -translate-y-1/2"></div>
+
+          <div class="relative grid grid-cols-5 gap-4">
+            <div class="text-center">
+              <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2024</div>
+              <div class="bg-white rounded-xl p-4 shadow-md">
+                <h4 class="font-bold text-gray-900 text-sm mb-2">Investigación</h4>
+                <p class="text-xs text-gray-600">Prototipos THz</p>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2026</div>
+              <div class="bg-white rounded-xl p-4 shadow-md">
+                <h4 class="font-bold text-gray-900 text-sm mb-2">Estándares</h4>
+                <p class="text-xs text-gray-600">3GPP Release 20</p>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <div class="inline-flex items-center justify-center w-16 h-16 bg-pink-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2028</div>
+              <div class="bg-white rounded-xl p-4 shadow-md">
+                <h4 class="font-bold text-gray-900 text-sm mb-2">Pilotos</h4>
+                <p class="text-xs text-gray-600">Primeras redes</p>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <div class="inline-flex items-center justify-center w-16 h-16 bg-cyan-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2030</div>
+              <div class="bg-white rounded-xl p-4 shadow-md">
+                <h4 class="font-bold text-gray-900 text-sm mb-2">Despliegue</h4>
+                <p class="text-xs text-gray-600">Lanzamiento</p>
+              </div>
+            </div>
+
+            <div class="text-center">
+              <div class="inline-flex items-center justify-center w-16 h-16 bg-green-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2035</div>
+              <div class="bg-white rounded-xl p-4 shadow-md">
+                <h4 class="font-bold text-gray-900 text-sm mb-2">Madurez</h4>
+                <p class="text-xs text-gray-600">Cobertura global</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</LayoutInterno>
