@@ -1,7 +1,9 @@
 ---
 // src/pages/innovacion/redes-ia.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { innovacionDetalle } from '../../datos/subpaginas';
 
 const contenido = innovacionDetalle['redes-ia'];
@@ -15,164 +17,328 @@ const contenido = innovacionDetalle['redes-ia'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Sección: Impacto Medible -->
-  <section class="py-20 bg-gradient-to-br from-purple-50 to-indigo-50">
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
+
+      <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Beneficios clave
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Características principales -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-purple-50">
     <div class="contenedor">
       <div class="text-center mb-16">
-        <h2 class="text-3xl font-bold text-gray-900 mb-4">
-          Impacto medible de la IA en redes
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Capacidades de IA integradas
         </h2>
-        <p class="text-xl text-gray-600">
-          Resultados reales en operaciones de red
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Tecnologías de inteligencia artificial que revolucionan la gestión de infraestructura
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-          <div class="text-5xl font-bold text-purple-600 mb-3">95%</div>
-          <p class="text-gray-700 font-medium">Precisión en predicción de fallos</p>
-        </div>
-        
-        <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-          <div class="text-5xl font-bold text-indigo-600 mb-3">60%</div>
-          <p class="text-gray-700 font-medium">Reducción en tickets de soporte</p>
-        </div>
-        
-        <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-          <div class="text-5xl font-bold text-blue-600 mb-3">40%</div>
-          <p class="text-gray-700 font-medium">Ahorro en consumo energético</p>
-        </div>
-
-        <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-          <div class="text-5xl font-bold text-cyan-600 mb-3">3min</div>
-          <p class="text-gray-700 font-medium">Auto-resolución promedio de incidentes</p>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['chip', 'escudo', 'rayo'];
+          const colores = ['morado', 'azul', 'verde'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- Arquitectura de IA en la Red -->
-  <section class="py-20 bg-white">
+  <!-- Stack tecnológico (sin imágenes, más técnico) -->
+  <section class="py-16 lg:py-20 bg-white">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Arquitectura de inteligencia distribuida
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Stack de IA en producción
+        </h2>
+        <p class="text-xl text-gray-600">
+          Arquitectura que potencia nuestras soluciones inteligentes
+        </p>
+      </div>
 
-      <div class="max-w-6xl mx-auto">
-        <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-10">
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
-            <!-- Edge AI -->
-            <div class="bg-white rounded-xl p-6 shadow-md">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center">
-                  <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
-                  </svg>
-                </div>
-                <h3 class="font-bold text-gray-900">Edge AI</h3>
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <!-- Modelos -->
+          <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 border border-purple-200">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+                </svg>
               </div>
-              <ul class="space-y-2 text-sm text-gray-600">
-                <li>• Inferencia local <1ms</li>
-                <li>• Detección de anomalías</li>
-                <li>• Decisiones en tiempo real</li>
-              </ul>
+              <h3 class="text-2xl font-bold text-gray-900">Modelos de ML</h3>
             </div>
-
-            <!-- Core ML -->
-            <div class="bg-white rounded-xl p-6 shadow-md">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 bg-purple-100 rounded-lg flex items-center justify-center">
-                  <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path>
-                  </svg>
-                </div>
-                <h3 class="font-bold text-gray-900">Core ML</h3>
-              </div>
-              <ul class="space-y-2 text-sm text-gray-600">
-                <li>• Optimización de rutas</li>
-                <li>• Balanceo de carga</li>
-                <li>• Orquestación dinámica</li>
-              </ul>
-            </div>
-
-            <!-- Cloud Analytics -->
-            <div class="bg-white rounded-xl p-6 shadow-md">
-              <div class="flex items-center gap-3 mb-4">
-                <div class="w-10 h-10 bg-cyan-100 rounded-lg flex items-center justify-center">
-                  <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
-                  </svg>
-                </div>
-                <h3 class="font-bold text-gray-900">Cloud Analytics</h3>
-              </div>
-              <ul class="space-y-2 text-sm text-gray-600">
-                <li>• Entrenamiento de modelos</li>
-                <li>• Análisis histórico</li>
-                <li>• Predicción avanzada</li>
-              </ul>
-            </div>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-purple-600 font-bold">→</span>
+                <span><strong>Transformers:</strong> BERT y GPT adaptados para análisis de logs</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-600 font-bold">→</span>
+                <span><strong>LSTMs:</strong> Series temporales para predicción de tráfico</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-600 font-bold">→</span>
+                <span><strong>Random Forests:</strong> Clasificación de anomalías</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-purple-600 font-bold">→</span>
+                <span><strong>DNNs:</strong> Redes profundas para optimización</span>
+              </li>
+            </ul>
           </div>
 
-          <p class="text-gray-700 text-center">
-            La arquitectura de IA distribuida de AUDITEL opera en tres capas: <strong>Edge AI</strong> para decisiones instantáneas, <strong>Core ML</strong> para optimización continua, y <strong>Cloud Analytics</strong> para entrenamiento de modelos.
-          </p>
+          <!-- Frameworks -->
+          <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 border border-blue-200">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900">Frameworks</h3>
+            </div>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">→</span>
+                <span><strong>TensorFlow/PyTorch:</strong> Training y inferencia</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">→</span>
+                <span><strong>Kubeflow:</strong> MLOps en Kubernetes</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">→</span>
+                <span><strong>Apache Kafka:</strong> Streaming en tiempo real</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-blue-600 font-bold">→</span>
+                <span><strong>MLflow:</strong> Experimentación y tracking</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Infraestructura -->
+          <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 border border-green-200">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900">Infraestructura</h3>
+            </div>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-green-600 font-bold">→</span>
+                <span><strong>GPUs:</strong> NVIDIA A100/H100 para training</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600 font-bold">→</span>
+                <span><strong>Kubernetes:</strong> Orquestación de contenedores</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600 font-bold">→</span>
+                <span><strong>Ray:</strong> Cómputo distribuido escalable</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-green-600 font-bold">→</span>
+                <span><strong>Feature stores:</strong> Feast para gestión de features</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Gobernanza -->
+          <div class="bg-gradient-to-br from-orange-50 to-amber-50 rounded-2xl p-8 border border-orange-200">
+            <div class="flex items-center gap-3 mb-6">
+              <div class="w-12 h-12 bg-gradient-to-br from-orange-500 to-amber-500 rounded-xl flex items-center justify-center">
+                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                </svg>
+              </div>
+              <h3 class="text-2xl font-bold text-gray-900">Gobernanza</h3>
+            </div>
+            <ul class="space-y-3 text-gray-700">
+              <li class="flex items-start gap-2">
+                <span class="text-orange-600 font-bold">→</span>
+                <span><strong>Explicabilidad:</strong> SHAP y LIME para interpretar modelos</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-orange-600 font-bold">→</span>
+                <span><strong>Auditorías:</strong> Detección de sesgo y fairness</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-orange-600 font-bold">→</span>
+                <span><strong>Compliance:</strong> GDPR y regulaciones locales</span>
+              </li>
+              <li class="flex items-start gap-2">
+                <span class="text-orange-600 font-bold">→</span>
+                <span><strong>Versionado:</strong> Control de modelos en producción</span>
+              </li>
+            </ul>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Casos de Uso -->
-  <section class="py-20 bg-gray-50">
+  <!-- Casos de éxito (solo texto, más compacto) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-purple-50">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Casos de uso principales
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Casos de implementación
+        </h2>
+        <p class="text-xl text-gray-600">
+          Resultados medibles en producción
+        </p>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
-        <!-- Mantenimiento Predictivo -->
-        <div class="bg-white rounded-xl p-8 shadow-lg">
-          <div class="w-12 h-12 bg-gradient-to-br from-purple-500 to-pink-500 rounded-lg flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4">
-            Mantenimiento predictivo
-          </h3>
-          <p class="text-gray-600 mb-4">
-            Algoritmos de ML analizan patrones de temperatura, vibración y tráfico para predecir fallos 14 días antes de ocurrir.
-          </p>
-          <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-lg p-4">
-            <div class="flex justify-between items-center">
-              <span class="text-sm font-medium text-gray-700">Precisión del modelo</span>
-              <span class="text-sm font-bold text-purple-600">95.2%</span>
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-purple-600">
+          <div class="flex items-start gap-4">
+            <span class="flex-shrink-0 w-12 h-12 bg-purple-100 text-purple-700 rounded-xl flex items-center justify-center font-bold text-xl">
+              01
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Operador Tier-1: Predicción de fallos en fibra óptica</h3>
+              <p class="text-gray-700 mb-4">
+                50TB/día de telemetría analizada con deep learning. Detección de micro-degradaciones 72h antes del fallo.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">84% menos interrupciones</span>
+                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">$12M ahorro anual</span>
+                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold">40% mejora satisfacción</span>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- Optimización de Tráfico -->
-        <div class="bg-white rounded-xl p-8 shadow-lg">
-          <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
-            </svg>
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-blue-600">
+          <div class="flex items-start gap-4">
+            <span class="flex-shrink-0 w-12 h-12 bg-blue-100 text-blue-700 rounded-xl flex items-center justify-center font-bold text-xl">
+              02
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">Hyperscaler: Enfriamiento adaptativo con RL</h3>
+              <p class="text-gray-700 mb-4">
+                200MW de carga con Reinforcement Learning. Ajuste de 15,000 parámetros/segundo para gestión térmica óptima.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">PUE 1.25 → 1.09</span>
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">32MW ahorrados</span>
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold">$18M/año reducción</span>
+              </div>
+            </div>
           </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4">
-            Optimización autónoma de tráfico
-          </h3>
-          <p class="text-gray-600 mb-4">
-            La red aprende patrones de demanda y ajusta QoS dinámicamente sin intervención humana.
-          </p>
-          <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-lg p-4">
-            <div class="flex justify-between items-center">
-              <span class="text-sm font-medium text-gray-700">Mejora en latencia</span>
-              <span class="text-sm font-bold text-blue-600">-47%</span>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-green-600">
+          <div class="flex items-start gap-4">
+            <span class="flex-shrink-0 w-12 h-12 bg-green-100 text-green-700 rounded-xl flex items-center justify-center font-bold text-xl">
+              03
+            </span>
+            <div>
+              <h3 class="text-xl font-bold text-gray-900 mb-2">ISP Global: Detección de DDoS con transformers</h3>
+              <p class="text-gray-700 mb-4">
+                Análisis de vectores de tráfico en 100ms. Distinción automática entre picos legítimos y ataques volumétricos.
+              </p>
+              <div class="flex flex-wrap gap-4">
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">99.7% precisión</span>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">&lt;500ms respuesta</span>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold">0 falsos positivos</span>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Estadísticas de impacto -->
+  <section class="py-20 bg-gradient-to-br from-purple-900 via-blue-900 to-purple-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Impacto medible de la IA
+        </h2>
+        <p class="text-xl text-white/90">
+          Resultados comprobados en implementaciones reales
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+            70%
+          </div>
+          <p class="text-lg text-white/90">
+            Reducción en tiempo de resolución
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            85%
+          </div>
+          <p class="text-lg text-white/90">
+            Problemas sin intervención humana
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            45%
+          </div>
+          <p class="text-lg text-white/90">
+            Mejora en eficiencia energética
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            99.7%
+          </div>
+          <p class="text-lg text-white/90">
+            Precisión en predicción de fallos
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Contactar a un experto"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

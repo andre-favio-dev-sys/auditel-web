@@ -1,7 +1,9 @@
 ---
 // src/pages/sectores/transporte.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { sectoresDetalle } from '../../datos/subpaginas';
 
 const contenido = sectoresDetalle['transporte'];
@@ -15,114 +17,208 @@ const contenido = sectoresDetalle['transporte'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Métricas de Flota en Tiempo Real -->
-  <section class="py-20 bg-gradient-to-br from-blue-900 to-gray-900 text-white">
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
+
+      <div class="bg-gradient-to-r from-orange-50 to-amber-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Conectividad para logística
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-orange-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Visualización de ecosistema (ICONOS sin imágenes) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-orange-900 via-red-900 to-orange-900 text-white">
     <div class="contenedor">
-      <div class="text-center mb-12">
-        <h2 class="text-3xl font-bold mb-4">
-          Visibilidad total de tu flota
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Ecosistema conectado
         </h2>
-        <p class="text-xl text-blue-200">
-          Métricas clave en una sola plataforma
+        <p class="text-xl text-white/90">
+          Todos los elementos de la cadena logística comunicados
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-          <div class="flex items-center gap-3 mb-3">
-            <svg class="w-8 h-8 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
-            </svg>
-            <span class="text-sm font-semibold text-cyan-400">UBICACIÓN</span>
+      <div class="max-w-6xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <!-- Vehículos -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-orange-400 to-red-400 rounded-xl flex items-center justify-center mx-auto mb-6">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Flotas conectadas</h3>
+            <p class="text-white/80 text-sm">
+              Telemetría en tiempo real de vehículos
+            </p>
           </div>
-          <p class="text-3xl font-bold mb-2">98.7%</p>
-          <p class="text-sm text-blue-200">Precisión GPS (±3m)</p>
-        </div>
 
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-          <div class="flex items-center gap-3 mb-3">
-            <svg class="w-8 h-8 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-            </svg>
-            <span class="text-sm font-semibold text-green-400">EFICIENCIA</span>
+          <!-- Almacenes -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-xl flex items-center justify-center mx-auto mb-6">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Centros de distribución</h3>
+            <p class="text-white/80 text-sm">
+              Inventario sincronizado IoT
+            </p>
           </div>
-          <p class="text-3xl font-bold mb-2">-22%</p>
-          <p class="text-sm text-blue-200">Consumo combustible vs. manual</p>
-        </div>
 
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-          <div class="flex items-center gap-3 mb-3">
-            <svg class="w-8 h-8 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <span class="text-sm font-semibold text-yellow-400">ENTREGAS</span>
+          <!-- Rutas -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center mx-auto mb-6">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Optimización IA</h3>
+            <p class="text-white/80 text-sm">
+              Rutas dinámicas en tiempo real
+            </p>
           </div>
-          <p class="text-3xl font-bold mb-2">±12min</p>
-          <p class="text-sm text-blue-200">Precisión en ETA predicho</p>
-        </div>
 
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20">
-          <div class="flex items-center gap-3 mb-3">
-            <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-            <span class="text-sm font-semibold text-purple-400">UPTIME</span>
+          <!-- Última milla -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20 text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center mx-auto mb-6">
+              <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+              </svg>
+            </div>
+            <h3 class="text-xl font-bold mb-3">Última milla</h3>
+            <p class="text-white/80 text-sm">
+              Tracking hasta puerta del cliente
+            </p>
           </div>
-          <p class="text-3xl font-bold mb-2">99.4%</p>
-          <p class="text-sm text-blue-200">Disponibilidad conectividad</p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Casos de éxito con íconos -->
-  <section class="py-20 bg-white">
+  <!-- Características técnicas -->
+  <section class="py-16 lg:py-20 bg-white">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Aplicaciones en el mundo real
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Tecnologías de movilidad inteligente
+        </h2>
+      </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-        <div class="text-center">
-          <div class="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg class="w-10 h-10 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path d="M9 17a2 2 0 11-4 0 2 2 0 014 0zM19 17a2 2 0 11-4 0 2 2 0 014 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"></path>
-            </svg>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['red', 'chip', 'grafico'];
+          const colores = ['naranja', 'azul', 'verde'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Caso de uso CON imagen -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-orange-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Logística en acción
+        </h2>
+      </div>
+
+      <SeccionConImagen
+        etiqueta="E-commerce global"
+        titulo="5,000 vehículos con IA predictiva"
+        contenido="Operador logístico con 5,000 vehículos implementó plataforma de optimización con IA. Sistema predice demanda con 72h de anticipación y ajusta rutas dinámicamente por tráfico, clima y disponibilidad. Reducción de 18% en kilometraje vacío y 22% mejora en entregas a tiempo."
+        imagen="/assets/movilidad_inteligente.jpg"
+        puntosClave={[
+          "5,000 vehículos monitoreados 24/7",
+          "18% reducción en km vacíos",
+          "22% mejora en puntualidad"
+        ]}
+        posicionImagen="derecha"
+        colorEtiqueta="naranja"
+      />
+    </div>
+  </section>
+
+  <!-- Métricas de optimización -->
+  <section class="py-20 bg-gradient-to-br from-orange-900 via-amber-900 to-orange-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Impacto en operaciones
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            23%
           </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Flotas last-mile</h3>
-          <p class="text-gray-600">
-            500+ vehículos con trackers LTE-M. Geofencing automático. Scoring de conductores. Reducción de combustible 18%.
+          <p class="text-lg text-white/90">
+            Reducción en costos de combustible
           </p>
         </div>
 
-        <div class="text-center">
-          <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg class="w-10 h-10 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path>
-            </svg>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            95%
           </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Cold chain</h3>
-          <p class="text-gray-600">
-            Contenedores refrigerados con sensores de temperatura. Alertas si cadena de frío se rompe. Compliance HACCP automático.
+          <p class="text-lg text-white/90">
+            Precisión en ETAs
           </p>
         </div>
 
-        <div class="text-center">
-          <div class="w-20 h-20 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <svg class="w-10 h-10 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"></path>
-            </svg>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
+            30%
           </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-3">Puertos automatizados</h3>
-          <p class="text-gray-600">
-            AGVs en terminal de containers. 5G privado para control. Throughput +35%. Seguridad laboral mejorada.
+          <p class="text-lg text-white/90">
+            Mejora en utilización de flota
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            40%
+          </div>
+          <p class="text-lg text-white/90">
+            Reducción en tiempo de entrega
           </p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Optimizar mi flota"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

@@ -54,12 +54,12 @@ export const navegacionPrincipal: ItemNavegacion[] = [
         descripcion: "Operadores de cable"
       },
       {
-        titulo: "Proveedores de telecomunicaciones",
+        titulo: "Telecomunicaciones",
         ruta: "/soluciones/telecomunicaciones",
         descripcion: "Redes de alto rendimiento"
       },
       {
-        titulo: "Entidades públicas",
+        titulo: "Sector público",
         ruta: "/soluciones/sector-publico",
         descripcion: "Defensa y gobierno"
       },
@@ -75,15 +75,19 @@ export const navegacionPrincipal: ItemNavegacion[] = [
     ruta: "/innovacion",
     subItems: [
       {
+        titulo: "Redes impulsadas por IA",
+        ruta: "/innovacion/redes-ia"
+      },
+      {
         titulo: "Tecnologías cuánticas",
         ruta: "/innovacion/tecnologias-cuanticas"
       },
       {
-        titulo: "Redes para IA",
-        ruta: "/innovacion/redes-ia"
+        titulo: "Camino a 6G",
+        ruta: "/innovacion/camino-6g"
       },
       {
-        titulo: "Automatización de redes",
+        titulo: "Automatización avanzada",
         ruta: "/innovacion/automatizacion"
       }
     ]
@@ -94,7 +98,7 @@ export const navegacionPrincipal: ItemNavegacion[] = [
     subItems: [
       {
         titulo: "Quiénes somos",
-        ruta: "/nosotros/quienes-somos"
+        ruta: "/nosotros"
       },
       {
         titulo: "Carreras",
@@ -103,7 +107,40 @@ export const navegacionPrincipal: ItemNavegacion[] = [
       {
         titulo: "Sostenibilidad",
         ruta: "/nosotros/sostenibilidad"
+      },
+      {
+        titulo: "Contacto",
+        ruta: "/contacto"
       }
     ]
   }
 ];
+
+// Navegación del footer (centralizada y sincronizada)
+export const menuFooter = {
+  sectores: [
+    { titulo: "Empresas críticas", ruta: "/sectores/empresas-criticas" },
+    { titulo: "Infraestructura digital", ruta: "/sectores/infraestructura-digital" },
+    { titulo: "Manufactura", ruta: "/sectores/manufactura" },
+    { titulo: "Transporte", ruta: "/sectores/transporte" },
+    { titulo: "Entretenimiento", ruta: "/sectores/entretenimiento" }
+  ],
+  soluciones: [
+    { titulo: "Proveedores de servicios", ruta: "/soluciones/proveedores-servicios" },
+    { titulo: "Telecomunicaciones", ruta: "/soluciones/telecomunicaciones" },
+    { titulo: "Sector público", ruta: "/soluciones/sector-publico" },
+    { titulo: "Ciudades inteligentes", ruta: "/soluciones/ciudades-inteligentes" }
+  ],
+  innovacion: [
+    { titulo: "Redes impulsadas por IA", ruta: "/innovacion/redes-ia" },
+    { titulo: "Tecnologías cuánticas", ruta: "/innovacion/tecnologias-cuanticas" },
+    { titulo: "Camino a 6G", ruta: "/innovacion/camino-6g" },
+    { titulo: "Automatización avanzada", ruta: "/innovacion/automatizacion" }
+  ],
+  empresa: [
+    { titulo: "Quiénes somos", ruta: "/nosotros" },
+    { titulo: "Carreras", ruta: "/nosotros/carreras" },
+    { titulo: "Sostenibilidad", ruta: "/nosotros/sostenibilidad" },
+    { titulo: "Contacto", ruta: "/contacto" }
+  ]
+};

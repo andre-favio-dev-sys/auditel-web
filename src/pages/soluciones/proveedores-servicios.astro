@@ -16,4 +16,65 @@ const contenido = solucionesDetalle['proveedores-servicios'];
   heroImagen={contenido.imagenHero}
 >
   <PaginaDetalle contenido={contenido} />
+  
+  <!-- ROI para operadores -->
+  <section class="py-20 bg-gradient-to-br from-blue-50 to-cyan-50">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Retorno de inversión comprobado
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+        <div class="bg-white rounded-xl p-8 shadow-lg text-center">
+          <div class="text-5xl font-bold text-blue-600 mb-3">35%</div>
+          <p class="text-gray-700 font-medium">Reducción en CapEx con arquitectura abierta</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-lg text-center">
+          <div class="text-5xl font-bold text-green-600 mb-3">60%</div>
+          <p class="text-gray-700 font-medium">Menos tiempo de despliegue de servicios</p>
+        </div>
+
+        <div class="bg-white rounded-xl p-8 shadow-lg text-center">
+          <div class="text-5xl font-bold text-purple-600 mb-3">10Gbps</div>
+          <p class="text-gray-700 font-medium">Velocidades DOCSIS 4.0 sobre HFC</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Migración sin disrución -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
+        Migración sin disrupción
+      </h2>
+
+      <div class="max-w-4xl mx-auto space-y-6">
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Evaluación de red existente</h3>
+            <p class="text-gray-600">Auditoría completa de infraestructura actual y puntos de mejora</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Despliegue gradual</h3>
+            <p class="text-gray-600">Implementación por zonas sin afectar servicio a suscriptores</p>
+          </div>
+        </div>
+
+        <div class="flex gap-4 items-start">
+          <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
+          <div>
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Capacitación de equipo técnico</h3>
+            <p class="text-gray-600">Formación completa en nuevas plataformas y herramientas</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 </LayoutInterno>

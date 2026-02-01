@@ -20,7 +20,7 @@ export const soluciones: Solucion[] = [
       "Latencia casi nula",
       "Integración de IA nativa"
     ],
-    imagen: "/assets/solucion-6g.jpg"
+    imagen: "/assets/seguridad.jpg"
   },
   {
     id: "tecnologias-cuanticas",
@@ -32,7 +32,7 @@ export const soluciones: Solucion[] = [
       "Procesamiento exponencial",
       "Protección a largo plazo"
     ],
-    imagen: "/assets/solucion-cuantica.jpg"
+    imagen: "/assets/digital.jpg"
   },
   {
     id: "redes-ia",
@@ -44,7 +44,7 @@ export const soluciones: Solucion[] = [
       "Predicción de fallos",
       "Eficiencia energética"
     ],
-    imagen: "/assets/solucion-ia.jpg"
+    imagen: "/assets/IA.jpg"
   },
   {
     id: "automatizacion-redes",
@@ -56,7 +56,7 @@ export const soluciones: Solucion[] = [
       "Gestión centralizada",
       "Reducción de costos operativos"
     ],
-    imagen: "/assets/solucion-automatizacion.jpg"
+    imagen: "/assets/automatizacion2.jpg"
   }
 ];
 

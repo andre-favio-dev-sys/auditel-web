@@ -1,0 +1,139 @@
+---
+// src/pages/noticias/index.astro
+import LayoutBase from '../../layouts/LayoutBase.astro';
+
+const noticias = [
+  {
+    fecha: '15 de enero, 2026',
+    categoria: 'Innovación',
+    titulo: 'AUDITEL presenta avances en comunicaciones cuánticas',
+    extracto: 'Nueva tecnología de distribución de claves cuánticas alcanza récord de distancia en pruebas de campo.',
+    imagen: '/assets/noticia-cuantica.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '10 de enero, 2026',
+    categoria: 'Smart Cities',
+    titulo: 'Alianza estratégica para ciudades inteligentes',
+    extracto: 'Colaboración con gobiernos municipales para desplegar infraestructura 5G en 20 ciudades.',
+    imagen: '/assets/noticia-smart-city.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '5 de enero, 2026',
+    categoria: 'Sostenibilidad',
+    titulo: 'Compromiso con energía renovable',
+    extracto: 'AUDITEL alcanza 100% de operaciones con energía limpia a nivel global.',
+    imagen: '/assets/noticia-renovable.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '28 de diciembre, 2025',
+    categoria: 'Tecnología',
+    titulo: 'Lanzamiento de plataforma Open RAN',
+    extracto: 'Nueva solución de radio acceso abierto compatible con múltiples vendors reduce costos operativos en 35%.',
+    imagen: '/assets/noticia-openran.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '20 de diciembre, 2025',
+    categoria: 'Reconocimientos',
+    titulo: 'Premiados por innovación en IA para redes',
+    extracto: 'Reconocimiento internacional por soluciones de machine learning aplicado a optimización de tráfico.',
+    imagen: '/assets/noticia-premio.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '15 de diciembre, 2025',
+    categoria: 'Infraestructura',
+    titulo: 'Nuevo datacenter hyperscale en Latinoamérica',
+    extracto: 'Inauguración de instalación de 50MW con arquitectura spine-leaf escalable a 100,000 servidores.',
+    imagen: '/assets/noticia-datacenter.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '8 de diciembre, 2025',
+    categoria: 'Seguridad',
+    titulo: 'Certificación FIPS 140-3 para productos gubernamentales',
+    extracto: 'Línea completa de equipos certificados para uso en agencias federales y defensa.',
+    imagen: '/assets/noticia-seguridad.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '1 de diciembre, 2025',
+    categoria: 'Investigación',
+    titulo: 'Avances en comunicaciones terahertz para 6G',
+    extracto: 'Laboratorio alcanza transmisión exitosa a 300 GHz con throughput de 1 Tbps en distancias cortas.',
+    imagen: '/assets/noticia-6g.jpg',
+    slug: '#'
+  },
+  {
+    fecha: '25 de noviembre, 2025',
+    categoria: 'Partners',
+    titulo: 'Colaboración con universidades líderes en 5G',
+    extracto: 'Programa conjunto de investigación con 15 instituciones académicas en 3 continentes.',
+    imagen: '/assets/noticia-universidad.jpg',
+    slug: '#'
+  }
+];
+---
+
+<LayoutBase 
+  titulo="Noticias | AUDITEL"
+  descripcion="Mantente informado sobre los últimos avances, proyectos e iniciativas de AUDITEL"
+>
+  <!-- Hero -->
+  <section class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-20">
+    <div class="contenedor">
+      <div class="max-w-4xl mx-auto text-center">
+        <h1 class="text-4xl lg:text-5xl font-bold mb-6">
+          Lo último de AUDITEL
+        </h1>
+        <p class="text-xl text-white/90 leading-relaxed">
+          Mantente informado sobre nuestros avances e iniciativas
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid de noticias -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {noticias.map((noticia) => (
+          <article class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
+            <!-- Imagen -->
+            <div class="relative h-48 bg-gradient-to-br from-blue-500 to-cyan-500">
+              <div class="absolute inset-0 bg-cover bg-center" style={`background-image: url('${noticia.imagen}');`}></div>
+              <div class="absolute top-4 left-4">
+                <span class="inline-block px-3 py-1 bg-white/90 backdrop-blur-sm text-blue-600 text-xs font-semibold rounded-full">
+                  {noticia.categoria}
+                </span>
+              </div>
+            </div>
+
+            <!-- Contenido -->
+            <div class="p-6">
+              <p class="text-sm text-gray-500 mb-3">{noticia.fecha}</p>
+              <h3 class="text-xl font-bold text-gray-900 mb-3 leading-tight">
+                {noticia.titulo}
+              </h3>
+              <p class="text-gray-600 mb-4 leading-relaxed">
+                {noticia.extracto}
+              </p>
+              <a 
+                href={noticia.slug}
+                class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all"
+              >
+                Leer más
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+                </svg>
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</LayoutBase>

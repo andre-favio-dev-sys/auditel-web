@@ -1,7 +1,9 @@
 ---
 // src/pages/sectores/infraestructura-digital.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { sectoresDetalle } from '../../datos/subpaginas';
 
 const contenido = sectoresDetalle['infraestructura-digital'];
@@ -15,155 +17,194 @@ const contenido = sectoresDetalle['infraestructura-digital'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Comparativa Visual: Tradicional vs Moderna -->
-  <section class="py-20 bg-white">
-    <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-4 text-center">
-        Arquitectura tradicional vs. Cloud-Native
-      </h2>
-      <p class="text-xl text-gray-600 mb-12 text-center max-w-3xl mx-auto">
-        Por qué las arquitecturas legacy no escalan para workloads modernos
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
       </p>
 
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Arquitectura Tradicional -->
-        <div class="bg-red-50 rounded-2xl p-8 border-2 border-red-200">
-          <div class="flex items-center gap-3 mb-6">
-            <svg class="w-8 h-8 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-            <h3 class="text-2xl font-bold text-gray-900">Arquitectura Legacy</h3>
-          </div>
-          
-          <ul class="space-y-4">
-            <li class="flex items-start gap-3">
-              <span class="text-red-600 font-bold">×</span>
-              <div>
-                <p class="font-semibold text-gray-900">Three-tier colapsado</p>
-                <p class="text-sm text-gray-600">Core-aggregation-access con uplinks sobresuscritos 20:1</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-red-600 font-bold">×</span>
-              <div>
-                <p class="font-semibold text-gray-900">Spanning Tree Protocol</p>
-                <p class="text-sm text-gray-600">50% de enlaces bloqueados, convergencia en segundos</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-red-600 font-bold">×</span>
-              <div>
-                <p class="font-semibold text-gray-900">Configuración manual</p>
-                <p class="text-sm text-gray-600">CLI por switch, días para provisioning de VLANs</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-red-600 font-bold">×</span>
-              <div>
-                <p class="font-semibold text-gray-900">Vendor lock-in</p>
-                <p class="text-sm text-gray-600">Protocolos propietarios, migración costosa</p>
-              </div>
-            </li>
-          </ul>
-        </div>
-
-        <!-- Arquitectura Moderna -->
-        <div class="bg-green-50 rounded-2xl p-8 border-2 border-green-200">
-          <div class="flex items-center gap-3 mb-6">
-            <svg class="w-8 h-8 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-            </svg>
-            <h3 class="text-2xl font-bold text-gray-900">Fabric Cloud-Native</h3>
-          </div>
-          
-          <ul class="space-y-4">
-            <li class="flex items-start gap-3">
-              <span class="text-green-600 font-bold">✓</span>
-              <div>
-                <p class="font-semibold text-gray-900">Spine-Leaf sin bloqueo</p>
-                <p class="text-sm text-gray-600">Bandwidth 1:1, cualquier-a-cualquier en <10μs</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-green-600 font-bold">✓</span>
-              <div>
-                <p class="font-semibold text-gray-900">ECMP multi-path</p>
-                <p class="text-sm text-gray-600">Todos los uplinks activos, convergencia <100ms</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-green-600 font-bold">✓</span>
-              <div>
-                <p class="font-semibold text-gray-900">SDN automatizado</p>
-                <p class="text-sm text-gray-600">API-driven, tenant en <60 segundos</p>
-              </div>
-            </li>
-            <li class="flex items-start gap-3">
-              <span class="text-green-600 font-bold">✓</span>
-              <div>
-                <p class="font-semibold text-gray-900">Multi-vendor con whitebox</p>
-                <p class="text-sm text-gray-600">Open networking, CapEx reducido 40%</p>
-              </div>
-            </li>
-          </ul>
+      <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Capacidades clave
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Tabla de Specs Técnicas -->
-  <section class="py-20 bg-gray-50">
+  <!-- Arquitectura visual simple (sin diagrama complejo) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-blue-900 via-cyan-900 to-blue-900 text-white">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Especificaciones técnicas referenciales
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Arquitectura moderna de datacenter
+        </h2>
+        <p class="text-xl text-white/90">
+          Diseño que escala de 100 a 100,000 servidores
+        </p>
+      </div>
 
-      <div class="max-w-5xl mx-auto overflow-x-auto">
-        <table class="w-full bg-white rounded-xl shadow-md overflow-hidden">
-          <thead class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
-            <tr>
-              <th class="px-6 py-4 text-left font-semibold">Componente</th>
-              <th class="px-6 py-4 text-left font-semibold">Small (100 racks)</th>
-              <th class="px-6 py-4 text-left font-semibold">Medium (500 racks)</th>
-              <th class="px-6 py-4 text-left font-semibold">Large (2000+ racks)</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
-              <td class="px-6 py-4 font-medium text-gray-900">Switches Spine</td>
-              <td class="px-6 py-4 text-gray-700">2x 3.2Tbps</td>
-              <td class="px-6 py-4 text-gray-700">4x 6.4Tbps</td>
-              <td class="px-6 py-4 text-gray-700">8x 25.6Tbps</td>
-            </tr>
-            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
-              <td class="px-6 py-4 font-medium text-gray-900">Switches Leaf</td>
-              <td class="px-6 py-4 text-gray-700">20x 100G</td>
-              <td class="px-6 py-4 text-gray-700">50x 100G</td>
-              <td class="px-6 py-4 text-gray-700">200x 400G</td>
-            </tr>
-            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
-              <td class="px-6 py-4 font-medium text-gray-900">Puertos por Server</td>
-              <td class="px-6 py-4 text-gray-700">2x 25G bonded</td>
-              <td class="px-6 py-4 text-gray-700">2x 100G bonded</td>
-              <td class="px-6 py-4 text-gray-700">2x 200G bonded</td>
-            </tr>
-            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
-              <td class="px-6 py-4 font-medium text-gray-900">Latencia E-W</td>
-              <td class="px-6 py-4 text-gray-700">&lt; 5μs</td>
-              <td class="px-6 py-4 text-gray-700">&lt; 8μs</td>
-              <td class="px-6 py-4 text-gray-700">&lt; 12μs</td>
-            </tr>
-            <tr class="hover:bg-blue-50 transition-all duration-300 ease-in-out">
-              <td class="px-6 py-4 font-medium text-gray-900">Storage Fabric</td>
-              <td class="px-6 py-4 text-gray-700">FC 32G</td>
-              <td class="px-6 py-4 text-gray-700">NVMe-oF/TCP</td>
-              <td class="px-6 py-4 text-gray-700">NVMe-oF/RoCE</td>
-            </tr>
-          </tbody>
-        </table>
+      <div class="max-w-4xl mx-auto">
+        <!-- 3 capas visuales simples -->
+        <div class="space-y-6">
+          <!-- Capa 1: Core/Spine -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-400 rounded-xl flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-3">Capa Core (Spine)</h3>
+                <p class="text-white/90 mb-4">
+                  Switches de 400G x 32 puertos que interconectan toda la red. Sin congestión, bandwidth 1:1 garantizado.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-3 py-1 bg-cyan-500/30 rounded-lg text-sm">400G uplinks</span>
+                  <span class="px-3 py-1 bg-cyan-500/30 rounded-lg text-sm">ECMP routing</span>
+                  <span class="px-3 py-1 bg-cyan-500/30 rounded-lg text-sm">Latency <500ns</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capa 2: Distribution/Leaf -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-indigo-400 rounded-xl flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-3">Capa Distribution (Leaf)</h3>
+                <p class="text-white/90 mb-4">
+                  Top-of-Rack switches que conectan servidores. Cada rack: 40 servidores dual-homed para redundancia total.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-3 py-1 bg-blue-500/30 rounded-lg text-sm">100G server links</span>
+                  <span class="px-3 py-1 bg-blue-500/30 rounded-lg text-sm">VXLAN overlay</span>
+                  <span class="px-3 py-1 bg-blue-500/30 rounded-lg text-sm">RDMA ready</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Capa 3: Compute -->
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center">
+                  <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+                  </svg>
+                </div>
+              </div>
+              <div class="flex-1">
+                <h3 class="text-2xl font-bold mb-3">Capa Compute</h3>
+                <p class="text-white/90 mb-4">
+                  Servidores con NICs 100G dual-port. Soporte para cargas mixtas: VMs tradicionales, containers, AI/ML workloads.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                  <span class="px-3 py-1 bg-purple-500/30 rounded-lg text-sm">Dual 100G NICs</span>
+                  <span class="px-3 py-1 bg-purple-500/30 rounded-lg text-sm">SR-IOV enabled</span>
+                  <span class="px-3 py-1 bg-purple-500/30 rounded-lg text-sm">GPU clusters</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats rápidas -->
+        <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 text-center">
+            <div class="text-4xl font-bold text-cyan-300 mb-2">51.2 Tbps</div>
+            <p class="text-sm text-white/80">Capacidad total</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 text-center">
+            <div class="text-4xl font-bold text-cyan-300 mb-2">&lt;500ns</div>
+            <p class="text-sm text-white/80">Latencia switch</p>
+          </div>
+          <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 border border-white/20 text-center">
+            <div class="text-4xl font-bold text-cyan-300 mb-2">100K+</div>
+            <p class="text-sm text-white/80">Servidores soportados</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
+
+  <!-- Características técnicas (cards sin imágenes) -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Tecnologías avanzadas
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['red', 'chip', 'nube'];
+          const colores = ['azul', 'morado', 'verde'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Caso de uso con imagen (solo UNO) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Datacenter en producción
+        </h2>
+      </div>
+
+      <SeccionConImagen
+        etiqueta="Caso de estudio"
+        titulo="Hyperscaler europeo: 50,000 servidores"
+        contenido="Operador cloud desplegó fabric CLOS de 3 niveles para soportar 50,000 servidores con cargas mixtas (compute, storage, AI training). Arquitectura permite crecer a 100,000 sin cambios estructurales. RDMA over Ethernet (RoCE v2) habilita clusters HPC de 10,000+ GPUs con latencias <5μs."
+        imagen="/assets/host.jpg"
+        puntosClave={[
+          "50,000 servidores en producción",
+          "Escalable a 100,000 sin rediseño",
+          "RoCE v2 para cargas HPC/AI"
+        ]}
+        posicionImagen="derecha"
+        colorEtiqueta="azul"
+      />
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Consultar arquitectura"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

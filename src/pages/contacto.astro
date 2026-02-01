@@ -1,0 +1,257 @@
+---
+// src/pages/contacto.astro
+import LayoutInterno from '../layouts/LayoutInterno.astro';
+
+const departamentos = [
+  {
+    titulo: 'Ventas corporativas',
+    descripcion: 'Soluciones empresariales y operadores',
+    email: 'ventas@auditel.com',
+    telefono: '+51 1 234 5678',
+    svg: 'briefcase'
+  },
+  {
+    titulo: 'Soporte técnico',
+    descripcion: 'Asistencia 24/7 y documentación',
+    email: 'soporte@auditel.com',
+    telefono: '+51 1 234 5679',
+    svg: 'support'
+  },
+  {
+    titulo: 'Alianzas estratégicas',
+    descripcion: 'Colaboraciones y partnerships',
+    email: 'partners@auditel.com',
+    telefono: '+51 1 234 5680',
+    svg: 'handshake'
+  },
+  {
+    titulo: 'Investigación y desarrollo',
+    descripcion: 'AUDITEL Labs e innovación',
+    email: 'labs@auditel.com',
+    telefono: '+51 1 234 5681',
+    svg: 'research'
+  },
+  {
+    titulo: 'Relaciones con medios',
+    descripcion: 'Prensa y comunicación corporativa',
+    email: 'prensa@auditel.com',
+    telefono: '+51 1 234 5682',
+    svg: 'media'
+  },
+  {
+    titulo: 'Recursos humanos',
+    descripcion: 'Oportunidades de carrera',
+    email: 'carreras@auditel.com',
+    telefono: '+51 1 234 5683',
+    svg: 'users'
+  }
+];
+
+const oficinas = [
+  { region: 'América', pais: 'Perú', ciudad: 'Lima', direccion: 'Av. Javier Prado 123, San Isidro', tel: '+51 1 234 5678' },
+  { region: 'América', pais: 'México', ciudad: 'Ciudad de México', direccion: 'Paseo de la Reforma 250', tel: '+52 55 1234 5678' },
+  { region: 'América', pais: 'Brasil', ciudad: 'São Paulo', direccion: 'Av. Paulista 1000', tel: '+55 11 3456 7890' },
+  { region: 'América', pais: 'Estados Unidos', ciudad: 'San Francisco, CA', direccion: 'Market Street 350', tel: '+1 415 555 0100' },
+  { region: 'Europa', pais: 'España', ciudad: 'Madrid', direccion: 'Paseo de la Castellana 95', tel: '+34 91 123 4567' },
+  { region: 'Europa', pais: 'Alemania', ciudad: 'Múnich', direccion: 'Karlstraße 45', tel: '+49 89 1234 5678' },
+  { region: 'Europa', pais: 'Reino Unido', ciudad: 'Londres', direccion: 'Oxford Street 200', tel: '+44 20 7123 4567' },
+  { region: 'Asia-Pacífico', pais: 'Singapur', ciudad: 'Marina Bay', direccion: 'Raffles Avenue 10', tel: '+65 6123 4567' },
+  { region: 'Asia-Pacífico', pais: 'Japón', ciudad: 'Tokio', direccion: 'Shibuya 3-chome', tel: '+81 3 1234 5678' }
+];
+
+const svgIcons = {
+  briefcase: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>',
+  support: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path>',
+  handshake: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>',
+  research: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path>',
+  media: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"></path>',
+  users: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>'
+};
+---
+
+<LayoutInterno
+  titulo="Contacto"
+  descripcion="Conecta con nuestros expertos en conectividad global"
+  heroTitulo="Conecta con AUDITEL"
+  heroSubtitulo="CONTACTO GLOBAL"
+  heroDescripcion="Nuestro equipo está disponible para ayudarte a transformar tu infraestructura de red"
+  heroImagen="/assets/hero-contacto.jpg"
+>
+  <!-- Departamentos -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Departamentos
+        </h2>
+        <p class="text-xl text-gray-600">
+          Selecciona el área apropiada para tu consulta
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        {departamentos.map((dept) => (
+          <div class="bg-white border border-gray-200 rounded-lg p-8 hover:border-blue-500 hover:shadow-xl transition-all duration-300">
+            <div class="w-14 h-14 bg-blue-50 rounded-lg flex items-center justify-center mb-6">
+              <svg class="w-8 h-8 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <Fragment set:html={svgIcons[dept.svg]} />
+              </svg>
+            </div>
+            
+            <h3 class="text-xl font-bold text-gray-900 mb-2">
+              {dept.titulo}
+            </h3>
+            <p class="text-gray-600 mb-6 text-sm">
+              {dept.descripcion}
+            </p>
+            
+            <div class="space-y-3 border-t border-gray-100 pt-6">
+              <a href={`mailto:${dept.email}`} class="flex items-center gap-2 text-blue-600 hover:text-blue-700 font-medium text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                {dept.email}
+              </a>
+              <a href={`tel:${dept.telefono}`} class="flex items-center gap-2 text-gray-700 text-sm">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                </svg>
+                {dept.telefono}
+              </a>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Oficinas globales -->
+  <section class="py-20 bg-gray-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl font-bold text-gray-900 mb-4">
+          Oficinas globales
+        </h2>
+        <p class="text-xl text-gray-600">
+          Presencia en 3 continentes
+        </p>
+      </div>
+
+      <div class="max-w-7xl mx-auto space-y-8">
+        {['América', 'Europa', 'Asia-Pacífico'].map((region) => (
+          <div class="bg-white rounded-xl shadow-lg overflow-hidden">
+            <div class="bg-blue-900 px-8 py-5">
+              <h3 class="text-2xl font-bold text-white flex items-center gap-3">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                {region}
+              </h3>
+            </div>
+            <div class="p-8">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                {oficinas.filter(o => o.region === region).map((oficina) => (
+                  <div class="border border-gray-200 rounded-lg p-6 hover:border-blue-500 hover:shadow-md transition-all">
+                    <div class="flex items-start gap-3 mb-4">
+                      <div class="w-10 h-10 bg-blue-50 rounded-full flex items-center justify-center flex-shrink-0">
+                        <svg class="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        </svg>
+                      </div>
+                      <div>
+                        <p class="font-bold text-gray-900 text-sm">{oficina.pais}</p>
+                        <p class="text-xs text-gray-600">{oficina.ciudad}</p>
+                      </div>
+                    </div>
+                    <p class="text-xs text-gray-500 mb-3">{oficina.direccion}</p>
+                    <a href={`tel:${oficina.tel}`} class="text-blue-600 font-semibold text-sm hover:underline flex items-center gap-1">
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path>
+                      </svg>
+                      {oficina.tel}
+                    </a>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Soporte técnico -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="max-w-5xl mx-auto">
+        <div class="bg-gradient-to-r from-blue-900 to-blue-800 rounded-2xl p-12 text-white shadow-xl">
+          <div class="text-center">
+            <div class="w-16 h-16 bg-white/10 rounded-full flex items-center justify-center mx-auto mb-6">
+              <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+              </svg>
+            </div>
+            <h2 class="text-3xl font-bold mb-4">
+              Soporte técnico especializado
+            </h2>
+            <p class="text-xl text-blue-100 mb-8">
+              Accede a documentación técnica, base de conocimientos y soporte 24/7
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+              <a href="#" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white text-blue-900 font-bold rounded-lg hover:bg-blue-50 transition-all">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Documentación
+              </a>
+              <a href="mailto:soporte@auditel.com" class="inline-flex items-center justify-center gap-2 px-8 py-4 bg-blue-700 text-white font-bold rounded-lg hover:bg-blue-600 transition-all border-2 border-blue-600">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                </svg>
+                Contactar soporte
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Horarios -->
+  <section class="py-12 bg-gray-50 border-t border-gray-200">
+    <div class="contenedor">
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+          <div class="bg-white rounded-lg p-6 border border-gray-200">
+            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Soporte 24/7</h3>
+            <p class="text-sm text-gray-600">Asistencia técnica todo el año</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 border border-gray-200">
+            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+              </svg>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Lun - Vie: 9:00 - 18:00</h3>
+            <p class="text-sm text-gray-600">Ventas y consultas comerciales</p>
+          </div>
+          <div class="bg-white rounded-lg p-6 border border-gray-200">
+            <div class="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-4">
+              <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h3 class="font-bold text-gray-900 mb-2">Respuesta en 24h</h3>
+            <p class="text-sm text-gray-600">Tiempo promedio</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</LayoutInterno>

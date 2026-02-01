@@ -1,45 +1,27 @@
 ---
 // src/componentes/comunes/PiePagina.astro
+import { menuFooter } from '../../datos/navegacion';
+
 const anioActual = new Date().getFullYear();
 
 const enlaces = {
-  sectores: [
-    { titulo: "Empresas críticas", url: "/sectores/empresas-criticas" },
-    { titulo: "Infraestructura IT", url: "/sectores/infraestructura-digital" },
-    { titulo: "Manufactura", url: "/sectores/manufactura" },
-    { titulo: "Transporte y logística", url: "/sectores/transporte" },
-  ],
-  soluciones: [
-    { titulo: "Proveedores de servicios", url: "/soluciones/proveedores-servicios" },
-    { titulo: "Telecomunicaciones", url: "/soluciones/telecomunicaciones" },
-    { titulo: "Sector público", url: "/soluciones/sector-publico" },
-    { titulo: "Ciudades inteligentes", url: "/soluciones/ciudades-inteligentes" },
-  ],
-  innovacion: [
-    { titulo: "Tecnologías cuánticas", url: "/innovacion/tecnologias-cuanticas" },
-    { titulo: "Redes con IA", url: "/innovacion/redes-ia" },
-    { titulo: "Camino a 6G", url: "/innovacion/camino-6g" },
-    { titulo: "Automatización", url: "/innovacion/automatizacion" },
-  ],
-  empresa: [
-    { titulo: "Quiénes somos", url: "/nosotros" },
-    { titulo: "Carreras", url: "/nosotros/carreras" },
-    { titulo: "Sostenibilidad", url: "/nosotros/sostenibilidad" },
-    { titulo: "Contacto", url: "/contacto" },
-  ],
+  sectores: menuFooter.sectores,
+  soluciones: menuFooter.soluciones,
+  innovacion: menuFooter.innovacion,
+  empresa: menuFooter.empresa,
   legal: [
-    { titulo: "Privacidad", url: "/privacidad" },
-    { titulo: "Términos de uso", url: "/terminos" },
-    { titulo: "Cookies", url: "/cookies" },
+    { titulo: "Privacidad", ruta: "/privacidad" },
+    { titulo: "Términos de uso", ruta: "/terminos" },
+    { titulo: "Cookies", ruta: "/cookies" },
   ]
 };
 ---
 
 <footer class="fondo-gradiente-oscuro text-white">
   <div class="contenedor seccion">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 mb-12">
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-8 mb-12">
       
-      <!-- Columna 1: Acerca de -->
+      <!-- Columna 1: Acerca de (ocupa 2 columnas) -->
       <div class="lg:col-span-2">
         <h3 class="text-2xl font-bold mb-6 texto-gradiente-alt">AUDITEL</h3>
         <p class="text-gray-300 leading-relaxed mb-6 text-lg">
@@ -66,7 +48,7 @@ const enlaces = {
         <ul class="space-y-3">
           {enlaces.sectores.map((enlace) => (
             <li>
-              <a href={enlace.url} class="text-gray-300 hover:text-white transicion-rapida inline-block">
+              <a href={enlace.ruta} class="text-gray-300 hover:text-white transicion-rapida inline-block">
                 {enlace.titulo}
               </a>
             </li>
@@ -80,7 +62,7 @@ const enlaces = {
         <ul class="space-y-3">
           {enlaces.soluciones.map((enlace) => (
             <li>
-              <a href={enlace.url} class="text-gray-300 hover:text-white transicion-rapida inline-block">
+              <a href={enlace.ruta} class="text-gray-300 hover:text-white transicion-rapida inline-block">
                 {enlace.titulo}
               </a>
             </li>
@@ -88,13 +70,27 @@ const enlaces = {
         </ul>
       </div>
 
-      <!-- Columna 4: Empresa -->
+      <!-- Columna 4: Innovación (NUEVA) -->
+      <div>
+        <h4 class="font-bold text-lg mb-6">Innovación</h4>
+        <ul class="space-y-3">
+          {enlaces.innovacion.map((enlace) => (
+            <li>
+              <a href={enlace.ruta} class="text-gray-300 hover:text-white transicion-rapida inline-block">
+                {enlace.titulo}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Columna 5: Empresa -->
       <div>
         <h4 class="font-bold text-lg mb-6">Empresa</h4>
         <ul class="space-y-3">
           {enlaces.empresa.map((enlace) => (
             <li>
-              <a href={enlace.url} class="text-gray-300 hover:text-white transicion-rapida inline-block">
+              <a href={enlace.ruta} class="text-gray-300 hover:text-white transicion-rapida inline-block">
                 {enlace.titulo}
               </a>
             </li>
@@ -112,7 +108,7 @@ const enlaces = {
         
         <div class="flex flex-wrap justify-center gap-6">
           {enlaces.legal.map((enlace) => (
-            <a href={enlace.url} class="text-gray-400 hover:text-white text-sm transicion-rapida">
+            <a href={enlace.ruta} class="text-gray-400 hover:text-white text-sm transicion-rapida">
               {enlace.titulo}
             </a>
           ))}

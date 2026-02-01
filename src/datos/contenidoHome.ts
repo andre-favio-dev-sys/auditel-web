@@ -39,7 +39,7 @@ export const heroPrincipal: SeccionHero = {
   descripcion: "Impulsando redes de próxima generación que transforman industrias completas",
   textoCTA: "Descubre nuestras innovaciones",
   enlaceCTA: "/innovacion",
-  imagenFondo: "/assets/conexion.jpg"
+  imagenFondo: "/assets/auditel.jpg"
 };
 
 // Temas destacados (Featured Topics)
@@ -70,7 +70,7 @@ export const temasDestacados: TemaDestacado[] = [
     titulo: "Gestión autónoma de redes",
     descripcion: "Reducción drástica de tiempos operativos mediante automatización completa.",
     enlace: "/innovacion/automatizacion",
-    imagen: "/assets/tema-automatizacion.jpg"
+    imagen: "/assets/automatizacion.jpg"
   }
 ];
 
@@ -121,21 +121,21 @@ export const ultimasNoticias: Noticia[] = [
   {
     titulo: "AUDITEL presenta avances en comunicaciones cuánticas",
     resumen: "Nueva tecnología de distribución de claves cuánticas alcanza récord de distancia en pruebas de campo.",
-    imagen: "/assets/noticia-cuantica.jpg",
+    imagen: "/assets/cuantico.jpg",
     fecha: "15 de enero, 2026",
     enlace: "/noticias/avances-cuanticos"
   },
   {
     titulo: "Alianza estratégica para ciudades inteligentes",
     resumen: "Colaboración con gobiernos municipales para desplegar infraestructura 5G en 20 ciudades.",
-    imagen: "/assets/noticia-ciudades.jpg",
+    imagen: "/assets/5G.jpg",
     fecha: "10 de enero, 2026",
     enlace: "/noticias/ciudades-inteligentes"
   },
   {
     titulo: "Compromiso con energía renovable",
     resumen: "AUDITEL alcanza 100% de operaciones con energía limpia a nivel global.",
-    imagen: "/assets/noticia-sostenibilidad.jpg",
+    imagen: "/assets/renovable.jpg",
     fecha: "5 de enero, 2026",
     enlace: "/noticias/energia-renovable"
   }

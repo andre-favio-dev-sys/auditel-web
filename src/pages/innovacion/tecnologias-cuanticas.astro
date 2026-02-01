@@ -1,7 +1,9 @@
 ---
 // src/pages/innovacion/tecnologias-cuanticas.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { innovacionDetalle } from '../../datos/subpaginas';
 
 const contenido = innovacionDetalle['tecnologias-cuanticas'];
@@ -15,57 +17,282 @@ const contenido = innovacionDetalle['tecnologias-cuanticas'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Timeline: Evolución Cuántica -->
-  <section class="py-20 bg-white">
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
+
+      <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Ventajas de la seguridad cuántica
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Características principales -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-purple-50">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        La evolución de la seguridad cuántica
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Tecnologías cuánticas en desarrollo
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Investigación de frontera en física cuántica aplicada a comunicaciones
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['escudo', 'chip', 'red'];
+          const colores = ['morado', 'azul', 'verde'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Visualización del funcionamiento QKD (con imagen destacada) -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          ¿Cómo funciona QKD?
+        </h2>
+        <p class="text-xl text-gray-600">
+          La física cuántica protegiendo tus comunicaciones
+        </p>
+      </div>
+
+      <!-- Imagen central grande -->
+      <div class="max-w-5xl mx-auto mb-16">
+        <div class="relative h-[400px] lg:h-[500px] rounded-3xl overflow-hidden shadow-2xl">
+          <img 
+            src="/assets/cuantico.jpg" 
+            alt="Distribución cuántica de claves"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-purple-900/80 via-purple-900/40 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 lg:p-12 text-white">
+            <h3 class="text-2xl lg:text-3xl font-bold mb-3">
+              Distribución Cuántica de Claves (QKD)
+            </h3>
+            <p class="text-lg text-white/90">
+              Fotones individuales transmiten bits de información. Cualquier intento de intercepción altera el estado cuántico, detectándose instantáneamente.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pasos del proceso (sin imágenes, más limpio) -->
+      <div class="max-w-4xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+              </svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-900 mb-3">Emisión de fotones</h4>
+            <p class="text-gray-600">
+              Alice envía fotones polarizados aleatoriamente a Bob por fibra óptica
+            </p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"></path>
+              </svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-900 mb-3">Medición cuántica</h4>
+            <p class="text-gray-600">
+              Bob mide fotones con bases aleatorias, creando correlación cuántica
+            </p>
+          </div>
+
+          <div class="text-center">
+            <div class="w-20 h-20 bg-gradient-to-br from-purple-500 to-pink-500 rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+              <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+              </svg>
+            </div>
+            <h4 class="text-xl font-bold text-gray-900 mb-3">Clave compartida</h4>
+            <p class="text-gray-600">
+              Reconciliación clásica genera clave idéntica sin transmitirla
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectores aplicando QKD (cards con imágenes de fondo) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-purple-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Sectores protegidos con seguridad cuántica
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1: Finanzas -->
+        <div class="group relative h-[400px] rounded-2xl overflow-hidden shadow-xl cursor-pointer">
+          <img 
+            src="/assets/digital.jpg" 
+            alt="Sector financiero"
+            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-purple-900 via-purple-900/60 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+            <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4">
+              Sector Financiero
+            </div>
+            <h3 class="text-2xl font-bold mb-3">Transacciones irrompibles</h3>
+            <p class="text-white/90 mb-4">
+              Bancos protegen transferencias de alto valor con QKD garantizando detección inmediata de intercepción
+            </p>
+            <div class="flex items-center gap-2 text-sm text-white/80">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span>Cumplimiento normativo garantizado</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: Gobierno -->
+        <div class="group relative h-[400px] rounded-2xl overflow-hidden shadow-xl cursor-pointer">
+          <img 
+            src="/assets/seguridad.jpg" 
+            alt="Defensa y gobierno"
+            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-blue-900 via-blue-900/60 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+            <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4">
+              Defensa y Gobierno
+            </div>
+            <h3 class="text-2xl font-bold mb-3">Comunicaciones clasificadas</h3>
+            <p class="text-white/90 mb-4">
+              Agencias gubernamentales usan redes cuánticas para alertar automáticamente ante espionaje
+            </p>
+            <div class="flex items-center gap-2 text-sm text-white/80">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span>Seguridad de nivel gubernamental</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 3: Salud -->
+        <div class="group relative h-[400px] rounded-2xl overflow-hidden shadow-xl cursor-pointer">
+          <img 
+            src="/assets/investigacion.jpg" 
+            alt="Salud y datos sensibles"
+            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-500"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-green-900 via-green-900/60 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+            <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4">
+              Salud e Investigación
+            </div>
+            <h3 class="text-2xl font-bold mb-3">Datos médicos protegidos</h3>
+            <p class="text-white/90 mb-4">
+              Hospitales protegen registros con criptografía resistente a computadoras cuánticas futuras
+            </p>
+            <div class="flex items-center gap-2 text-sm text-white/80">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span>Cumplimiento HIPAA asegurado</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Roadmap tecnológico -->
+  <section class="py-20 bg-gradient-to-br from-purple-900 via-indigo-900 to-purple-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Hitos de investigación cuántica
+        </h2>
+        <p class="text-xl text-white/90">
+          Nuestro camino hacia comunicaciones cuánticas comerciales
+        </p>
+      </div>
 
       <div class="max-w-4xl mx-auto">
-        <div class="relative">
-          <div class="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-gradient-to-b from-cyan-500 to-purple-500"></div>
-
-          <div class="space-y-12">
-            <!-- 1984 -->
-            <div class="relative flex items-center">
-              <div class="w-1/2 pr-12 text-right">
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                  <span class="text-2xl font-bold text-cyan-600">1984</span>
-                  <h3 class="text-lg font-bold text-gray-900 mt-2">Protocolo BB84</h3>
-                  <p class="text-gray-600 text-sm mt-2">Primer protocolo QKD propuesto</p>
+        <div class="space-y-8">
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center font-bold text-2xl">
+                  ✓
                 </div>
               </div>
-              <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-cyan-500 rounded-full border-4 border-white shadow-lg"></div>
-              <div class="w-1/2"></div>
-            </div>
-
-            <!-- 2016 -->
-            <div class="relative flex items-center">
-              <div class="w-1/2"></div>
-              <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-indigo-500 rounded-full border-4 border-white shadow-lg"></div>
-              <div class="w-1/2 pl-12">
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                  <span class="text-2xl font-bold text-indigo-600">2016</span>
-                  <h3 class="text-lg font-bold text-gray-900 mt-2">Satélite cuántico</h3>
-                  <p class="text-gray-600 text-sm mt-2">China lanza Micius</p>
-                </div>
+              <div>
+                <h3 class="text-2xl font-bold mb-2">2023: Récord de distancia QKD</h3>
+                <p class="text-white/90 text-lg">
+                  Lograda distribución de claves cuánticas a 500km sin repetidores, estableciendo nuevo estándar industrial para enlaces metropolitanos.
+                </p>
               </div>
             </div>
+          </div>
 
-            <!-- 2024 -->
-            <div class="relative flex items-center">
-              <div class="w-1/2 pr-12 text-right">
-                <div class="bg-white rounded-xl shadow-lg p-6">
-                  <span class="text-2xl font-bold text-purple-600">2024</span>
-                  <h3 class="text-lg font-bold text-gray-900 mt-2">AUDITEL QKD comercial</h3>
-                  <p class="text-gray-600 text-sm mt-2">Despliegue corporativo</p>
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-xl flex items-center justify-center font-bold text-2xl">
+                  ⚡
                 </div>
               </div>
-              <div class="absolute left-1/2 transform -translate-x-1/2 w-8 h-8 bg-purple-500 rounded-full border-4 border-white shadow-lg"></div>
-              <div class="w-1/2"></div>
+              <div>
+                <h3 class="text-2xl font-bold mb-2">2024-2025: Redes cuánticas comerciales</h3>
+                <p class="text-white/90 text-lg">
+                  Despliegue de primera red QKD comercial conectando centros financieros en Europa, con tasas de generación de claves de 10 Mbps.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+            <div class="flex items-start gap-6">
+              <div class="flex-shrink-0">
+                <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center font-bold text-2xl">
+                  🎯
+                </div>
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold mb-2">2026-2028: Internet cuántico global</h3>
+                <p class="text-white/90 text-lg">
+                  Desarrollo de repetidores cuánticos y satélites QKD para conectividad cuántica intercontinental, sentando bases del internet cuántico.
+                </p>
+              </div>
             </div>
           </div>
         </div>
@@ -73,123 +300,11 @@ const contenido = innovacionDetalle['tecnologias-cuanticas'];
     </div>
   </section>
 
-  <!-- Comparativa: Clásica vs Cuántica -->
-  <section class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
-    <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Criptografía clásica vs cuántica
-      </h2>
-
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- Clásica -->
-        <div class="bg-white rounded-2xl p-8 shadow-xl">
-          <h3 class="text-2xl font-bold text-gray-900 mb-6">Criptografía Clásica</h3>
-
-          <div class="space-y-4">
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-              </div>
-              <p class="text-gray-700">Basada en complejidad matemática</p>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-red-100 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-              </div>
-              <p class="text-gray-700">Vulnerable a computadoras cuánticas</p>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-green-100 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <p class="text-gray-700">No requiere hardware especial</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Cuántica -->
-        <div class="bg-gradient-to-br from-cyan-500 to-blue-600 rounded-2xl p-8 shadow-xl text-white">
-          <h3 class="text-2xl font-bold mb-6">Criptografía Cuántica</h3>
-
-          <div class="space-y-4">
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-white/30 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <p class="text-white">Basada en leyes de física cuántica</p>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-white/30 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <p class="text-white">Inmune a computadoras cuánticas</p>
-            </div>
-
-            <div class="flex items-start gap-3">
-              <div class="w-6 h-6 rounded-full bg-white/30 flex items-center justify-center flex-shrink-0 mt-1">
-                <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                </svg>
-              </div>
-              <p class="text-white">Detección automática de ataques</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Aplicaciones Reales -->
-  <section class="py-20 bg-white">
-    <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Aplicaciones en el mundo real
-      </h2>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
-        <div class="bg-white rounded-xl p-8 shadow-lg">
-          <div class="w-12 h-12 bg-gradient-to-br from-red-500 to-pink-500 rounded-lg flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4">Gobierno y defensa</h3>
-          <p class="text-gray-600">Comunicaciones diplomáticas y sistemas de comando militar</p>
-        </div>
-
-        <div class="bg-white rounded-xl p-8 shadow-lg">
-          <div class="w-12 h-12 bg-gradient-to-br from-green-500 to-emerald-500 rounded-lg flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4">Sector financiero</h3>
-          <p class="text-gray-600">Transacciones interbancarias y protección de blockchain</p>
-        </div>
-
-        <div class="bg-white rounded-xl p-8 shadow-lg">
-          <div class="w-12 h-12 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-lg flex items-center justify-center mb-6">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-            </svg>
-          </div>
-          <h3 class="text-xl font-bold text-gray-900 mb-4">Salud e investigación</h3>
-          <p class="text-gray-600">Transmisión segura de historias clínicas y datos genómicos</p>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Conocer más sobre seguridad cuántica"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

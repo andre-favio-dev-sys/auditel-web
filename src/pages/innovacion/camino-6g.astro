@@ -1,7 +1,9 @@
 ---
 // src/pages/innovacion/camino-6g.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { innovacionDetalle } from '../../datos/subpaginas';
 
 const contenido = innovacionDetalle['camino-6g'];
@@ -15,60 +17,149 @@ const contenido = innovacionDetalle['camino-6g'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Comparativa 5G vs 6G -->
-  <section class="py-20 bg-white">
-    <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        5G vs 6G: El salto generacional
-      </h2>
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
 
-      <div class="max-w-5xl mx-auto overflow-x-auto">
-        <table class="w-full bg-white rounded-xl shadow-xl overflow-hidden">
-          <thead>
-            <tr class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
-              <th class="px-6 py-4 text-left font-semibold">Métrica</th>
-              <th class="px-6 py-4 text-center font-semibold">5G</th>
-              <th class="px-6 py-4 text-center font-semibold">6G</th>
-              <th class="px-6 py-4 text-center font-semibold">Mejora</th>
+      <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Capacidades de 6G
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Características principales -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Tecnologías habilitadoras de 6G
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Investigación en las fronteras de comunicaciones inalámbricas
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['rayo', 'red', 'chip'];
+          const colores = ['azul', 'verde', 'morado'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero visual de 6G (imagen destacada única) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-blue-900 via-cyan-900 to-blue-900">
+    <div class="contenedor">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div class="text-white">
+          <h2 class="text-3xl lg:text-4xl font-bold mb-6">
+            La próxima revolución inalámbrica
+          </h2>
+          <p class="text-xl text-white/90 mb-8 leading-relaxed">
+            6G no es solo "5G más rápido". Es una reimaginación completa de cómo interactuamos con el mundo digital: holografía en tiempo real, interfaces cerebro-computadora y gemelos digitales planetarios.
+          </p>
+          <div class="grid grid-cols-2 gap-6">
+            <div>
+              <div class="text-4xl font-bold text-cyan-300 mb-2">1 Tbps</div>
+              <p class="text-white/80">Velocidad pico</p>
+            </div>
+            <div>
+              <div class="text-4xl font-bold text-cyan-300 mb-2">&lt;0.1ms</div>
+              <p class="text-white/80">Latencia</p>
+            </div>
+            <div>
+              <div class="text-4xl font-bold text-cyan-300 mb-2">THz</div>
+              <p class="text-white/80">Frecuencias</p>
+            </div>
+            <div>
+              <div class="text-4xl font-bold text-cyan-300 mb-2">2030+</div>
+              <p class="text-white/80">Lanzamiento</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+          <img 
+            src="/assets/innovacion2.jpg" 
+            alt="Visión 6G"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-blue-900/60 to-transparent"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparativa generacional (mantener tabla) -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Evolución de las generaciones móviles
+        </h2>
+        <p class="text-xl text-gray-600">
+          De 5G a 6G: un salto cuántico en capacidades
+        </p>
+      </div>
+
+      <div class="max-w-6xl mx-auto overflow-x-auto">
+        <table class="w-full bg-white rounded-2xl shadow-lg overflow-hidden">
+          <thead class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white">
+            <tr>
+              <th class="px-6 py-4 text-left font-bold">Característica</th>
+              <th class="px-6 py-4 text-center font-bold">5G</th>
+              <th class="px-6 py-4 text-center font-bold bg-blue-700">6G</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-blue-50">
-              <td class="px-6 py-4 font-medium text-gray-900">Velocidad pico</td>
-              <td class="px-6 py-4 text-center text-gray-600">20 Gbps</td>
-              <td class="px-6 py-4 text-center font-bold text-blue-600">1 Tbps</td>
-              <td class="px-6 py-4 text-center">
-                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">50x</span>
-              </td>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 font-semibold">Velocidad pico</td>
+              <td class="px-6 py-4 text-center">20 Gbps</td>
+              <td class="px-6 py-4 text-center bg-blue-50 font-bold text-blue-900">1 Tbps</td>
             </tr>
-            
-            <tr class="hover:bg-blue-50">
-              <td class="px-6 py-4 font-medium text-gray-900">Latencia</td>
-              <td class="px-6 py-4 text-center text-gray-600">1 ms</td>
-              <td class="px-6 py-4 text-center font-bold text-blue-600">0.1 ms</td>
-              <td class="px-6 py-4 text-center">
-                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">10x</span>
-              </td>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 font-semibold">Latencia</td>
+              <td class="px-6 py-4 text-center">1 ms</td>
+              <td class="px-6 py-4 text-center bg-blue-50 font-bold text-blue-900">&lt;0.1 ms</td>
             </tr>
-
-            <tr class="hover:bg-blue-50">
-              <td class="px-6 py-4 font-medium text-gray-900">Densidad de conexión</td>
-              <td class="px-6 py-4 text-center text-gray-600">1M / km²</td>
-              <td class="px-6 py-4 text-center font-bold text-blue-600">10M / km²</td>
-              <td class="px-6 py-4 text-center">
-                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">10x</span>
-              </td>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 font-semibold">Eficiencia espectral</td>
+              <td class="px-6 py-4 text-center">30 bps/Hz</td>
+              <td class="px-6 py-4 text-center bg-blue-50 font-bold text-blue-900">300 bps/Hz</td>
             </tr>
-
-            <tr class="hover:bg-blue-50">
-              <td class="px-6 py-4 font-medium text-gray-900">Eficiencia energética</td>
-              <td class="px-6 py-4 text-center text-gray-600">Baseline</td>
-              <td class="px-6 py-4 text-center font-bold text-blue-600">10-100x mejor</td>
-              <td class="px-6 py-4 text-center">
-                <span class="inline-block px-3 py-1 bg-green-100 text-green-700 text-sm font-semibold rounded-full">100x</span>
-              </td>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 font-semibold">Frecuencias</td>
+              <td class="px-6 py-4 text-center">Sub-6GHz, mmWave</td>
+              <td class="px-6 py-4 text-center bg-blue-50 font-bold text-blue-900">THz (100-300 GHz)</td>
+            </tr>
+            <tr class="hover:bg-gray-50">
+              <td class="px-6 py-4 font-semibold">Casos de uso</td>
+              <td class="px-6 py-4 text-center text-sm">eMBB, mMTC, URLLC</td>
+              <td class="px-6 py-4 text-center bg-blue-50 font-bold text-blue-900 text-sm">Holografía, gemelos digitales, BCI</td>
             </tr>
           </tbody>
         </table>
@@ -76,156 +167,147 @@ const contenido = innovacionDetalle['camino-6g'];
     </div>
   </section>
 
-  <!-- Espectro de Frecuencias -->
-  <section class="py-20 bg-gradient-to-br from-blue-50 to-purple-50">
+  <!-- Aplicaciones 6G (cards sin imágenes, más futuristas) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-900 via-blue-900 to-gray-900 text-white">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Espectro electromagnético: De 5G a 6G
-      </h2>
-
-      <div class="max-w-5xl mx-auto">
-        <div class="bg-white rounded-2xl p-10 shadow-xl">
-          <div class="space-y-6">
-            <!-- 5G Sub-6 -->
-            <div class="flex items-center gap-4">
-              <span class="text-sm font-semibold text-blue-600 w-24">5G Sub-6</span>
-              <div class="flex-1 h-12 bg-gradient-to-r from-blue-400 to-blue-600 rounded-lg flex items-center px-4">
-                <span class="text-white font-medium text-sm">600 MHz - 6 GHz</span>
-              </div>
-            </div>
-
-            <!-- 5G mmWave -->
-            <div class="flex items-center gap-4">
-              <span class="text-sm font-semibold text-purple-600 w-24">5G mmWave</span>
-              <div class="flex-1 h-12 bg-gradient-to-r from-purple-500 to-pink-500 rounded-lg flex items-center px-4">
-                <span class="text-white font-medium text-sm">24 - 100 GHz</span>
-              </div>
-            </div>
-
-            <!-- 6G Terahertz -->
-            <div class="flex items-center gap-4">
-              <span class="text-sm font-semibold text-cyan-600 w-24">6G THz</span>
-              <div class="flex-1 h-14 bg-gradient-to-r from-cyan-500 via-blue-600 to-purple-700 rounded-lg flex items-center px-4 shadow-lg">
-                <span class="text-white font-bold text-sm">100 - 300 GHz (Terahertz)</span>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Experiencias habilitadas por 6G
+        </h2>
+        <p class="text-xl text-white/80">
+          Aplicaciones imposibles sin tecnología terahertz
+        </p>
       </div>
-    </div>
-  </section>
 
-  <!-- Tecnologías Habilitadoras -->
-  <section class="py-20 bg-white">
-    <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Tecnologías habilitadoras clave
-      </h2>
-
-      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        <!-- RIS -->
-        <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-8 shadow-lg">
-          <div class="w-14 h-14 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center mb-6">
-            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all">
+          <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
             </svg>
           </div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-4">
-            Superficies Inteligentes (RIS)
-          </h3>
-          <p class="text-gray-700">
-            Paneles con miles de elementos que moldean ondas electromagnéticas dinámicamente, eliminando zonas muertas.
+          <h3 class="text-2xl font-bold mb-4">Holografía móvil</h3>
+          <p class="text-white/80 leading-relaxed">
+            Proyecciones 3D fotorrealistas transmitidas en tiempo real. Reuniones donde participantes aparecen físicamente presentes aunque estén a miles de kilómetros.
           </p>
         </div>
 
-        <!-- AI-Native -->
-        <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-8 shadow-lg">
-          <div class="w-14 h-14 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center mb-6">
-            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all">
+          <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
             </svg>
           </div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-4">
-            AI-Native Architecture
-          </h3>
-          <p class="text-gray-700">
-            Inteligencia artificial integrada en cada capa de la red, permitiendo auto-optimización continua.
+          <h3 class="text-2xl font-bold mb-4">Brain-Computer Interfaces</h3>
+          <p class="text-white/80 leading-relaxed">
+            Control mental de dispositivos con latencia neuronal. Prótesis avanzadas con feedback sensorial en tiempo real directamente desde la red.
           </p>
         </div>
 
-        <!-- ISAC -->
-        <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 shadow-lg">
-          <div class="w-14 h-14 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center mb-6">
-            <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all">
+          <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path>
             </svg>
           </div>
-          <h3 class="text-2xl font-bold text-gray-900 mb-4">
-            ISAC: Sensado + Comunicación
-          </h3>
-          <p class="text-gray-700">
-            Las mismas ondas transmiten datos y detectan objetos con precisión de radar.
+          <h3 class="text-2xl font-bold mb-4">Gemelos digitales urbanos</h3>
+          <p class="text-white/80 leading-relaxed">
+            Réplicas digitales completas de ciudades actualizadas en tiempo real. Cada vehículo, persona y objeto modelado con precisión centimétrica.
+          </p>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all">
+          <div class="w-16 h-16 bg-gradient-to-br from-orange-400 to-red-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Vehículos autónomos L5</h3>
+          <p class="text-white/80 leading-relaxed">
+            Coordinación perfecta de flotas enteras. Comunicación V2X con latencia sub-milisegundo permite maniobras imposibles para humanos.
+          </p>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all">
+          <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-indigo-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Cirugía remota táctil</h3>
+          <p class="text-white/80 leading-relaxed">
+            Cirujanos operan a distancia con feedback háptico perfecto. Latencia imperceptible permite procedimientos de alta precisión remotamente.
+          </p>
+        </div>
+
+        <div class="bg-white/5 backdrop-blur-sm border border-white/10 rounded-2xl p-8 hover:bg-white/10 transition-all">
+          <div class="w-16 h-16 bg-gradient-to-br from-pink-400 to-rose-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-9 h-9 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Metaversos persistentes</h3>
+          <p class="text-white/80 leading-relaxed">
+            Mundos virtuales fotorrealistas con millones de usuarios simultáneos. Rendering en la nube transmitido sin compresión perceptible.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Roadmap Temporal -->
-  <section class="py-20 bg-gray-50">
+  <!-- Timeline de investigación -->
+  <section class="py-20 bg-gradient-to-br from-blue-900 via-cyan-900 to-blue-900 text-white">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Roadmap hacia 6G
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Roadmap hacia 6G
+        </h2>
+        <p class="text-xl text-white/90">
+          Hitos clave en el desarrollo de sexta generación
+        </p>
+      </div>
 
-      <div class="max-w-5xl mx-auto">
-        <div class="relative">
-          <div class="absolute top-1/2 left-0 right-0 h-1 bg-gradient-to-r from-blue-500 via-purple-500 to-cyan-500 transform -translate-y-1/2"></div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+          <div class="text-4xl font-bold mb-4 text-cyan-300">2024-2025</div>
+          <h3 class="text-xl font-bold mb-3">Definición de estándares</h3>
+          <p class="text-white/90">
+            ITU-R establece requisitos IMT-2030. Primeras pruebas de concepto THz.
+          </p>
+        </div>
 
-          <div class="relative grid grid-cols-5 gap-4">
-            <div class="text-center">
-              <div class="inline-flex items-center justify-center w-16 h-16 bg-blue-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2024</div>
-              <div class="bg-white rounded-xl p-4 shadow-md">
-                <h4 class="font-bold text-gray-900 text-sm mb-2">Investigación</h4>
-                <p class="text-xs text-gray-600">Prototipos THz</p>
-              </div>
-            </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+          <div class="text-4xl font-bold mb-4 text-blue-300">2026-2027</div>
+          <h3 class="text-xl font-bold mb-3">Prototipos iniciales</h3>
+          <p class="text-white/90">
+            Primeros chips THz, RIS comerciales, demostraciones de laboratorio.
+          </p>
+        </div>
 
-            <div class="text-center">
-              <div class="inline-flex items-center justify-center w-16 h-16 bg-purple-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2026</div>
-              <div class="bg-white rounded-xl p-4 shadow-md">
-                <h4 class="font-bold text-gray-900 text-sm mb-2">Estándares</h4>
-                <p class="text-xs text-gray-600">3GPP Release 20</p>
-              </div>
-            </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+          <div class="text-4xl font-bold mb-4 text-purple-300">2028-2029</div>
+          <h3 class="text-xl font-bold mb-3">Pilotos comerciales</h3>
+          <p class="text-white/90">
+            Despliegues piloto en ciudades, casos de uso verticales específicos.
+          </p>
+        </div>
 
-            <div class="text-center">
-              <div class="inline-flex items-center justify-center w-16 h-16 bg-pink-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2028</div>
-              <div class="bg-white rounded-xl p-4 shadow-md">
-                <h4 class="font-bold text-gray-900 text-sm mb-2">Pilotos</h4>
-                <p class="text-xs text-gray-600">Primeras redes</p>
-              </div>
-            </div>
-
-            <div class="text-center">
-              <div class="inline-flex items-center justify-center w-16 h-16 bg-cyan-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2030</div>
-              <div class="bg-white rounded-xl p-4 shadow-md">
-                <h4 class="font-bold text-gray-900 text-sm mb-2">Despliegue</h4>
-                <p class="text-xs text-gray-600">Lanzamiento</p>
-              </div>
-            </div>
-
-            <div class="text-center">
-              <div class="inline-flex items-center justify-center w-16 h-16 bg-green-600 text-white rounded-full font-bold mb-4 shadow-lg relative z-10">2035</div>
-              <div class="bg-white rounded-xl p-4 shadow-md">
-                <h4 class="font-bold text-gray-900 text-sm mb-2">Madurez</h4>
-                <p class="text-xs text-gray-600">Cobertura global</p>
-              </div>
-            </div>
-          </div>
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+          <div class="text-4xl font-bold mb-4 text-green-300">2030+</div>
+          <h3 class="text-xl font-bold mb-3">Lanzamiento global</h3>
+          <p class="text-white/90">
+            Redes 6G comerciales en principales mercados, dispositivos masivos.
+          </p>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Participar en investigación 6G"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

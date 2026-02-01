@@ -3,39 +3,48 @@
 import BotonCTA from '../comunes/BotonCTA.astro';
 ---
 
-<section class="relative h-[600px] lg:h-[700px] overflow-hidden">
-  <!-- Imagen de fondo con overlay -->
-  <div class="absolute inset-0 bg-gradient-to-r from-blue-900/90 via-blue-800/80 to-transparent z-10"></div>
-  
+<section class="relative h-screen min-h-[600px] flex items-center">
+  <!-- Imagen de fondo SIN sombra -->
   <div 
     class="absolute inset-0 bg-cover bg-center"
-    style="background-image: url('/assets/hero-tecnologia.jpg');"
-  ></div>
-
+    style="background-image: url('/assets/hero-home.jpg');"
+  >
+  </div>
+  
+  <!-- Overlay sutil solo para legibilidad del texto -->
+  <div class="absolute inset-0 bg-gradient-to-r from-blue-900/60 via-blue-900/40 to-transparent"></div>
+  
   <!-- Contenido -->
-  <div class="relative z-20 h-full contenedor flex items-center">
+  <div class="contenedor relative z-10">
     <div class="max-w-3xl">
-      <h1 class="text-4xl lg:text-6xl font-bold text-white leading-tight mb-6">
-        AUDITEL en el Congreso Mundial de Tecnología 2026
+      <p class="text-cyan-400 font-semibold mb-4 tracking-wide uppercase text-sm">
+        AUDITEL EN EL CONGRESO MUNDIAL DE TECNOLOGÍA 2026
+      </p>
+      
+      <h1 class="text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
+        Conectividad para la era de la inteligencia artificial
       </h1>
       
-      <p class="text-xl lg:text-2xl text-blue-100 mb-8 leading-relaxed">
-        Impulsando la conectividad para la era de la inteligencia artificial
+      <p class="text-xl lg:text-2xl text-white/95 leading-relaxed mb-8">
+        Impulsando redes de próxima generación que transforman industrias completas
       </p>
-
-      <BotonCTA 
-        href="/innovacion" 
-        texto="Explorar innovaciones"
-        variante="primario"
-        tamano="lg"
-      />
+      
+      <a 
+        href="/innovacion"
+        class="inline-flex items-center gap-2 px-8 py-4 bg-white text-blue-600 font-bold rounded-lg hover:bg-blue-50 transition-all shadow-lg hover:shadow-xl"
+      >
+        Descubre nuestras innovaciones
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+        </svg>
+      </a>
+      
+      <!-- Botón de scroll down -->
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce">
+        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+        </svg>
+      </div>
     </div>
-  </div>
-
-  <!-- Indicador de scroll -->
-  <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-    <svg class="w-6 h-6 text-white opacity-70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-    </svg>
   </div>
 </section>

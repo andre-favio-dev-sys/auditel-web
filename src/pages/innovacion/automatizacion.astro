@@ -1,7 +1,9 @@
 ---
 // src/pages/innovacion/automatizacion.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { innovacionDetalle } from '../../datos/subpaginas';
 
 const contenido = innovacionDetalle['automatizacion'];
@@ -15,189 +17,269 @@ const contenido = innovacionDetalle['automatizacion'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Before vs After -->
-  <section class="py-20 bg-gradient-to-br from-gray-50 to-blue-50">
-    <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        El impacto de la automatización
-      </h2>
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
 
-      <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
-        <!-- ANTES -->
-        <div class="bg-white rounded-2xl p-8 shadow-xl border-2 border-red-200">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center">
-              <svg class="w-7 h-7 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-            </div>
-            <div>
-              <h3 class="text-2xl font-bold text-gray-900">ANTES</h3>
-              <p class="text-sm text-red-600 font-medium">Operaciones manuales</p>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="bg-red-50 rounded-lg p-4">
-              <p class="font-medium text-gray-900">Despliegue: 2-4 semanas</p>
-              <p class="text-sm text-gray-600 mt-1">Con planificación manual y configuración CLI</p>
-            </div>
-
-            <div class="bg-red-50 rounded-lg p-4">
-              <p class="font-medium text-gray-900">Errores: 35-40%</p>
-              <p class="text-sm text-gray-600 mt-1">Incidentes por cambios incorrectos</p>
-            </div>
-
-            <div class="bg-red-50 rounded-lg p-4">
-              <p class="font-medium text-gray-900">OpEx: 70% en mantenimiento</p>
-              <p class="text-sm text-gray-600 mt-1">Presupuesto IT en mantener status quo</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- DESPUÉS -->
-        <div class="bg-gradient-to-br from-green-500 to-emerald-600 rounded-2xl p-8 shadow-xl text-white">
-          <div class="flex items-center gap-3 mb-6">
-            <div class="w-12 h-12 bg-white/20 rounded-lg flex items-center justify-center">
-              <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Beneficios de la automatización
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
               </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
             </div>
-            <div>
-              <h3 class="text-2xl font-bold">DESPUÉS</h3>
-              <p class="text-sm text-white/90 font-medium">Automatización inteligente</p>
-            </div>
-          </div>
-
-          <div class="space-y-4">
-            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-              <p class="font-medium text-white">Despliegue: 3-5 minutos</p>
-              <p class="text-sm text-white/90 mt-1">Zero-touch provisioning automático</p>
-            </div>
-
-            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-              <p class="font-medium text-white">Errores: 90% reducción</p>
-              <p class="text-sm text-white/90 mt-1">Validación pre-deploy y rollback</p>
-            </div>
-
-            <div class="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20">
-              <p class="font-medium text-white">OpEx: 40% reducción</p>
-              <p class="text-sm text-white/90 mt-1">Enfoque en innovación vs mantenimiento</p>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Workflow de Automatización -->
-  <section class="py-20 bg-white">
+  <!-- Características principales -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-green-50">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Flujo de automatización
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Pilares de la automatización
+        </h2>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">
+          Tecnologías que eliminan intervención manual
+        </p>
+      </div>
 
-      <div class="max-w-4xl mx-auto">
-        <div class="bg-gradient-to-br from-gray-50 to-blue-50 rounded-2xl p-10">
-          <div class="space-y-6">
-            <!-- Paso 1 -->
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-              <div class="flex-1">
-                <h3 class="text-lg font-bold text-gray-900 mb-2">Definición de intención</h3>
-                <p class="text-gray-700">El usuario define <strong>qué</strong> quiere lograr, no <strong>cómo</strong> hacerlo</p>
-              </div>
-            </div>
-
-            <!-- Paso 2 -->
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-              <div class="flex-1">
-                <h3 class="text-lg font-bold text-gray-900 mb-2">Traducción automática</h3>
-                <p class="text-gray-700">El orquestador traduce a configuraciones específicas de cada vendor</p>
-              </div>
-            </div>
-
-            <!-- Paso 3 -->
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-orange-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-              <div class="flex-1">
-                <h3 class="text-lg font-bold text-gray-900 mb-2">Validación previa</h3>
-                <p class="text-gray-700">Simulación en gemelo digital antes de tocar la red real</p>
-              </div>
-            </div>
-
-            <!-- Paso 4 -->
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">4</div>
-              <div class="flex-1">
-                <h3 class="text-lg font-bold text-gray-900 mb-2">Despliegue coordinado</h3>
-                <p class="text-gray-700">Configuración simultánea en todos los dispositivos</p>
-              </div>
-            </div>
-
-            <!-- Paso 5 -->
-            <div class="flex gap-4">
-              <div class="w-10 h-10 bg-cyan-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">5</div>
-              <div class="flex-1">
-                <h3 class="text-lg font-bold text-gray-900 mb-2">Verificación final</h3>
-                <p class="text-gray-700">Tests automáticos confirman funcionamiento correcto</p>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['rayo', 'red', 'chip'];
+          const colores = ['verde', 'azul', 'morado'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
       </div>
     </div>
   </section>
 
-  <!-- ROI y Métricas -->
-  <section class="py-20 bg-gradient-to-br from-green-50 to-emerald-50">
+  <!-- Casos de uso -->
+  <section class="py-16 lg:py-20 bg-white">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Retorno de inversión medible
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Automatización en acción
+        </h2>
+        <p class="text-xl text-gray-600">
+          Transformando operaciones de red a nivel global
+        </p>
+      </div>
 
-      <div class="max-w-6xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
-          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-            <div class="text-5xl font-bold text-green-600 mb-3">90%</div>
-            <p class="text-gray-700 font-medium">Reducción en errores humanos</p>
-          </div>
-          
-          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-            <div class="text-5xl font-bold text-emerald-600 mb-3">40%</div>
-            <p class="text-gray-700 font-medium">Ahorro en OpEx anual</p>
-          </div>
-          
-          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-            <div class="text-5xl font-bold text-blue-600 mb-3">95%</div>
-            <p class="text-gray-700 font-medium">Reducción en tiempo de despliegue</p>
-          </div>
+      <div class="space-y-24">
+        <SeccionConImagen
+          etiqueta="Operador móvil"
+          titulo="Despliegue de 5G en 10 ciudades"
+          contenido="Un operador tier-1 desplegó infraestructura 5G SA en 10 ciudades simultáneamente usando orquestación automatizada. El sistema provisionó 50,000 slices de red, configuró políticas QoS y activó servicios en 48 horas vs 6 meses manual."
+          imagen="/assets/5G.jpg"
+          puntosClave={[
+            "Reducción de 6 meses a 48 horas",
+            "0 errores de configuración",
+            "Cumplimiento automático de políticas"
+          ]}
+          posicionImagen="derecha"
+          colorEtiqueta="verde"
+        />
 
-          <div class="bg-white rounded-2xl p-8 shadow-lg text-center">
-            <div class="text-5xl font-bold text-cyan-600 mb-3">18m</div>
-            <p class="text-gray-700 font-medium">ROI positivo promedio</p>
-          </div>
-        </div>
+        <SeccionConImagen
+          etiqueta="Proveedor de cable"
+          titulo="Migración de red legacy a SDN"
+          contenido="MSO con 5 millones de suscriptores migró infraestructura legacy a arquitectura SDN sin interrupciones. Automatización orquestó migración gradual de 100,000 dispositivos, validando cada paso antes de continuar."
+          imagen="/assets/banda_ancha.jpg"
+          puntosClave={[
+            "Migración sin downtime",
+            "Validación automática en cada paso",
+            "Rollback automático ante fallos"
+          ]}
+          posicionImagen="izquierda"
+          colorEtiqueta="azul"
+        />
 
-        <!-- Caso de éxito -->
-        <div class="bg-gradient-to-r from-blue-600 to-cyan-600 rounded-2xl p-8 text-white">
-          <div class="flex items-start gap-4">
-            <svg class="w-12 h-12 text-white flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>
-            </svg>
-            <div>
-              <h4 class="text-xl font-bold mb-3">Caso de éxito: Telco regional LATAM</h4>
-              <p class="text-white/90 leading-relaxed">
-                "Pasamos de desplegar un nuevo servicio en 3 semanas a hacerlo en 5 minutos. El ROI fue positivo en 14 meses."
-              </p>
-              <p class="text-white/80 text-sm mt-3">— CTO, Operador Móvil con 8M suscriptores</p>
+        <SeccionConImagen
+          etiqueta="Data center"
+          titulo="Auto-scaling de recursos cloud"
+          contenido="Hyperscaler implementó closed-loop automation para gestión de capacidad. El sistema predice demanda con 6 horas de anticipación y provisiona/desaprovisiona servidores automáticamente, optimizando TCO en 35%."
+          imagen="/assets/host.jpg"
+          puntosClave={[
+            "Predicción de demanda 6h anticipada",
+            "Provisión automática de recursos",
+            "35% reducción en TCO"
+          ]}
+          posicionImagen="derecha"
+          colorEtiqueta="morado"
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- Arquitectura de automatización -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Arquitectura zero-touch
+        </h2>
+        <p class="text-xl text-gray-600">
+          Capas de automatización integral
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto">
+        <div class="space-y-4">
+          <!-- Capa 5 -->
+          <div class="bg-gradient-to-r from-purple-600 to-purple-700 text-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-bold">Capa 5: Intent-Based Policies</h3>
+              <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                </svg>
+              </div>
             </div>
+            <p class="text-purple-100">
+              Declaración de intención de negocio en lenguaje natural: "Garantizar latencia 10ms para aplicaciones financieras"
+            </p>
+          </div>
+
+          <!-- Capa 4 -->
+          <div class="bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-bold">Capa 4: Orchestration Engine</h3>
+              <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="text-blue-100">
+              Motor que traduce intención en workflows ejecutables, coordina múltiples dominios (compute, storage, network)
+            </p>
+          </div>
+
+          <!-- Capa 3 -->
+          <div class="bg-gradient-to-r from-green-600 to-green-700 text-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-bold">Capa 3: Closed-Loop Automation</h3>
+              <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="text-green-100">
+              Ciclos de retroalimentación que miden KPIs, comparan con objetivos y ajustan configuración automáticamente
+            </p>
+          </div>
+
+          <!-- Capa 2 -->
+          <div class="bg-gradient-to-r from-yellow-600 to-orange-600 text-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-bold">Capa 2: Device Configuration</h3>
+              <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="text-orange-100">
+              APIs (NETCONF, gNMI, REST) que abstraen diferencias de vendors, permiten configuración programática multi-vendor
+            </p>
+          </div>
+
+          <!-- Capa 1 -->
+          <div class="bg-gradient-to-r from-red-600 to-red-700 text-white rounded-2xl p-8 shadow-lg">
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="text-2xl font-bold">Capa 1: Telemetry & Analytics</h3>
+              <div class="w-12 h-12 bg-white/20 rounded-xl flex items-center justify-center">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                </svg>
+              </div>
+            </div>
+            <p class="text-red-100">
+              Streaming telemetry de 100,000+ métricas/seg, análisis en tiempo real con ML para detección de anomalías
+            </p>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Métricas de impacto -->
+  <section class="py-20 bg-gradient-to-br from-green-900 via-emerald-900 to-green-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Impacto de la automatización
+        </h2>
+        <p class="text-xl text-white/90">
+          Resultados medibles en operaciones reales
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            90%
+          </div>
+          <p class="text-lg text-white/90">
+            Reducción en errores humanos
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
+            40%
+          </div>
+          <p class="text-lg text-white/90">
+            Reducción en OpEx operativo
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            5 min
+          </div>
+          <p class="text-lg text-white/90">
+            Tiempo de despliegue de servicios
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            100%
+          </div>
+          <p class="text-lg text-white/90">
+            Cumplimiento automático de SLA
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Comenzar con automatización"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

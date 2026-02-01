@@ -1,7 +1,8 @@
 ---
 // src/pages/sectores/entretenimiento.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { sectoresDetalle } from '../../datos/subpaginas';
 
 const contenido = sectoresDetalle['entretenimiento'];
@@ -15,5 +16,185 @@ const contenido = sectoresDetalle['entretenimiento'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
+
+      <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Capacidades para eventos masivos
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-purple-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Grid de experiencias con IMÁGENES grandes -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-purple-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Experiencias que transforman eventos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Card 1: Streaming -->
+        <div class="group relative h-[450px] rounded-2xl overflow-hidden shadow-xl">
+          <img 
+            src="/assets/estadio.jpg" 
+            alt="Streaming en estadio"
+            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-purple-900 via-purple-900/60 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+            <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4">
+              Streaming 4K
+            </div>
+            <h3 class="text-3xl font-bold mb-4">50,000 streams simultáneos</h3>
+            <p class="text-white/90 mb-6 leading-relaxed">
+              Edge caching distribuido entrega contenido 4K sin buffering a cada dispositivo. Latencia 200ms garantiza experiencia fluida incluso con red saturada.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="text-2xl font-bold text-cyan-300">4K</div>
+                <p class="text-sm text-white/80">Sin compresión</p>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-cyan-300">&lt;200ms</div>
+                <p class="text-sm text-white/80">Latencia máxima</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Card 2: AR/VR -->
+        <div class="group relative h-[450px] rounded-2xl overflow-hidden shadow-xl">
+          <img 
+            src="/assets/digital.jpg" 
+            alt="Experiencias AR/VR"
+            class="absolute inset-0 w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-blue-900 via-blue-900/60 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+            <div class="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-semibold mb-4">
+              Realidad Aumentada
+            </div>
+            <h3 class="text-3xl font-bold mb-4">Experiencias inmersivas</h3>
+            <p class="text-white/90 mb-6 leading-relaxed">
+              WiFi 6E y edge computing habilitan aplicaciones AR en tiempo real. Fans ven estadísticas de jugadores, repeticiones instantáneas y contenido exclusivo en sus dispositivos.
+            </p>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <div class="text-2xl font-bold text-cyan-300">WiFi 6E</div>
+                <p class="text-sm text-white/80">6 GHz libre</p>
+              </div>
+              <div>
+                <div class="text-2xl font-bold text-cyan-300">Edge</div>
+                <p class="text-sm text-white/80">Latencia <10ms</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Características técnicas -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Infraestructura de alta densidad
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['red', 'nube', 'grafico'];
+          const colores = ['morado', 'azul', 'verde'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats de eventos reales -->
+  <section class="py-20 bg-gradient-to-br from-purple-900 via-pink-900 to-purple-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Números de eventos reales
+        </h2>
+        <p class="text-xl text-white/90">
+          Métricas de estadios en operación
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+            75K
+          </div>
+          <p class="text-lg text-white/90">
+            Usuarios simultáneos
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            12 Gbps
+          </div>
+          <p class="text-lg text-white/90">
+            Throughput pico por evento
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            99.9%
+          </div>
+          <p class="text-lg text-white/90">
+            Uptime durante eventos
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            85%
+          </div>
+          <p class="text-lg text-white/90">
+            Engagement con apps
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Solicitar demo en venue"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

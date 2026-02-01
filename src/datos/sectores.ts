@@ -15,7 +15,7 @@ export const sectores: Sector[] = [
     titulo: "Empresas críticas",
     subtitulo: "Energía y recursos",
     descripcion: "Conectividad robusta diseñada para entornos exigentes donde la continuidad operativa es esencial.",
-    imagen: "/assets/sector-energia.jpg",
+    imagen: "/assets/Conectividad.jpg",
     caracteristicas: [
       "Infraestructura de misión crítica",
       "Alta disponibilidad garantizada",
@@ -27,7 +27,7 @@ export const sectores: Sector[] = [
     titulo: "Infraestructura digital",
     subtitulo: "Centros de datos empresariales",
     descripcion: "Soluciones escalables para soportar la transformación digital de organizaciones de cualquier tamaño.",
-    imagen: "/assets/sector-datacenter.jpg",
+    imagen: "/assets/digital.jpg",
     caracteristicas: [
       "Arquitecturas abiertas",
       "Rendimiento optimizado",

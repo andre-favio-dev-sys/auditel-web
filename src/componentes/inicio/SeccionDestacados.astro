@@ -1,32 +1,87 @@
 ---
 // src/componentes/inicio/SeccionDestacados.astro
-import { temasDestacados } from '../../datos/soluciones';
+
+const destacados = [
+  {
+    titulo: 'Resultados Q4 2025',
+    descripcion: 'Crecimiento del 34% en ingresos anuales impulsado por adopción de 5G SA',
+    imagen: '/assets/destacado-resultados.jpg',
+    enlace: '/noticias'
+  },
+  {
+    titulo: 'Congreso Mundial Móvil 2026',
+    descripcion: 'Presentación de tecnologías 6G y superficies inteligentes reconfigurables',
+    imagen: '/assets/destacado-mwc.jpg',
+    enlace: '/innovacion/camino-6g'
+  },
+  {
+    titulo: 'Redes de datacenter modernas',
+    descripcion: 'Arquitecturas spine-leaf que escalan de 100 a 100,000 servidores',
+    imagen: '/assets/destacado-datacenter.jpg',
+    enlace: '/sectores/infraestructura-digital'
+  },
+  {
+    titulo: 'Redes autónomas',
+    descripcion: 'IA y machine learning reducen intervención manual en 78%',
+    imagen: '/assets/destacado-autonomas.jpg',
+    enlace: '/innovacion/redes-ia'
+  },
+  {
+    titulo: 'AI-RAN',
+    descripcion: 'Optimización de redes de radio acceso con inteligencia artificial nativa',
+    imagen: '/assets/destacado-airan.jpg',
+    enlace: '/soluciones/telecomunicaciones'
+  }
+];
 ---
 
-<section class="bg-gradient-to-br from-cyan-600 via-blue-600 to-blue-700 py-20">
+<section class="py-20 bg-gray-50">
   <div class="contenedor">
-    <h2 class="text-3xl lg:text-4xl font-bold text-white mb-12 text-center">
-      Temas destacados
-    </h2>
+    <div class="text-center mb-12">
+      <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+        Avances y resultados destacados
+      </h2>
+      <p class="text-xl text-gray-600">
+        Lo más reciente de AUDITEL
+      </p>
+    </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      {temasDestacados.map((tema) => (
-        <div class="bg-white/10 backdrop-blur-sm rounded-xl p-6 hover:bg-white/20 transicion-suave border border-white/20">
-          <h3 class="text-xl font-bold text-white mb-3 tracking-wide">
-            {tema.titulo}
-          </h3>
-          
-          <p class="text-blue-100 mb-6 leading-relaxed">
-            {tema.descripcion}
-          </p>
-
-          <button class="inline-flex items-center text-white font-medium hover:gap-3 transicion-suave">
-            <span>{tema.ctaTexto}</span>
-            <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
-            </svg>
-          </button>
-        </div>
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {destacados.map((item, index) => (
+        <a 
+          href={item.enlace}
+          class={`group relative overflow-hidden rounded-xl shadow-lg hover:shadow-2xl transition-all duration-300 ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+        >
+          <!-- Imagen de fondo clara -->
+          <div class={`relative ${index === 0 ? 'h-96 lg:h-full' : 'h-80'}`}>
+            <div 
+              class="absolute inset-0 bg-cover bg-center transition-transform duration-300 group-hover:scale-105"
+              style={`background-image: url('${item.imagen}');`}
+            >
+            </div>
+            
+            <!-- Overlay oscuro solo en la parte inferior para el texto -->
+            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+            
+            <!-- Contenido -->
+            <div class="absolute bottom-0 left-0 right-0 p-6 lg:p-8">
+              <h3 class={`font-bold text-white mb-2 ${index === 0 ? 'text-3xl lg:text-4xl' : 'text-xl lg:text-2xl'}`}>
+                {item.titulo}
+              </h3>
+              <p class={`text-white/90 ${index === 0 ? 'text-lg' : 'text-base'}`}>
+                {item.descripcion}
+              </p>
+              
+              <!-- Flecha -->
+              <div class="mt-4 inline-flex items-center gap-2 text-white font-semibold">
+                Ver más
+                <svg class="w-5 h-5 transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </a>
       ))}
     </div>
   </div>
