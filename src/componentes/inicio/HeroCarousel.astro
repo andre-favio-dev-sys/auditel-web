@@ -1,73 +1,123 @@
-<script>
-  // Envolvemos todo en una función auto-ejecutable
-  (function() {
-    const root = document.currentScript?.closest("[data-hero]");
-    if (!root) return; // ✅ Ahora SÍ está dentro de una función
+---
+// src/componentes/inicio/HeroCarousel.astro
+import BotonCTA from "../comunes/BotonCTA.astro";
 
-    const slides = Array.from(root.querySelectorAll("[data-slide]"));
-    const contents = Array.from(root.querySelectorAll("[data-content]"));
-    const pills = Array.from(root.querySelectorAll("[data-pill]"));
-    const btnPrev = root.querySelector(".hero-prev");
-    const btnNext = root.querySelector(".hero-next");
-    const heroLinks = Array.from(root.querySelectorAll("[data-hero-link]"));
+interface Slide {
+  pill: string;
+  eyebrow: string;
+  titulo: string;
+  descripcion: string;
+  imagenFondo: string;
+  linkText?: string;
+}
+interface Props { slides: Slide[]; }
 
-    let index = 0;
-    let timer = null;
+const { slides } = Astro.props as Props;
+---
 
-    const setAttr = (el, active) => el?.setAttribute("data-active", active ? "true" : "false");
+<section class="hero-carousel relative overflow-hidden" data-hero>
+  <!-- Fondo -->
+  <div class="absolute inset-0" aria-hidden="true">
+    {slides.map((s, i) => (
+      <div
+        class="hero-slide absolute inset-0 bg-cover bg-center"
+        style={`background-image:url('${s.imagenFondo}')`}
+        data-slide
+        data-active={i === 0 ? "true" : "false"}
+      />
+    ))}
 
-    function setActive() {
-      slides.forEach((el, i) => setAttr(el, i === index));
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+  </div>
 
-      contents.forEach((el, i) => {
-        const active = i === index;
-        setAttr(el, active);
-        el.setAttribute("aria-hidden", active ? "false" : "true");
-      });
+  <!-- Contenido -->
+  <div class="relative z-10 contenedor">
+    <div class="hero-grid hero-safe-bottom">
+      <div class="max-w-4xl relative">
+        {slides.map((s, i) => (
+          <div
+            class="hero-content"
+            data-content
+            data-active={i === 0 ? "true" : "false"}
+            aria-hidden={i === 0 ? "false" : "true"}
+          >
+            <p class="text-white/75 text-sm font-semibold tracking-wide mb-4">
+              {s.eyebrow}
+            </p>
 
-      pills.forEach((el, i) => {
-        const active = i === index;
-        setAttr(el, active);
-        el.setAttribute("aria-current", active ? "true" : "false");
-      });
+            <h1 class="hero-title text-white font-light tracking-tight leading-[1.05] mb-6 min-h-[2.6em]">
+              {s.titulo}
+            </h1>
 
-      pills[index]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
-    }
+            <a
+              href="#"
+              data-hero-link
+              class="inline-flex items-center gap-2 text-white/85 hover:text-white font-semibold transition-colors duration-200"
+              aria-label="Cambiar slide"
+            >
+              <span class="text-sm sm:text-base">{s.linkText ?? "Find out more"}</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
 
-    function render(next) {
-      index = (next + slides.length) % slides.length;
-      setActive();
-    }
+            <p class="mt-6 hero-desc text-white/75 leading-relaxed max-w-2xl min-h-[3.6em]">
+              {s.descripcion}
+            </p>
 
-    function start() {
-      stop();
-      timer = setInterval(() => render(index + 1), 7000);
-    }
+            <div class="mt-10 hero-cta flex flex-col sm:flex-row gap-4">
+              <BotonCTA href="/innovacion" texto="Explorar innovaciones" variante="primario" tamano="lg" />
+              <BotonCTA href="/soluciones" texto="Ver soluciones" variante="outline" tamano="lg" iconoDerecha={false} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
 
-    function stop() {
-      if (timer) clearInterval(timer);
-      timer = null;
-    }
+  <!-- Barra inferior -->
+  <div class="hero-bottom">
+    <div class="contenedor">
+      <div class="hero-bar rounded-2xl bg-black/55 backdrop-blur-md border border-white/10">
+        <div class="hero-pill-row">
+          {slides.map((s, i) => (
+            <button
+              type="button"
+              class="hero-pill"
+              data-pill
+              data-active={i === 0 ? "true" : "false"}
+              aria-label={`Mostrar: ${s.pill}`}
+              aria-current={i === 0 ? "true" : "false"}
+            >
+              <span class="whitespace-nowrap">{s.pill}</span>
+            </button>
+          ))}
+        </div>
 
-    btnPrev?.addEventListener("click", () => { render(index - 1); start(); });
-    btnNext?.addEventListener("click", () => { render(index + 1); start(); });
+        <div class="hero-controls">
+          <div class="hero-hint">Selecciona un tema para cambiar el contenido</div>
 
-    pills.forEach((p, i) => {
-      p.addEventListener("click", () => { render(i); start(); });
-    });
+          <div class="hero-arrows">
+            <button class="hero-prev" aria-label="Anterior" type="button">
+              <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <button class="hero-next" aria-label="Siguiente" type="button">
+              <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
 
-    heroLinks.forEach((a) => {
-      a.addEventListener("click", (e) => {
-        e.preventDefault();
-        render(index + 1);
-        start();
-      });
-    });
+      </div>
+    </div>
+  </div>
 
-    root.addEventListener("mouseenter", stop);
-    root.addEventListener("mouseleave", start);
-
-    setActive();
-    start();
-  })(); // ✅ Se ejecuta inmediatamente
-</script>
+  <script type="module">
+    import { initAllHeroCarousels } from "../../utilidades/heroCarousel";
+    initAllHeroCarousels();
+  </script>
+</section>
