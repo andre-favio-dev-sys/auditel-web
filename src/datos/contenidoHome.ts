@@ -32,7 +32,7 @@ export interface Noticia {
   enlace: string;
 }
 
-// Hero principal
+// Hero principal (se mantiene por compatibilidad)
 export const heroPrincipal: SeccionHero = {
   titulo: "Conectividad para la era de la inteligencia artificial",
   subtitulo: "AUDITEL en el Congreso Mundial de Tecnología 2026",
@@ -42,6 +42,49 @@ export const heroPrincipal: SeccionHero = {
   imagenFondo: "/assets/auditel.jpg"
 };
 
+// ✅ NUEVO: Slides para HeroCarousel (imágenes, sin video)
+export const heroSlides = [
+  {
+    pill: "See our latest financial results",
+    eyebrow: "AUDITEL • Corporate updates",
+    titulo: "Resultados y avances\nAUDITEL Q4",
+    descripcion: "Indicadores clave, crecimiento anual y avances en infraestructura para redes de nueva generación.",
+    imagenFondo: "/assets/auditel.jpg",
+    linkText: "Find out more"
+  },
+  {
+    pill: "Mobile World Congress 2026",
+    eyebrow: "AUDITEL • Eventos y presencia",
+    titulo: "Congreso Mundial\nMóvil 2026",
+    descripcion: "Presentamos innovación en conectividad, automatización y redes impulsadas por IA.",
+    imagenFondo: "/assets/estadio.jpg",
+    linkText: "Discover the highlights"
+  },
+  {
+    pill: "Modern data center networks",
+    eyebrow: "Infraestructura • Data centers",
+    titulo: "Modern data centers\nthat supercharge AI",
+    descripcion: "Arquitecturas spine-leaf y conectividad de alto rendimiento para cargas intensivas de IA.",
+    imagenFondo: "/assets/infraestructura_it.jpg",
+    linkText: "Discover the critical role of the network"
+  },
+  {
+    pill: "Autonomous Networks",
+    eyebrow: "Innovación • Operaciones",
+    titulo: "Autonomous networks\nat scale",
+    descripcion: "Automatización avanzada para reducir intervención manual y mejorar resiliencia operativa.",
+    imagenFondo: "/assets/automatizacion2.jpg",
+    linkText: "Explore autonomous operations"
+  },
+  {
+    pill: "AI-RAN",
+    eyebrow: "Telecom • Redes móviles",
+    titulo: "AI-RAN\nfor next-gen performance",
+    descripcion: "Optimización inteligente en radio acceso para eficiencia y capacidad en despliegues masivos.",
+    imagenFondo: "/assets/telecomunicacion.jpg",
+    linkText: "Explore AI-RAN"
+  }
+] as const;
 // Temas destacados (Featured Topics)
 export const temasDestacados: TemaDestacado[] = [
   {
@@ -74,13 +117,13 @@ export const temasDestacados: TemaDestacado[] = [
   }
 ];
 
-// Servicios principales
+// Servicios principales (se mantiene)
 export const serviciosDestacados: ServicioDestacado[] = [
   {
     titulo: "Infraestructura de nube e IA",
     descripcion: "Conectividad de alto rendimiento diseñada para centros de datos modernos y cargas de trabajo de inteligencia artificial.",
     icono: "nube",
-    enlace: "/soluciones/proveedores-nube"
+    enlace: "/soluciones/proveedores-servicios"
   },
   {
     titulo: "Redes de telecomunicaciones",
@@ -95,6 +138,28 @@ export const serviciosDestacados: ServicioDestacado[] = [
     enlace: "/sectores/empresas-criticas"
   }
 ];
+
+// ✅ NUEVO: Sección “Advancing connectivity for AI” (3 cards grandes con imagen)
+export const aiConnectivity = [
+  {
+    titulo: "AI & Cloud providers",
+    descripcion: "Infraestructura para cargas de IA, data centers y redes de alto rendimiento.",
+    enlace: "/sectores/infraestructura-digital",
+    imagen: "/assets/infraestructura_it.jpg"
+  },
+  {
+    titulo: "Telecomunicaciones",
+    descripcion: "Capacidad, resiliencia y optimización para redes a gran escala.",
+    enlace: "/soluciones/telecomunicaciones",
+    imagen: "/assets/telecomunicacion.jpg"
+  },
+  {
+    titulo: "Empresas críticas",
+    descripcion: "Continuidad operativa y seguridad para energía, recursos y misión crítica.",
+    enlace: "/sectores/empresas-criticas",
+    imagen: "/assets/Energia_recursos.jpg"
+  }
+] as const;
 
 // Estadísticas de impacto
 export const estadisticas = [
@@ -123,20 +188,20 @@ export const ultimasNoticias: Noticia[] = [
     resumen: "Nueva tecnología de distribución de claves cuánticas alcanza récord de distancia en pruebas de campo.",
     imagen: "/assets/cuantico.jpg",
     fecha: "15 de enero, 2026",
-    enlace: "/noticias/avances-cuanticos"
+    enlace: "/noticias"
   },
   {
     titulo: "Alianza estratégica para ciudades inteligentes",
     resumen: "Colaboración con gobiernos municipales para desplegar infraestructura 5G en 20 ciudades.",
     imagen: "/assets/5G.jpg",
     fecha: "10 de enero, 2026",
-    enlace: "/noticias/ciudades-inteligentes"
+    enlace: "/noticias"
   },
   {
     titulo: "Compromiso con energía renovable",
     resumen: "AUDITEL alcanza 100% de operaciones con energía limpia a nivel global.",
     imagen: "/assets/renovable.jpg",
     fecha: "5 de enero, 2026",
-    enlace: "/noticias/energia-renovable"
+    enlace: "/noticias"
   }
 ];

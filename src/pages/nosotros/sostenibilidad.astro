@@ -1,7 +1,9 @@
 ---
 // src/pages/nosotros/sostenibilidad.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { nosotrosDetalle } from '../../datos/subpaginas';
 
 const contenido = nosotrosDetalle['sostenibilidad'];
@@ -15,103 +17,209 @@ const contenido = nosotrosDetalle['sostenibilidad'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Sección adicional: Objetivos 2030 -->
-  <section class="py-20 bg-gradient-to-br from-green-50 to-blue-50">
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
+
+      <div class="bg-gradient-to-r from-green-50 to-blue-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Compromisos ambientales
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-green-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Objetivos 2030 (timeline visual) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-green-900 via-emerald-900 to-green-900 text-white">
     <div class="contenedor">
-      <div class="max-w-4xl mx-auto">
-        <div class="text-center mb-16">
-          <h2 class="text-3xl font-bold text-gray-900 mb-4">
-            Objetivos de sostenibilidad 2030
-          </h2>
-          <p class="text-xl text-gray-600">
-            Compromisos medibles hacia un futuro más verde
-          </p>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Objetivos Net Zero 2030
+        </h2>
+        <p class="text-xl text-white/90">
+          Nuestro camino hacia neutralidad de carbono
+        </p>
+      </div>
+
+      <div class="max-w-4xl mx-auto space-y-8">
+        <!-- Hito 1 -->
+        <div class="flex items-start gap-6">
+          <div class="flex-shrink-0">
+            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center border-2 border-green-300">
+              <span class="text-2xl">✓</span>
+            </div>
+          </div>
+          <div class="flex-1 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+            <div class="text-sm font-semibold text-green-300 mb-2">2024 - LOGRADO</div>
+            <h3 class="text-2xl font-bold mb-3">100% energía renovable</h3>
+            <p class="text-white/90 mb-4">
+              Todas nuestras operaciones funcionan con energía 100% renovable. Contratos PPA con parques solares y eólicos.
+            </p>
+            <div class="flex gap-3">
+              <span class="px-3 py-1 bg-green-500/30 rounded-lg text-sm">150 GWh/año renovable</span>
+              <span class="px-3 py-1 bg-green-500/30 rounded-lg text-sm">-65K ton CO₂</span>
+            </div>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div class="bg-white rounded-xl p-8 shadow-md">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center">
-                <svg class="w-6 h-6 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-900">Carbono neutral</h3>
-            </div>
-            <p class="text-gray-600 mb-3">
-              Alcanzar cero emisiones netas en todas nuestras operaciones globales para 2030.
-            </p>
-            <div class="flex items-center gap-2">
-              <div class="flex-1 bg-gray-200 rounded-full h-2">
-                <div class="bg-green-600 h-2 rounded-full" style="width: 65%"></div>
-              </div>
-              <span class="text-sm font-semibold text-gray-700">65%</span>
+        <!-- Hito 2 -->
+        <div class="flex items-start gap-6">
+          <div class="flex-shrink-0">
+            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-cyan-400 rounded-xl flex items-center justify-center border-2 border-blue-300 animate-pulse">
+              <span class="text-2xl">⚡</span>
             </div>
           </div>
-
-          <div class="bg-white rounded-xl p-8 shadow-md">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center">
-                <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-900">Economía circular</h3>
-            </div>
-            <p class="text-gray-600 mb-3">
-              95% de nuestros productos diseñados para remanufactura o reciclaje completo.
+          <div class="flex-1 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border-2 border-blue-400">
+            <div class="text-sm font-semibold text-blue-300 mb-2">2026 - EN PROGRESO</div>
+            <h3 class="text-2xl font-bold mb-3">Cadena de suministro carbono neutral</h3>
+            <p class="text-white/90 mb-4">
+              Auditorías de proveedores tier-1 y tier-2. Requisito de certificación ISO 14001. Preferencia por proveedores con objetivos net-zero.
             </p>
-            <div class="flex items-center gap-2">
-              <div class="flex-1 bg-gray-200 rounded-full h-2">
-                <div class="bg-blue-600 h-2 rounded-full" style="width: 85%"></div>
-              </div>
-              <span class="text-sm font-semibold text-gray-700">85%</span>
+            <div class="flex gap-3">
+              <span class="px-3 py-1 bg-blue-500/30 rounded-lg text-sm">85% proveedores auditados</span>
+              <span class="px-3 py-1 bg-blue-500/30 rounded-lg text-sm">Target: 100% 2026</span>
             </div>
           </div>
+        </div>
 
-          <div class="bg-white rounded-xl p-8 shadow-md">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 bg-cyan-100 rounded-full flex items-center justify-center">
-                <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-900">Agua responsable</h3>
-            </div>
-            <p class="text-gray-600 mb-3">
-              Reducir consumo de agua en manufactura en 50% mediante reciclaje y reutilización.
-            </p>
-            <div class="flex items-center gap-2">
-              <div class="flex-1 bg-gray-200 rounded-full h-2">
-                <div class="bg-cyan-600 h-2 rounded-full" style="width: 42%"></div>
-              </div>
-              <span class="text-sm font-semibold text-gray-700">42%</span>
+        <!-- Hito 3 -->
+        <div class="flex items-start gap-6">
+          <div class="flex-shrink-0">
+            <div class="w-16 h-16 bg-white/10 rounded-xl flex items-center justify-center border-2 border-white/30">
+              <span class="text-2xl">🎯</span>
             </div>
           </div>
-
-          <div class="bg-white rounded-xl p-8 shadow-md">
-            <div class="flex items-center gap-4 mb-4">
-              <div class="w-12 h-12 bg-purple-100 rounded-full flex items-center justify-center">
-                <svg class="w-6 h-6 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                </svg>
-              </div>
-              <h3 class="text-xl font-bold text-gray-900">Cadena responsable</h3>
-            </div>
-            <p class="text-gray-600 mb-3">
-              100% de proveedores críticos certificados en prácticas laborales éticas.
+          <div class="flex-1 bg-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20">
+            <div class="text-sm font-semibold text-white/70 mb-2">2030 - OBJETIVO</div>
+            <h3 class="text-2xl font-bold mb-3">Net Zero emissions</h3>
+            <p class="text-white/90 mb-4">
+              Neutralidad de carbono en scope 1, 2 y 3. Compensación de emisiones residuales mediante proyectos certificados de captura y reforestación.
             </p>
-            <div class="flex items-center gap-2">
-              <div class="flex-1 bg-gray-200 rounded-full h-2">
-                <div class="bg-purple-600 h-2 rounded-full" style="width: 78%"></div>
-              </div>
-              <span class="text-sm font-semibold text-gray-700">78%</span>
+            <div class="flex gap-3">
+              <span class="px-3 py-1 bg-white/20 rounded-lg text-sm">0 emisiones netas</span>
+              <span class="px-3 py-1 bg-white/20 rounded-lg text-sm">Scope 1+2+3</span>
             </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Características/Iniciativas -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Iniciativas sostenibles
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['chip', 'nube', 'escudo'];
+          const colores = ['verde', 'azul', 'morado'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Caso de éxito -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-green-50">
+    <div class="contenedor">
+      <SeccionConImagen
+        etiqueta="Innovación verde"
+        titulo="Equipos de bajo consumo"
+        contenido="Nueva generación de switches consume 40% menos energía que modelos anteriores sin comprometer performance. Chipsets de 5nm, power gating agresivo y ópticas coherentes eficientes. En un datacenter de 10,000 puertos: ahorro de 2.4 MW continuos = $2.1M/año + 12,000 ton CO₂ evitadas."
+        imagen="/assets/investigacion.jpg"
+        puntosClave={[
+          "40% reducción en consumo",
+          "$2.1M ahorro anual",
+          "12K ton CO₂ evitadas"
+        ]}
+        posicionImagen="izquierda"
+        colorEtiqueta="verde"
+      />
+    </div>
+  </section>
+
+  <!-- Métricas de impacto -->
+  <section class="py-20 bg-gradient-to-br from-green-900 via-emerald-900 to-green-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Impacto ambiental 2024
+        </h2>
+        <p class="text-xl text-white/90">
+          Resultados medibles de nuestro compromiso
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            -40%
+          </div>
+          <p class="text-lg text-white/90">
+            Reducción emisiones vs 2020
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-blue-300 to-cyan-300 bg-clip-text text-transparent">
+            85%
+          </div>
+          <p class="text-lg text-white/90">
+            Materiales reciclables
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            92%
+          </div>
+          <p class="text-lg text-white/90">
+            Tasa de reciclaje productos
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            100%
+          </div>
+          <p class="text-lg text-white/90">
+            Energía renovable
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Descargar reporte"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

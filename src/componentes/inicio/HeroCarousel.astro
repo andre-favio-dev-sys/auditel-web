@@ -1,0 +1,353 @@
+---
+// src/componentes/inicio/HeroCarousel.astro
+import BotonCTA from "../comunes/BotonCTA.astro";
+
+interface Slide {
+  pill: string;
+  eyebrow: string;
+  titulo: string;
+  descripcion: string;
+  imagenFondo: string;
+  linkText?: string;
+}
+interface Props { slides: Slide[]; }
+
+const { slides } = Astro.props;
+---
+
+<section class="hero-wrap relative overflow-hidden" data-hero>
+  <!-- Fondo -->
+  <div class="absolute inset-0" aria-hidden="true">
+    {slides.map((s, i) => (
+      <div
+        class="hero-slide absolute inset-0 bg-cover bg-center"
+        style={`background-image:url('${s.imagenFondo}')`}
+        data-slide
+        data-active={i === 0 ? "true" : "false"}
+      />
+    ))}
+
+    <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/45 to-transparent"></div>
+    <div class="absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"></div>
+  </div>
+
+  <!-- Contenido -->
+  <div class="relative z-10 contenedor">
+    <div class="hero-grid hero-safe-bottom">
+      <div class="max-w-4xl relative">
+        {slides.map((s, i) => (
+          <div
+            class="hero-content"
+            data-content
+            data-active={i === 0 ? "true" : "false"}
+            aria-hidden={i === 0 ? "false" : "true"}
+          >
+            <p class="text-white/75 text-sm font-semibold tracking-wide mb-4">
+              {s.eyebrow}
+            </p>
+
+            <h1 class="hero-title text-white font-light tracking-tight leading-[1.05] mb-6 min-h-[2.6em]">
+              {s.titulo}
+            </h1>
+
+            <a
+              href="#"
+              data-hero-link
+              class="inline-flex items-center gap-2 text-white/85 hover:text-white font-semibold transition-colors duration-200"
+              aria-label="Cambiar slide"
+            >
+              <span class="text-sm sm:text-base">{s.linkText ?? "Find out more"}</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+              </svg>
+            </a>
+
+            <p class="mt-6 hero-desc text-white/75 leading-relaxed max-w-2xl min-h-[3.6em]">
+              {s.descripcion}
+            </p>
+
+            <div class="mt-10 hero-cta flex flex-col sm:flex-row gap-4">
+              <BotonCTA href="/innovacion" texto="Explorar innovaciones" variante="primario" tamano="lg" />
+              <BotonCTA href="/soluciones" texto="Ver soluciones" variante="outline" tamano="lg" iconoDerecha={false} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+
+  <!-- Barra inferior -->
+  <div class="hero-bottom">
+    <div class="contenedor">
+      <div class="hero-bar rounded-2xl bg-black/55 backdrop-blur-md border border-white/10">
+        <div class="hero-pill-row">
+          {slides.map((s, i) => (
+            <button
+              type="button"
+              class="hero-pill"
+              data-pill
+              data-active={i === 0 ? "true" : "false"}
+              aria-label={`Mostrar: ${s.pill}`}
+              aria-current={i === 0 ? "true" : "false"}
+            >
+              <span class="whitespace-nowrap">{s.pill}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="hero-controls">
+          <div class="hero-hint">Selecciona un tema para cambiar el contenido</div>
+
+          <div class="hero-arrows">
+            <button class="hero-prev" aria-label="Anterior" type="button">
+              <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+              </svg>
+            </button>
+            <button class="hero-next" aria-label="Siguiente" type="button">
+              <svg class="w-5 h-5 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <style>
+    /* ====== Tokens (mantenible) ====== */
+    .hero-wrap {
+      --hero-top: clamp(4.5rem, 9vh, 7.2rem);
+      --hero-bottom-space: clamp(8.5rem, 14vh, 13rem);
+      --hero-bottom-gap: max(0.75rem, env(safe-area-inset-bottom));
+      --pill-h: clamp(40px, 5vh, 52px);
+      --pill-fs: clamp(11px, 1.05vw, 14px);
+      --pad-bar: clamp(0.55rem, 1.2vh, 0.85rem);
+    }
+
+    /* ====== Layout ====== */
+    .hero-grid {
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      padding-top: var(--hero-top);
+    }
+    .hero-safe-bottom {
+      padding-bottom: var(--hero-bottom-space);
+    }
+    .hero-bottom {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: var(--hero-bottom-gap);
+      z-index: 50;
+    }
+    .hero-bar { padding: var(--pad-bar); }
+
+    /* ====== Slides / Content state ====== */
+    .hero-slide {
+      opacity: 0;
+      transition: opacity 700ms ease-out;
+    }
+    .hero-slide[data-active="true"] { opacity: 1; }
+
+    .hero-content {
+      opacity: 0;
+      transform: translateY(8px);
+      pointer-events: none;
+      transition: opacity 500ms ease-out, transform 500ms ease-out;
+      position: absolute;
+      inset: 0 auto auto 0;
+    }
+    .hero-content[data-active="true"] {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+      position: relative;
+      inset: auto;
+    }
+
+    /* ====== Typography ====== */
+    .hero-title { font-size: clamp(2.0rem, 4vw, 4.4rem); }
+    .hero-desc  { font-size: clamp(1rem, 1.5vw, 1.2rem); }
+
+    /* ====== Pills (Nokia-like) ====== */
+    .hero-pill-row {
+      display: flex;
+      gap: clamp(0.5rem, 1vw, 0.75rem);
+      align-items: center;
+      flex-wrap: nowrap;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      flex: 1 1 0;
+      min-width: 0;
+      height: var(--pill-h);
+      padding: 0 clamp(10px, 1.4vw, 18px);
+      font-size: var(--pill-fs);
+      font-weight: 600;
+      letter-spacing: 0.2px;
+      border-radius: 0.75rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, flex 0.2s ease;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(20,20,20,0.55);
+      color: rgba(255,255,255,0.88);
+    }
+
+    .hero-pill:hover {
+      background: rgba(20,20,20,0.75);
+      border-color: rgba(255,255,255,0.18);
+      color: rgba(255,255,255,1);
+    }
+
+    .hero-pill[data-active="true"] {
+      flex: 1.15 1 0;
+      background: #fff;
+      color: #0b1220;
+      border-color: rgba(255,255,255,0.25);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+    }
+
+    .hero-controls {
+      margin-top: clamp(0.45rem, 1.1vh, 0.75rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .hero-hint {
+      color: rgba(255,255,255,0.65);
+      font-size: clamp(11px, 1vw, 14px);
+      display: none;
+    }
+    @media (min-width: 640px) { .hero-hint { display: block; } }
+
+    .hero-arrows { display: flex; gap: 0.5rem; }
+    .hero-prev, .hero-next {
+      width: clamp(36px, 4vw, 44px);
+      height: clamp(36px, 4vw, 44px);
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255,255,255,0.10);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      transition: background 0.2s ease;
+    }
+    .hero-prev:hover, .hero-next:hover { background: rgba(255,255,255,0.10); }
+
+    /* Ancho medio: 2 filas */
+    @media (max-width: 980px) {
+      .hero-pill-row { flex-wrap: wrap; overflow: visible; }
+      .hero-pill { flex: 1 1 calc(50% - 0.5rem); }
+    }
+
+    /* Mobile pequeño: fallback scroll */
+    @media (max-width: 560px) {
+      .hero-pill-row { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+      .hero-pill { flex: 0 0 auto; min-width: 180px; }
+      .hero-pill-row::-webkit-scrollbar { height: 6px; }
+      .hero-pill-row::-webkit-scrollbar-thumb { background: rgba(255,255,255,.18); border-radius: 999px; }
+      .hero-pill-row::-webkit-scrollbar-track { background: transparent; }
+    }
+
+    /* Poca altura: comprime */
+    @media (max-height: 720px) {
+      .hero-grid { padding-top: 4rem; }
+      .hero-safe-bottom { padding-bottom: 9.5rem; }
+      .hero-title { font-size: clamp(1.75rem, 3.2vw, 3.2rem); }
+      .hero-desc { font-size: clamp(0.95rem, 1.1vw, 1.05rem); }
+      .hero-cta { margin-top: 1.5rem; }
+      .hero-bar { padding: 0.55rem; }
+      .hero-pill { height: 42px; }
+      .hero-bottom { bottom: 0.5rem; }
+    }
+
+    @media (max-height: 620px) {
+      .hero-grid { padding-top: 3.4rem; }
+      .hero-safe-bottom { padding-bottom: 8.8rem; }
+      .hero-title { font-size: 1.9rem; }
+      .hero-desc { font-size: 0.95rem; }
+      .hero-hint { display: none; }
+    }
+  </style>
+
+  <script>
+    const root = document.currentScript?.closest("[data-hero]");
+    if (!root) return;
+
+    const slides = Array.from(root.querySelectorAll("[data-slide]"));
+    const contents = Array.from(root.querySelectorAll("[data-content]"));
+    const pills = Array.from(root.querySelectorAll("[data-pill]"));
+    const btnPrev = root.querySelector(".hero-prev");
+    const btnNext = root.querySelector(".hero-next");
+    const heroLinks = Array.from(root.querySelectorAll("[data-hero-link]"));
+
+    let index = 0;
+    let timer = null;
+
+    const setAttr = (el, active) => el?.setAttribute("data-active", active ? "true" : "false");
+
+    function setActive() {
+      slides.forEach((el, i) => setAttr(el, i === index));
+
+      contents.forEach((el, i) => {
+        const active = i === index;
+        setAttr(el, active);
+        el.setAttribute("aria-hidden", active ? "false" : "true");
+      });
+
+      pills.forEach((el, i) => {
+        const active = i === index;
+        setAttr(el, active);
+        el.setAttribute("aria-current", active ? "true" : "false");
+      });
+
+      // Mantiene visible el pill activo en el fallback scroll
+      pills[index]?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+    }
+
+    function render(next) {
+      index = (next + slides.length) % slides.length;
+      setActive();
+    }
+
+    function start() {
+      stop();
+      timer = setInterval(() => render(index + 1), 7000);
+    }
+
+    function stop() {
+      if (timer) clearInterval(timer);
+      timer = null;
+    }
+
+    btnPrev?.addEventListener("click", () => { render(index - 1); start(); });
+    btnNext?.addEventListener("click", () => { render(index + 1); start(); });
+
+    pills.forEach((p, i) => {
+      p.addEventListener("click", () => { render(i); start(); });
+    });
+
+    heroLinks.forEach((a) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        render(index + 1);
+        start();
+      });
+    });
+
+    root.addEventListener("mouseenter", stop);
+    root.addEventListener("mouseleave", start);
+
+    setActive();
+    start();
+  </script>
+</section>

@@ -4,15 +4,22 @@ import { navegacionPrincipal } from '../../datos/navegacion';
 import { esRutaActiva } from '../../utilidades/helpers';
 
 const rutaActual = Astro.url.pathname;
+const esInicio = rutaActual === '/';
 ---
 
-<nav class="bg-white border-b border-gray-200 sticky top-0 z-50 shadow-sm backdrop-blur-sm bg-white/95">
+<nav
+  id="nav-principal"
+  data-es-inicio={esInicio ? "true" : "false"}
+  class="
+    fixed top-0 left-0 right-0 z-50
+    transition-all duration-300 ease-in-out
+  "
+>
   <div class="contenedor">
-    <div class="flex items-center justify-between h-20">
-      
+    <div class="nav-shell flex items-center justify-between h-20 rounded-none lg:rounded-2xl px-0 lg:px-4">
       <!-- Logo -->
       <a href="/" class="flex items-center space-x-2 group">
-        <span class="text-3xl font-bold texto-gradiente transition-all duration-300 group-hover:scale-105">
+        <span class="logo-text text-3xl font-bold transition-all duration-300 group-hover:scale-105">
           AUDITEL
         </span>
       </a>
@@ -21,25 +28,23 @@ const rutaActual = Astro.url.pathname;
       <div class="hidden lg:flex items-center space-x-1">
         {navegacionPrincipal.map((item) => {
           const activo = esRutaActiva(rutaActual, item.ruta);
-          
+
           return (
             <div class="grupo-menu relative group">
-              <a 
+              <a
                 href={item.ruta}
-                class={`px-5 py-3 text-sm font-medium rounded-lg transicion-rapida ${
-                  activo 
-                    ? 'text-blue-700 bg-blue-50' 
-                    : 'text-gray-700 hover:text-blue-600 hover:bg-gray-50'
+                class={`nav-link px-5 py-3 text-sm font-medium rounded-lg transicion-rapida ${
+                  activo ? 'is-active' : 'is-inactive'
                 }`}
               >
                 {item.titulo}
               </a>
-              
+
               {item.subItems && item.subItems.length > 0 && (
                 <div class="submenu absolute left-0 top-full mt-2 w-80 bg-white rounded-xl shadow-2xl border border-gray-100 opacity-0 invisible group-hover:opacity-100 group-hover:visible transicion-suave pointer-events-none group-hover:pointer-events-auto">
                   <div class="py-4">
                     {item.subItems.map((subItem) => (
-                      <a 
+                      <a
                         href={subItem.ruta}
                         class="block px-6 py-3 hover:bg-blue-50 transicion-rapida group/sub"
                       >
@@ -62,9 +67,9 @@ const rutaActual = Astro.url.pathname;
       </div>
 
       <!-- Botón menú móvil -->
-      <button 
+      <button
         id="btn-menu-movil"
-        class="lg:hidden p-3 rounded-lg text-gray-700 hover:bg-gray-100 transicion-rapida"
+        class="lg:hidden p-3 rounded-lg nav-mobile-btn transicion-rapida"
         aria-label="Abrir menú"
         aria-expanded="false"
       >
@@ -76,31 +81,29 @@ const rutaActual = Astro.url.pathname;
   </div>
 
   <!-- Menú móvil -->
-  <div 
+  <div
     id="menu-movil"
-    class="lg:hidden hidden bg-white border-t border-gray-200"
+    class="lg:hidden hidden border-t border-gray-200 bg-white"
   >
     <div class="contenedor py-6 space-y-4 max-h-[80vh] overflow-y-auto">
       {navegacionPrincipal.map((item) => {
         const activo = esRutaActiva(rutaActual, item.ruta);
-        
+
         return (
           <div>
-            <a 
+            <a
               href={item.ruta}
               class={`block px-4 py-3 text-base font-semibold rounded-lg ${
-                activo 
-                  ? 'text-blue-700 bg-blue-50' 
-                  : 'text-gray-700 hover:bg-gray-50'
+                activo ? 'text-blue-700 bg-blue-50' : 'text-gray-700 hover:bg-gray-50'
               }`}
             >
               {item.titulo}
             </a>
-            
+
             {item.subItems && item.subItems.length > 0 && (
               <div class="ml-4 mt-3 space-y-2">
                 {item.subItems.map((subItem) => (
-                  <a 
+                  <a
                     href={subItem.ruta}
                     class="block px-4 py-2 text-sm text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg"
                   >
@@ -114,15 +117,139 @@ const rutaActual = Astro.url.pathname;
       })}
     </div>
   </div>
+
+  <style>
+    /*
+      Estado 1 (Nokia-like): overlay sobre hero
+      - fondo transparente
+      - texto blanco
+      - sin borde/sombra
+    */
+    #nav-principal.is-overlay {
+      background: transparent;
+    }
+
+    #nav-principal.is-overlay .nav-shell {
+      background: rgba(0,0,0,0.18);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.10);
+      box-shadow: none;
+    }
+
+    #nav-principal.is-overlay .logo-text {
+      color: white;
+    }
+
+    #nav-principal.is-overlay .nav-link.is-inactive {
+      color: rgba(255,255,255,0.85);
+    }
+    #nav-principal.is-overlay .nav-link.is-inactive:hover {
+      color: white;
+      background: rgba(255,255,255,0.10);
+    }
+
+    #nav-principal.is-overlay .nav-link.is-active {
+      color: #0b1220;
+      background: #ffffff;
+    }
+
+    #nav-principal.is-overlay .nav-mobile-btn {
+      color: rgba(255,255,255,0.9);
+    }
+    #nav-principal.is-overlay .nav-mobile-btn:hover {
+      background: rgba(255,255,255,0.10);
+    }
+
+    /*
+      Estado 2: sólido (cuando haces scroll o no estás en inicio)
+    */
+    #nav-principal.is-solid {
+      background: rgba(255,255,255,0.95);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(229,231,235,1);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
+    }
+
+    #nav-principal.is-solid .nav-shell {
+      background: transparent;
+      border: none;
+      box-shadow: none;
+    }
+
+    #nav-principal.is-solid .logo-text {
+      /* conserva tu look corporativo */
+      background: linear-gradient(90deg, #2563eb, #06b6d4);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    #nav-principal.is-solid .nav-link.is-inactive {
+      color: rgb(55,65,81);
+    }
+    #nav-principal.is-solid .nav-link.is-inactive:hover {
+      color: rgb(37,99,235);
+      background: rgb(249,250,251);
+    }
+
+    #nav-principal.is-solid .nav-link.is-active {
+      color: rgb(29,78,216);
+      background: rgb(239,246,255);
+    }
+
+    #nav-principal.is-solid .nav-mobile-btn {
+      color: rgb(55,65,81);
+    }
+    #nav-principal.is-solid .nav-mobile-btn:hover {
+      background: rgb(243,244,246);
+    }
+  </style>
+
+  <script>
+    const nav = document.getElementById('nav-principal');
+    const btnMenu = document.getElementById('btn-menu-movil');
+    const menuMovil = document.getElementById('menu-movil');
+
+    // ======================
+    // Menú móvil (tu lógica)
+    // ======================
+    btnMenu?.addEventListener('click', () => {
+      const estaAbierto = menuMovil?.classList.contains('hidden') === false;
+      menuMovil?.classList.toggle('hidden');
+      btnMenu?.setAttribute('aria-expanded', (!estaAbierto).toString());
+    });
+
+    // ======================
+    // Overlay Nokia-like
+    // ======================
+    const esInicio = nav?.getAttribute('data-es-inicio') === 'true';
+
+    function setNavEstado() {
+      if (!nav) return;
+
+      // Cuando el menú móvil está abierto, forzamos solid para legibilidad
+      const menuAbierto = menuMovil && !menuMovil.classList.contains('hidden');
+
+      // Umbral similar a Nokia
+      const umbral = 30;
+      const scrolled = window.scrollY > umbral;
+
+      const debeSerOverlay = esInicio && !scrolled && !menuAbierto;
+
+      nav.classList.toggle('is-overlay', debeSerOverlay);
+      nav.classList.toggle('is-solid', !debeSerOverlay);
+    }
+
+    // Inicial
+    setNavEstado();
+
+    // Scroll
+    window.addEventListener('scroll', setNavEstado, { passive: true });
+
+    // Cambios del menú móvil
+    const obs = new MutationObserver(setNavEstado);
+    if (menuMovil) obs.observe(menuMovil, { attributes: true, attributeFilter: ['class'] });
+  </script>
 </nav>
-
-<script>
-  const btnMenu = document.getElementById('btn-menu-movil');
-  const menuMovil = document.getElementById('menu-movil');
-
-  btnMenu?.addEventListener('click', () => {
-    const estaAbierto = menuMovil?.classList.contains('hidden') === false;
-    menuMovil?.classList.toggle('hidden');
-    btnMenu?.setAttribute('aria-expanded', (!estaAbierto).toString());
-  });
-</script>

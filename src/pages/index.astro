@@ -4,13 +4,17 @@ import LayoutBase from '../layouts/LayoutBase.astro';
 import BotonCTA from '../componentes/comunes/BotonCTA.astro';
 import TarjetaTema from '../componentes/inicio/TarjetaTema.astro';
 import TarjetaNoticia from '../componentes/inicio/TarjetaNoticia.astro';
+import TarjetaServicio from '../componentes/inicio/TarjetaServicio.astro';
 import Estadistica from '../componentes/inicio/Estadistica.astro';
+import HeroCarousel from '../componentes/inicio/HeroCarousel.astro';
+
 import { 
-  heroPrincipal, 
   temasDestacados, 
   serviciosDestacados,
   estadisticas,
-  ultimasNoticias 
+  ultimasNoticias,
+  heroSlides,
+  aiConnectivity
 } from '../datos/contenidoHome';
 ---
 
@@ -18,48 +22,8 @@ import {
   titulo="Inicio" 
   descripcion="AUDITEL - Soluciones de conectividad de próxima generación para la era de la inteligencia artificial"
 >
-  <!-- ========== HERO PRINCIPAL ========== -->
-  <section class="relative h-[650px] lg:h-[750px] overflow-hidden">
-    <!-- Fondo con imagen -->
-    <div 
-      class="absolute inset-0 bg-cover bg-center"
-      style={`background-image: url('${heroPrincipal.imagenFondo}');`}
-    ></div>
-    
-    <!-- Overlay con gradiente -->
-    <div class="overlay-azul"></div>
-
-    <!-- Contenido -->
-    <div class="relative z-20 h-full contenedor flex items-center">
-      <div class="max-w-3xl">
-        <p class="text-cyan-400 text-sm font-bold uppercase tracking-wider mb-4 animate-fade-in">
-          {heroPrincipal.subtitulo}
-        </p>
-        
-        <h1 class="text-white leading-tight mb-6 animate-slide-up">
-          {heroPrincipal.titulo}
-        </h1>
-        
-        <p class="text-xl lg:text-2xl text-blue-100 mb-10 leading-relaxed">
-          {heroPrincipal.descripcion}
-        </p>
-
-        <BotonCTA 
-          href={heroPrincipal.enlaceCTA}
-          texto={heroPrincipal.textoCTA}
-          variante="primario"
-          tamano="lg"
-        />
-      </div>
-    </div>
-
-    <!-- Indicador de scroll -->
-    <div class="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 animate-bounce">
-      <svg class="w-6 h-6 text-white opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
-      </svg>
-    </div>
-  </section>
+  <!-- ========== HERO PRINCIPAL (SLIDER) ========== -->
+  <HeroCarousel slides={heroSlides} />
 
   <!-- ========== INTRODUCCIÓN ========== -->
   <section class="seccion bg-white">
@@ -79,6 +43,36 @@ import {
           infraestructura existente, reduciendo complejidad operativa mientras creamos mayor valor 
           para nuestros clientes.
         </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ADVANCING CONNECTIVITY FOR AI ========== -->
+  <section class="seccion bg-gray-50">
+    <div class="contenedor">
+      <div class="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-6 mb-12">
+        <div class="max-w-2xl">
+          <h2 class="text-gray-900 mb-3">Advancing connectivity for AI</h2>
+          <p class="text-xl text-gray-600">
+            Soluciones enfocadas en infraestructura, telecomunicaciones y operaciones críticas.
+          </p>
+        </div>
+
+        <a 
+          href="/soluciones"
+          class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transicion-suave whitespace-nowrap"
+        >
+          <span>Ver todas las soluciones</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
+          </svg>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {aiConnectivity.map((item) => (
+          <TarjetaServicio {...item} />
+        ))}
       </div>
     </div>
   </section>
@@ -121,7 +115,7 @@ import {
           <article class="group">
             <!-- Icono -->
             <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transicion-suave shadow-lg">
-              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 {servicio.icono === 'nube' && (
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
                 )}
@@ -147,7 +141,7 @@ import {
               class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transicion-suave group/link"
             >
               <span>Ver solución</span>
-              <svg class="w-5 h-5 group-hover/link:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg class="w-5 h-5 group-hover/link:translate-x-1 transicion-suave" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
               </svg>
             </a>
@@ -239,7 +233,7 @@ import {
           class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transicion-suave whitespace-nowrap"
         >
           <span>Ver todas las noticias</span>
-          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path>
           </svg>
         </a>

@@ -1,7 +1,9 @@
 ---
 // src/pages/soluciones/telecomunicaciones.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { solucionesDetalle } from '../../datos/subpaginas';
 
 const contenido = solucionesDetalle['telecomunicaciones'];
@@ -15,5 +17,224 @@ const contenido = solucionesDetalle['telecomunicaciones'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
+  <!-- Introducción con imagen destacada -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-8">
+            {contenido.descripcion}
+          </p>
+
+          <div class="space-y-4">
+            {contenido.beneficios.map((beneficio) => (
+              <div class="flex items-start gap-3 bg-blue-50 rounded-xl p-4">
+                <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span class="text-gray-700 font-medium">{beneficio}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="relative h-[500px] rounded-2xl overflow-hidden shadow-2xl">
+          <img 
+            src="/assets/5G.jpg" 
+            alt="Redes 5G"
+            class="absolute inset-0 w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t from-blue-900/70 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 right-0 p-8 text-white">
+            <h3 class="text-2xl font-bold mb-2">5G Standalone</h3>
+            <p class="text-white/90">
+              Arquitectura cloud-native que transforma redes móviles
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Network Slicing visual -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-blue-900 via-indigo-900 to-blue-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Network Slicing dinámico
+        </h2>
+        <p class="text-xl text-white/90">
+          Múltiples redes virtuales sobre una infraestructura física
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto space-y-6">
+        <!-- Slice 1: eMBB -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-l-4 border-cyan-400">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-400 rounded-xl flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 4v16M17 4v16M3 8h4m10 0h4M3 12h18M3 16h4m10 0h4M4 20h16a1 1 0 001-1V5a1 1 0 00-1-1H4a1 1 0 00-1 1v14a1 1 0 001 1z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold mb-3">Slice eMBB - Enhanced Mobile Broadband</h3>
+              <p class="text-white/90 mb-4">
+                Para consumidores: streaming 4K, VR, gaming. Prioriza ancho de banda masivo con latencias moderadas.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-3 py-1 bg-cyan-500/30 rounded-lg text-sm">1 Gbps+ por usuario</span>
+                <span class="px-3 py-1 bg-cyan-500/30 rounded-lg text-sm">Latencia ~10ms</span>
+                <span class="px-3 py-1 bg-cyan-500/30 rounded-lg text-sm">Alta movilidad</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slice 2: URLLC -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-l-4 border-green-400">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold mb-3">Slice URLLC - Ultra-Reliable Low Latency</h3>
+              <p class="text-white/90 mb-4">
+                Para aplicaciones críticas: vehículos autónomos, telemedicina, control industrial. Latencia 1ms garantizada.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-3 py-1 bg-green-500/30 rounded-lg text-sm">Latencia 1ms</span>
+                <span class="px-3 py-1 bg-green-500/30 rounded-lg text-sm">99.9999% confiabilidad</span>
+                <span class="px-3 py-1 bg-green-500/30 rounded-lg text-sm">Jitter mínimo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slice 3: mMTC -->
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border-l-4 border-purple-400">
+          <div class="flex items-start gap-6">
+            <div class="flex-shrink-0">
+              <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 14v6m-3-3h6M6 10h2a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2zm10 0h2a2 2 0 002-2V6a2 2 0 00-2-2h-2a2 2 0 00-2 2v2a2 2 0 002 2zM6 20h2a2 2 0 002-2v-2a2 2 0 00-2-2H6a2 2 0 00-2 2v2a2 2 0 002 2z"></path>
+                </svg>
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-2xl font-bold mb-3">Slice mMTC - Massive Machine Type Communications</h3>
+              <p class="text-white/90 mb-4">
+                Para IoT masivo: sensores, smart cities, agricultura. Millones de dispositivos con batería extendida.
+              </p>
+              <div class="flex flex-wrap gap-3">
+                <span class="px-3 py-1 bg-purple-500/30 rounded-lg text-sm">1M+ devices/km²</span>
+                <span class="px-3 py-1 bg-purple-500/30 rounded-lg text-sm">Batería 10+ años</span>
+                <span class="px-3 py-1 bg-purple-500/30 rounded-lg text-sm">Bajo consumo</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Características técnicas -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Arquitectura cloud-native
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['nube', 'red', 'chip'];
+          const colores = ['azul', 'verde', 'morado'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Caso de uso -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="contenedor">
+      <SeccionConImagen
+        etiqueta="Operador móvil APAC"
+        titulo="5G SA para enterprise verticales"
+        contenido="MNO lanzó 5G SA con slicing para verticales industriales. Slice URLLC para puerto autónomo (AGVs, grúas remotas), slice eMBB para turistas, slice mMTC para medidores inteligentes. MEC en 15 ubicaciones para latencias <5ms. Monetización: $15/device/mes vs $5 en LTE."
+        imagen="/assets/telecomunicacion.jpg"
+        puntosClave={[
+          "3 slices simultáneos en producción",
+          "Latencias <5ms con MEC",
+          "ARPU 3x superior vs LTE"
+        ]}
+        posicionImagen="izquierda"
+        colorEtiqueta="azul"
+      />
+    </div>
+  </section>
+
+  <!-- Métricas -->
+  <section class="py-20 bg-gradient-to-br from-blue-900 via-indigo-900 to-blue-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Beneficios medibles
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+            3x
+          </div>
+          <p class="text-lg text-white/90">ARPU vs redes legacy</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            &lt;5ms
+          </div>
+          <p class="text-lg text-white/90">Latencia con MEC</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            50%
+          </div>
+          <p class="text-lg text-white/90">Reducción en TCO</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            99.999%
+          </div>
+          <p class="text-lg text-white/90">Disponibilidad URLLC</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Explorar 5G SA"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

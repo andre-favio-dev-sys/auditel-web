@@ -1,7 +1,9 @@
 ---
 // src/pages/soluciones/proveedores-servicios.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { solucionesDetalle } from '../../datos/subpaginas';
 
 const contenido = solucionesDetalle['proveedores-servicios'];
@@ -15,66 +17,214 @@ const contenido = solucionesDetalle['proveedores-servicios'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- ROI para operadores -->
-  <section class="py-20 bg-gradient-to-br from-blue-50 to-cyan-50">
-    <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Retorno de inversión comprobado
-      </h2>
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        <div class="bg-white rounded-xl p-8 shadow-lg text-center">
-          <div class="text-5xl font-bold text-blue-600 mb-3">35%</div>
-          <p class="text-gray-700 font-medium">Reducción en CapEx con arquitectura abierta</p>
-        </div>
-
-        <div class="bg-white rounded-xl p-8 shadow-lg text-center">
-          <div class="text-5xl font-bold text-green-600 mb-3">60%</div>
-          <p class="text-gray-700 font-medium">Menos tiempo de despliegue de servicios</p>
-        </div>
-
-        <div class="bg-white rounded-xl p-8 shadow-lg text-center">
-          <div class="text-5xl font-bold text-purple-600 mb-3">10Gbps</div>
-          <p class="text-gray-700 font-medium">Velocidades DOCSIS 4.0 sobre HFC</p>
+      <div class="bg-gradient-to-r from-blue-50 to-cyan-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Ventajas competitivas
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Migración sin disrución -->
-  <section class="py-20 bg-white">
+  <!-- Características -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-blue-50">
     <div class="contenedor">
-      <h2 class="text-3xl font-bold text-gray-900 mb-12 text-center">
-        Migración sin disrupción
-      </h2>
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Tecnologías para MSOs modernos
+        </h2>
+      </div>
 
-      <div class="max-w-4xl mx-auto space-y-6">
-        <div class="flex gap-4 items-start">
-          <div class="w-10 h-10 bg-blue-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">1</div>
-          <div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">Evaluación de red existente</h3>
-            <p class="text-gray-600">Auditoría completa de infraestructura actual y puntos de mejora</p>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['red', 'chip', 'rayo'];
+          const colores = ['azul', 'verde', 'morado'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Arquitectura DOCSIS (visual simple) -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Evolución hacia DOCSIS 4.0
+        </h2>
+        <p class="text-xl text-gray-600">
+          Velocidades de fibra sobre cable coaxial existente
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <!-- DOCSIS 3.1 -->
+          <div class="bg-gray-100 rounded-2xl p-8 text-center">
+            <div class="text-sm font-semibold text-gray-600 mb-2">DOCSIS 3.1 (Actual)</div>
+            <div class="text-5xl font-bold text-gray-700 mb-4">1 Gbps</div>
+            <p class="text-gray-600 mb-6">Downstream</p>
+            <div class="space-y-2 text-sm text-left">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>OFDM channels</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Low latency mode</span>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="flex gap-4 items-start">
-          <div class="w-10 h-10 bg-purple-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">2</div>
-          <div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">Despliegue gradual</h3>
-            <p class="text-gray-600">Implementación por zonas sin afectar servicio a suscriptores</p>
+          <!-- DOCSIS 4.0 -->
+          <div class="bg-gradient-to-br from-blue-600 to-cyan-600 text-white rounded-2xl p-8 text-center shadow-xl transform scale-105 relative">
+            <div class="absolute -top-3 left-1/2 transform -translate-x-1/2">
+              <span class="bg-gradient-to-r from-yellow-400 to-orange-400 text-gray-900 text-xs font-bold px-3 py-1 rounded-full">
+                NUEVO
+              </span>
+            </div>
+            <div class="text-sm font-semibold text-cyan-200 mb-2">DOCSIS 4.0</div>
+            <div class="text-6xl font-bold mb-4">10 Gbps</div>
+            <p class="text-cyan-100 mb-6">Downstream</p>
+            <div class="space-y-2 text-sm text-left">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Extended spectrum</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Full duplex OFDM</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-cyan-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span>Latency <1ms</span>
+              </div>
+            </div>
           </div>
-        </div>
 
-        <div class="flex gap-4 items-start">
-          <div class="w-10 h-10 bg-green-600 text-white rounded-full flex items-center justify-center font-bold flex-shrink-0">3</div>
-          <div>
-            <h3 class="text-lg font-bold text-gray-900 mb-2">Capacitación de equipo técnico</h3>
-            <p class="text-gray-600">Formación completa en nuevas plataformas y herramientas</p>
+          <!-- Futuro -->
+          <div class="bg-gray-100 rounded-2xl p-8 text-center border-2 border-dashed border-gray-300">
+            <div class="text-sm font-semibold text-gray-600 mb-2">Roadmap futuro</div>
+            <div class="text-5xl font-bold text-gray-700 mb-4">25+ Gbps</div>
+            <p class="text-gray-600 mb-6">Potencial</p>
+            <div class="space-y-2 text-sm text-left">
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <span class="text-gray-500">Coherent optics</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                </svg>
+                <span class="text-gray-500">AI optimization</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Caso de uso -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-blue-50 to-cyan-50">
+    <div class="contenedor">
+      <SeccionConImagen
+        etiqueta="MSO norteamericano"
+        titulo="Migración a arquitectura abierta"
+        contenido="Operador de cable con 8M suscriptores migró de equipos propietarios a plataforma abierta basada en switches blancos y orquestador SDN. Reducción de CapEx en 35% y aceleración de time-to-market de nuevos servicios de 6 meses a 2 semanas."
+        imagen="/assets/operador_cable.jpg"
+        puntosClave={[
+          "8M suscriptores migrados",
+          "35% reducción en CapEx",
+          "Time-to-market: 6 meses → 2 semanas"
+        ]}
+        posicionImagen="derecha"
+        colorEtiqueta="azul"
+      />
+    </div>
+  </section>
+
+  <!-- ROI -->
+  <section class="py-20 bg-gradient-to-br from-blue-900 via-cyan-900 to-blue-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Retorno de inversión
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+            35%
+          </div>
+          <p class="text-lg text-white/90">Reducción en CapEx</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            40%
+          </div>
+          <p class="text-lg text-white/90">Reducción en OpEx</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            10x
+          </div>
+          <p class="text-lg text-white/90">Velocidad lanzamiento servicios</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            18 meses
+          </div>
+          <p class="text-lg text-white/90">Payback period</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Modernizar mi red"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>

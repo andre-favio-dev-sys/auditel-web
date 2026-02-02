@@ -1,7 +1,9 @@
 ---
 // src/pages/nosotros/carreras.astro
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
-import PaginaDetalle from '../../componentes/internos/PaginaDetalle.astro';
+import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
+import SeccionConImagen from '../../componentes/internos/SeccionConImagen.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
 import { nosotrosDetalle } from '../../datos/subpaginas';
 
 const contenido = nosotrosDetalle['carreras'];
@@ -15,61 +17,207 @@ const contenido = nosotrosDetalle['carreras'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <PaginaDetalle contenido={contenido} />
-  
-  <!-- Sección adicional: Áreas de trabajo -->
-  <section class="py-20 bg-white">
-    <div class="contenedor">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl font-bold text-gray-900 mb-4">
-          Áreas de trabajo
-        </h2>
-        <p class="text-xl text-gray-600">
-          Oportunidades en múltiples disciplinas
-        </p>
-      </div>
+  <!-- Introducción -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor-estrecho">
+      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
+        {contenido.descripcion}
+      </p>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-        <div class="text-center p-6 bg-gray-50 rounded-xl hover:bg-blue-50 transition-all duration-300 ease-in-out">
-          <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
-            </svg>
-          </div>
-          <h3 class="font-bold text-gray-900 mb-2">Ingeniería</h3>
-          <p class="text-sm text-gray-600">Software, Hardware, Redes</p>
-        </div>
-
-        <div class="text-center p-6 bg-gray-50 rounded-xl hover:bg-blue-50 transition-all duration-300 ease-in-out">
-          <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
-            </svg>
-          </div>
-          <h3 class="font-bold text-gray-900 mb-2">Investigación</h3>
-          <p class="text-sm text-gray-600">IA, Cuántica, 6G</p>
-        </div>
-
-        <div class="text-center p-6 bg-gray-50 rounded-xl hover:bg-blue-50 transition-all duration-300 ease-in-out">
-          <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
-            </svg>
-          </div>
-          <h3 class="font-bold text-gray-900 mb-2">Operaciones</h3>
-          <p class="text-sm text-gray-600">Soporte, Logística</p>
-        </div>
-
-        <div class="text-center p-6 bg-gray-50 rounded-xl hover:bg-blue-50 transition-all duration-300 ease-in-out">
-          <div class="w-14 h-14 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
-            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
-            </svg>
-          </div>
-          <h3 class="font-bold text-gray-900 mb-2">Negocio</h3>
-          <p class="text-sm text-gray-600">Ventas, Marketing, Finanzas</p>
+      <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-2xl p-8 lg:p-10">
+        <h3 class="text-2xl font-bold text-gray-900 mb-6">
+          Por qué unirte a AUDITEL
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {contenido.beneficios.map((beneficio) => (
+            <div class="flex items-start gap-3">
+              <svg class="w-6 h-6 text-blue-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+              </svg>
+              <span class="text-gray-700 font-medium">{beneficio}</span>
+            </div>
+          ))}
         </div>
       </div>
     </div>
   </section>
+
+  <!-- Valores (cards visuales SIN imágenes) -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Nuestra cultura
+        </h2>
+        <p class="text-xl text-white/90">
+          Valores que definen cómo trabajamos
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+          <div class="w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Innovación constante</h3>
+          <p class="text-white/80 leading-relaxed">
+            Fomentamos la experimentación y el pensamiento disruptivo. 20% del tiempo dedicado a proyectos personales de innovación.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+          <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-emerald-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Colaboración global</h3>
+          <p class="text-white/80 leading-relaxed">
+            Equipos multiculturales en 15 países. Herramientas de colaboración de clase mundial y cultura de trabajo remoto.
+          </p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 border border-white/20">
+          <div class="w-16 h-16 bg-gradient-to-br from-purple-400 to-pink-400 rounded-xl flex items-center justify-center mb-6">
+            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+            </svg>
+          </div>
+          <h3 class="text-2xl font-bold mb-4">Crecimiento acelerado</h3>
+          <p class="text-white/80 leading-relaxed">
+            Planes de desarrollo personalizados, mentorías con líderes técnicos y presupuesto anual de $5K USD para formación.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Características del trabajo -->
+  <section class="py-16 lg:py-20 bg-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Qué ofrecemos
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        {contenido.caracteristicas.map((caracteristica, index) => {
+          const iconos = ['chip', 'red', 'escudo'];
+          const colores = ['azul', 'verde', 'morado'];
+          return (
+            <TarjetaCaracteristica
+              icono={iconos[index % 3]}
+              titulo={caracteristica.titulo}
+              descripcion={caracteristica.descripcion}
+              colorAccento={colores[index % 3]}
+            />
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Perfiles que buscamos -->
+  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-purple-50">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+          Perfiles que buscamos
+        </h2>
+        <p class="text-xl text-gray-600">
+          Oportunidades en diferentes áreas
+        </p>
+      </div>
+
+      <div class="max-w-5xl mx-auto space-y-6">
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-blue-600">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Ingeniería de Redes</h3>
+          <p class="text-gray-700 mb-4">
+            Network architects, especialistas SDN/NFV, ingenieros de automatización. Experiencia con Kubernetes, Python, Ansible. Certificaciones CCIE/JNCIE valoradas.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold">SDN/NFV</span>
+            <span class="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold">Python/Go</span>
+            <span class="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold">Cloud native</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-green-600">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Data Science & ML</h3>
+          <p class="text-gray-700 mb-4">
+            ML engineers, data scientists para optimización de redes. TensorFlow, PyTorch, sciencia de datos aplicada a telemetría. Experiencia en time series forecasting.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-green-50 text-green-700 rounded-lg text-sm font-semibold">TensorFlow/PyTorch</span>
+            <span class="px-4 py-2 bg-green-50 text-green-700 rounded-lg text-sm font-semibold">Time series</span>
+            <span class="px-4 py-2 bg-green-50 text-green-700 rounded-lg text-sm font-semibold">MLOps</span>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-purple-600">
+          <h3 class="text-2xl font-bold text-gray-900 mb-3">Desarrollo de Software</h3>
+          <p class="text-gray-700 mb-4">
+            Backend engineers (Go, Rust, Python), frontend (React, TypeScript). Microservicios, APIs RESTful/gRPC. DevOps con CI/CD pipelines.
+          </p>
+          <div class="flex flex-wrap gap-3">
+            <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-semibold">Go/Rust</span>
+            <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-semibold">React/TS</span>
+            <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-semibold">DevOps</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Estadísticas del equipo -->
+  <section class="py-20 bg-gradient-to-br from-blue-900 via-purple-900 to-blue-900 text-white">
+    <div class="contenedor">
+      <div class="text-center mb-16">
+        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
+          Nuestro equipo
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-cyan-300 to-blue-300 bg-clip-text text-transparent">
+            2,500+
+          </div>
+          <p class="text-lg text-white/90">Empleados globales</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
+            45
+          </div>
+          <p class="text-lg text-white/90">Nacionalidades</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-purple-300 to-pink-300 bg-clip-text text-transparent">
+            35%
+          </div>
+          <p class="text-lg text-white/90">Mujeres en tech roles</p>
+        </div>
+
+        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
+          <div class="text-5xl lg:text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-amber-300 bg-clip-text text-transparent">
+            4.6/5
+          </div>
+          <p class="text-lg text-white/90">Satisfacción empleados</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA final -->
+  <SeccionLlamada
+    titulo={contenido.ctaTitulo}
+    descripcion={contenido.ctaDescripcion}
+    textoBoton="Ver posiciones abiertas"
+    enlaceBoton="/contacto"
+  />
 </LayoutInterno>
