@@ -21,7 +21,7 @@ export const sectoresDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Empresas críticas',
     subtitulo: 'Energía y recursos',
     descripcion: 'En sectores como energía, petróleo y gas, donde un minuto de inactividad puede costar millones, la conectividad no es negociable. Diseñamos infraestructura que opera bajo las condiciones más extremas sin comprometer rendimiento.',
-    imagenHero: '/assets/sector-energia.jpg',
+    imagenHero: '/assets/fondo_1.jpg',
     beneficios: [
       'Uptime del 99.999% (cinco nueves) - menos de 5 minutos de inactividad anual',
       'Redundancia N+2 en enlaces críticos y fuentes de energía',
@@ -50,7 +50,7 @@ export const sectoresDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Infraestructura digital',
     subtitulo: 'Centros de datos modernos',
     descripcion: 'Los datacenters hyperscale de hoy procesan exabytes de datos diarios. Requieren redes que escalen horizontalmente sin cuellos de botella, con latencias medidas en microsegundos y capacidad de crecer 10x sin rediseño arquitectónico.',
-    imagenHero: '/assets/sector-datacenter.jpg',
+    imagenHero: '/assets/fondo_2.jpg',
     beneficios: [
       'Arquitectura spine-leaf sin bloqueo con bandwidth 1:1',
       'RDMA over Converged Ethernet (RoCE v2) para cargas HPC/AI',
@@ -79,7 +79,7 @@ export const sectoresDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Manufactura',
     subtitulo: 'Producción industrial',
     descripcion: 'Conectividad robusta que habilita automatización avanzada y producción inteligente en tiempo real.',
-    imagenHero: '/assets/sector-manufactura.jpg',
+    imagenHero: '/assets/fondo_3.jpg',
     beneficios: [
       'Latencia ultra-baja (<1ms) para control en tiempo real',
       'Integración con sistemas IoT industriales',
@@ -108,7 +108,7 @@ export const sectoresDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Transporte y logística',
     subtitulo: 'Movilidad conectada',
     descripcion: 'Infraestructura que habilita logística inteligente, flotas conectadas y operaciones optimizadas.',
-    imagenHero: '/assets/sector-transporte.jpg',
+    imagenHero: '/assets/fondo_1.jpg',
     beneficios: [
       'Rastreo GPS en tiempo real',
       'Optimización automática de rutas',
@@ -137,7 +137,7 @@ export const sectoresDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Entretenimiento',
     subtitulo: 'Estadios, arenas y eventos masivos',
     descripcion: 'Infraestructura de alta capacidad para experiencias inmersivas en eventos con miles de asistentes.',
-    imagenHero: '/assets/sector-estadios.jpg',
+    imagenHero: '/assets/fondo_4.jpg',
     beneficios: [
       'Capacidad para 50,000+ usuarios simultáneos',
       'Streaming 4K sin interrupciones',
@@ -170,7 +170,7 @@ export const solucionesDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Proveedores de servicios',
     subtitulo: 'Operadores de cable y telecomunicaciones',
     descripcion: 'Infraestructura escalable para operadores que necesitan ofrecer servicios de banda ancha de alta velocidad.',
-    imagenHero: '/assets/solucion-proveedores.jpg',
+    imagenHero: '/assets/fondo_5.jpg',
     beneficios: [
       'Arquitectura abierta multi-vendor',
       'Reducción de CapEx hasta 35%',
@@ -199,7 +199,7 @@ export const solucionesDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Telecomunicaciones',
     subtitulo: 'Redes móviles de próxima generación',
     descripcion: 'Soluciones 5G standalone y cloud-native para operadores móviles que buscan diferenciación.',
-    imagenHero: '/assets/solucion-5g.jpg',
+    imagenHero: '/assets/fondo_6.jpg',
     beneficios: [
       '5G SA con network slicing',
       'Core cloud-native',
@@ -228,7 +228,7 @@ export const solucionesDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Sector público',
     subtitulo: 'Gobierno, defensa y servicios ciudadanos',
     descripcion: 'Infraestructura segura y confiable para servicios gubernamentales críticos y comunicaciones oficiales.',
-    imagenHero: '/assets/solucion-gobierno.jpg',
+    imagenHero: '/assets/fondo_7.jpg',
     beneficios: [
       'Cumplimiento normativo garantizado',
       'Seguridad nivel gubernamental',
@@ -257,7 +257,7 @@ export const solucionesDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Ciudades inteligentes',
     subtitulo: 'Infraestructura urbana conectada',
     descripcion: 'Plataforma IoT integral para gestión eficiente de servicios urbanos y calidad de vida ciudadana.',
-    imagenHero: '/assets/solucion-smart-city.jpg',
+    imagenHero: '/assets/fondo_10.jpg',
     beneficios: [
       'Plataforma IoT unificada',
       'Reducción de costos operativos urbanos',
@@ -290,7 +290,7 @@ export const nosotrosDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Carreras en AUDITEL',
     subtitulo: 'Únete a nuestro equipo',
     descripcion: 'Construye tu carrera en una empresa que está transformando la conectividad global. Ofrecemos un ambiente innovador, proyectos desafiantes y oportunidades de crecimiento profesional.',
-    imagenHero: '/assets/hero-carreras.jpg',
+    imagenHero: '/assets/fondo_9.jpg',
     beneficios: [
       'Trabajo en proyectos de impacto global',
       'Desarrollo profesional continuo',
@@ -319,7 +319,7 @@ export const nosotrosDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Sostenibilidad',
     subtitulo: 'Compromiso con el planeta',
     descripcion: 'En AUDITEL, la sostenibilidad no es una opción, es una responsabilidad. Trabajamos activamente para reducir nuestro impacto ambiental mientras impulsamos la transformación digital responsable.',
-    imagenHero: '/assets/hero-sostenibilidad.jpg',
+    imagenHero: '/assets/fondo_8.jpg',
     beneficios: [
       '100% energía renovable en operaciones',
       'Reducción del 40% en emisiones desde 2020',
@@ -352,7 +352,7 @@ export const innovacionDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Tecnologías cuánticas',
     subtitulo: 'Física cuántica aplicada',
     descripcion: 'Investigación de frontera en criptografía cuántica y comunicaciones ultra-seguras del futuro.',
-    imagenHero: '/assets/innovacion-cuantica.jpg',
+    imagenHero: '/assets/fondo_5.jpg',
     beneficios: [
       'Seguridad teóricamente irrompible',
       'Detección automática de intercepción',
@@ -381,7 +381,7 @@ export const innovacionDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Redes impulsadas por IA',
     subtitulo: 'Inteligencia artificial aplicada',
     descripcion: 'Redes que aprenden, predicen y se auto-optimizan usando machine learning avanzado.',
-    imagenHero: '/assets/innovacion-ia.jpg',
+    imagenHero: '/assets/fondo_6.jpg',
     beneficios: [
       'Optimización automática de tráfico',
       'Predicción de fallos con 95% precisión',
@@ -410,7 +410,7 @@ export const innovacionDetalle: Record<string, ContenidoPagina> = {
     titulo: 'El camino hacia 6G',
     subtitulo: 'Próxima generación inalámbrica',
     descripcion: 'Investigación en tecnologías terahertz, superficies inteligentes y comunicaciones holográficas.',
-    imagenHero: '/assets/innovacion-6g.jpg',
+    imagenHero: '/assets/fondo_2.jpg',
     beneficios: [
       'Velocidades terabit (1000x más rápido que 5G)',
       'Latencia sub-milisegundo',
@@ -439,7 +439,7 @@ export const innovacionDetalle: Record<string, ContenidoPagina> = {
     titulo: 'Automatización avanzada',
     subtitulo: 'Zero-touch operations',
     descripcion: 'Plataformas que eliminan intervención manual mediante orquestación y automatización completa.',
-    imagenHero: '/assets/innovacion-automatizacion.jpg',
+    imagenHero: '/assets/fondo_8.jpg',
     beneficios: [
       'Despliegue de servicios en <5 minutos',
       'Reducción de errores humanos en 90%',

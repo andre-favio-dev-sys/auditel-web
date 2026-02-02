@@ -353,4 +353,16 @@
       display: none;
     }
   }
+}@layer components {
+  /* Ocultar flechas del hero carousel */
+  .hero-carousel .hero-arrows,
+  .hero-carousel .hero-prev,
+  .hero-carousel .hero-next {
+    display: none !important;
+  }
+
+  /* Opcional: si queda espacio raro, ajusta */
+  .hero-carousel .hero-controls {
+    justify-content: flex-start;
+  }
 }

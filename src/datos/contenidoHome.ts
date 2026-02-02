@@ -45,44 +45,49 @@ export const heroPrincipal: SeccionHero = {
 // ✅ NUEVO: Slides para HeroCarousel (imágenes, sin video)
 export const heroSlides = [
   {
-    pill: "See our latest financial results",
-    eyebrow: "AUDITEL • Corporate updates",
+    pill: "Resultados financieros",
+    eyebrow: "AUDITEL • Actualizaciones corporativas",
     titulo: "Resultados y avances\nAUDITEL Q4",
-    descripcion: "Indicadores clave, crecimiento anual y avances en infraestructura para redes de nueva generación.",
+    descripcion:
+      "Indicadores clave, crecimiento anual y avances en infraestructura para redes de nueva generación.",
     imagenFondo: "/assets/auditel.jpg",
-    linkText: "Find out more"
+    linkText: "Ver más"
   },
   {
-    pill: "Mobile World Congress 2026",
+    pill: "MWC 2026",
     eyebrow: "AUDITEL • Eventos y presencia",
     titulo: "Congreso Mundial\nMóvil 2026",
-    descripcion: "Presentamos innovación en conectividad, automatización y redes impulsadas por IA.",
+    descripcion:
+      "Presentamos innovación en conectividad, automatización y redes impulsadas por IA.",
     imagenFondo: "/assets/estadio.jpg",
-    linkText: "Discover the highlights"
+    linkText: "Ver destacados"
   },
   {
-    pill: "Modern data center networks",
+    pill: "Redes para data centers",
     eyebrow: "Infraestructura • Data centers",
-    titulo: "Modern data centers\nthat supercharge AI",
-    descripcion: "Arquitecturas spine-leaf y conectividad de alto rendimiento para cargas intensivas de IA.",
+    titulo: "Data centers modernos\nque potencian la IA",
+    descripcion:
+      "Arquitecturas spine-leaf y conectividad de alto rendimiento para cargas intensivas de IA.",
     imagenFondo: "/assets/infraestructura_it.jpg",
-    linkText: "Discover the critical role of the network"
+    linkText: "Conocer más"
   },
   {
-    pill: "Autonomous Networks",
+    pill: "Redes autónomas",
     eyebrow: "Innovación • Operaciones",
-    titulo: "Autonomous networks\nat scale",
-    descripcion: "Automatización avanzada para reducir intervención manual y mejorar resiliencia operativa.",
+    titulo: "Redes autónomas\na escala",
+    descripcion:
+      "Automatización avanzada para reducir intervención manual y mejorar resiliencia operativa.",
     imagenFondo: "/assets/automatizacion2.jpg",
-    linkText: "Explore autonomous operations"
+    linkText: "Explorar"
   },
   {
     pill: "AI-RAN",
     eyebrow: "Telecom • Redes móviles",
-    titulo: "AI-RAN\nfor next-gen performance",
-    descripcion: "Optimización inteligente en radio acceso para eficiencia y capacidad en despliegues masivos.",
+    titulo: "AI-RAN\npara rendimiento de nueva generación",
+    descripcion:
+      "Optimización inteligente en radio acceso para eficiencia y capacidad en despliegues masivos.",
     imagenFondo: "/assets/telecomunicacion.jpg",
-    linkText: "Explore AI-RAN"
+    linkText: "Explorar AI-RAN"
   }
 ] as const;
 // Temas destacados (Featured Topics)

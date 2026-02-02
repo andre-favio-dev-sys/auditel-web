@@ -9,30 +9,41 @@ interface Props {
   descripcion?: string;
 }
 
-const { 
-  titulo, 
-  descripcion = 'AUDITEL - Transformando la conectividad del futuro' 
+const {
+  titulo,
+  descripcion = 'AUDITEL - Transformando la conectividad del futuro'
 } = Astro.props;
 ---
 
 <!DOCTYPE html>
 <html lang="es">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content={descripcion}>
-  <title>{titulo} | AUDITEL</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
-<body class="min-h-screen flex flex-col">
-  <Navegacion />
-  
-  <main class="flex-grow">
-    <slot />
-  </main>
-  
-  <PiePagina />
-</body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={descripcion} />
+    <title>{titulo} | AUDITEL</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    <Navegacion />
+
+    <main class="flex-grow">
+      <slot />
+    </main>
+
+    <PiePagina />
+
+    <!-- ✅ Carrusel: se inicializa al final, sin duplicados, sin 404 -->
+    <script type="module">
+      import { initAllHeroCarousels } from "/src/utilidades/heroCarousel.ts";
+      initAllHeroCarousels();
+    </script>
+  </body>
 </html>
