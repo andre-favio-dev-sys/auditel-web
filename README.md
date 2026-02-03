@@ -32,44 +32,61 @@ Build & Deploy: GitHub Actions → Servidor propio
 
 Control de versiones: Git + GitHub
 
-📂 Estructura del proyecto
 Auditel-Web/
 ├── src/
-│   ├── componentes/        # Componentes reutilizables
-│   │   ├── comunes/        # Header, Footer, Botones, Navegación
-│   │   ├── inicio/         # HeroCarousel y secciones del Home
-│   │   └── internos/       # Componentes para páginas internas
+│   ├── componentes/
+│   │   ├── comunes/
+│   │   │   ├── BotonCTA.astro
+│   │   │   ├── Navegacion.astro
+│   │   │   └── PiePagina.astro
+│   │   ├── inicio/
+│   │   │   ├── HeroCarousel.astro
+│   │   │   ├── HeroPrincipal.astro
+│   │   │   ├── TarjetaTema.astro
+│   │   │   ├── TarjetaServicio.astro
+│   │   │   ├── TarjetaNoticia.astro
+│   │   │   └── Estadistica.astro
+│   │   └── internos/
+│   │       ├── HeroInterno.astro
+│   │       ├── SeccionConImagen.astro
+│   │       ├── SeccionLlamada.astro
+│   │       └── TarjetaCaracteristica.astro
 │   │
-│   ├── layouts/            # Layouts base del sitio
+│   ├── layouts/
 │   │   ├── LayoutBase.astro
 │   │   └── LayoutInterno.astro
 │   │
-│   ├── pages/              # Rutas del sitio
+│   ├── pages/
 │   │   ├── index.astro
 │   │   ├── sectores/
 │   │   ├── soluciones/
 │   │   ├── innovacion/
 │   │   ├── nosotros/
-│   │   └── noticias/
+│   │   └── contacto.astro
 │   │
-│   ├── datos/              # Contenido centralizado (TypeScript)
+│   ├── datos/
 │   │   ├── navegacion.ts
 │   │   ├── contenidoHome.ts
 │   │   └── subpaginas.ts
 │   │
 │   ├── estilos/
-│   │   └── global.css      # Tailwind + estilos globales
+│   │   └── global.css
 │   │
 │   └── utilidades/
 │       ├── helpers.ts
-│       └── heroCarousel.ts # Lógica del Hero Carousel
+│       └── heroCarousel.ts
 │
 ├── public/
-│   └── assets/             # Imágenes del sitio
+│   └── assets/
+│       └── (imágenes del sitio)
 │
-└── .github/
-    └── workflows/
-        └── deploy.yml      # CI/CD automático
+├── .github/
+│   └── workflows/
+│       └── deploy.yml
+│
+├── package.json
+├── astro.config.mjs
+└── README.md
 🧠 Principios de arquitectura
 
 El proyecto sigue una separación estricta de responsabilidades:
@@ -198,20 +215,6 @@ Assets: 30+ imágenes
 Líneas de código: ~8,000+
 
 Tiempo de build: ~5 segundos
-
-🔮 Próximos pasos sugeridos
-
-Newsletter en footer
-
-Formulario de contacto funcional
-
-Blog / CMS
-
-Búsqueda global
-
-Modo oscuro
-
-Internacionalización (i18n)
 
 👤 Autor
 
