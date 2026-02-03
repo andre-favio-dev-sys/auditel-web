@@ -32,61 +32,44 @@ Build & Deploy: GitHub Actions → Servidor propio
 
 Control de versiones: Git + GitHub
 
+📂 Estructura del proyecto
 Auditel-Web/
 ├── src/
-│   ├── componentes/
-│   │   ├── comunes/
-│   │   │   ├── BotonCTA.astro
-│   │   │   ├── Navegacion.astro
-│   │   │   └── PiePagina.astro
-│   │   ├── inicio/
-│   │   │   ├── HeroCarousel.astro
-│   │   │   ├── HeroPrincipal.astro
-│   │   │   ├── TarjetaTema.astro
-│   │   │   ├── TarjetaServicio.astro
-│   │   │   ├── TarjetaNoticia.astro
-│   │   │   └── Estadistica.astro
-│   │   └── internos/
-│   │       ├── HeroInterno.astro
-│   │       ├── SeccionConImagen.astro
-│   │       ├── SeccionLlamada.astro
-│   │       └── TarjetaCaracteristica.astro
+│   ├── componentes/        # Componentes reutilizables
+│   │   ├── comunes/        # Header, Footer, Botones, Navegación
+│   │   ├── inicio/         # HeroCarousel y secciones del Home
+│   │   └── internos/       # Componentes para páginas internas
 │   │
-│   ├── layouts/
+│   ├── layouts/            # Layouts base del sitio
 │   │   ├── LayoutBase.astro
 │   │   └── LayoutInterno.astro
 │   │
-│   ├── pages/
+│   ├── pages/              # Rutas del sitio
 │   │   ├── index.astro
 │   │   ├── sectores/
 │   │   ├── soluciones/
 │   │   ├── innovacion/
 │   │   ├── nosotros/
-│   │   └── contacto.astro
+│   │   └── noticias/
 │   │
-│   ├── datos/
+│   ├── datos/              # Contenido centralizado (TypeScript)
 │   │   ├── navegacion.ts
 │   │   ├── contenidoHome.ts
 │   │   └── subpaginas.ts
 │   │
 │   ├── estilos/
-│   │   └── global.css
+│   │   └── global.css      # Tailwind + estilos globales
 │   │
 │   └── utilidades/
 │       ├── helpers.ts
-│       └── heroCarousel.ts
+│       └── heroCarousel.ts # Lógica del Hero Carousel
 │
 ├── public/
-│   └── assets/
-│       └── (imágenes del sitio)
+│   └── assets/             # Imágenes del sitio
 │
-├── .github/
-│   └── workflows/
-│       └── deploy.yml
-│
-├── package.json
-├── astro.config.mjs
-└── README.md
+└── .github/
+    └── workflows/
+        └── deploy.yml      # CI/CD automático
 🧠 Principios de arquitectura
 
 El proyecto sigue una separación estricta de responsabilidades:
@@ -215,6 +198,20 @@ Assets: 30+ imágenes
 Líneas de código: ~8,000+
 
 Tiempo de build: ~5 segundos
+
+🔮 Próximos pasos sugeridos
+
+Newsletter en footer
+
+Formulario de contacto funcional
+
+Blog / CMS
+
+Búsqueda global
+
+Modo oscuro
+
+Internacionalización (i18n)
 
 👤 Autor
 
