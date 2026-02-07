@@ -1,5 +1,5 @@
 ---
-// src/pages/sectores/empresas-criticas.astro
+/* src/pages/sectores/empresas-criticas.astro */
 import LayoutInterno from '../../layouts/LayoutInterno.astro';
 import TarjetaCaracteristica from '../../componentes/internos/TarjetaCaracteristica.astro';
 import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
@@ -16,87 +16,117 @@ const contenido = sectoresDetalle['empresas-criticas'];
   heroDescripcion={contenido.descripcion}
   heroImagen={contenido.imagenHero}
 >
-  <!-- Introducción -->
-  <section class="py-16 lg:py-20 bg-white">
-    <div class="contenedor-estrecho">
-      <p class="text-xl lg:text-2xl text-gray-700 leading-relaxed mb-10">
-        {contenido.descripcion}
-      </p>
+  <!-- 1) Resumen ejecutivo (formato enterprise brief) -->
+  <section class="py-14 lg:py-16 bg-white">
+    <div class="contenedor">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <!-- Columna principal -->
+        <div class="lg:col-span-8">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold mb-5">
+            <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+            Operaciones críticas
+          </div>
 
-      <div class="bg-gradient-to-r from-red-50 to-orange-50 rounded-2xl p-8 lg:p-10">
-        <h3 class="text-2xl font-bold text-gray-900 mb-6">
-          Beneficios críticos
-        </h3>
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {contenido.beneficios.map((beneficio) => (
-            <div class="flex items-start gap-3">
-              <svg class="w-6 h-6 text-red-600 flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-              </svg>
-              <span class="text-gray-700 font-medium">{beneficio}</span>
+          <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 leading-tight">
+            Infraestructura robusta para continuidad operativa
+          </h2>
+
+          <p class="mt-4 text-lg text-slate-700 leading-relaxed">
+            {contenido.descripcion}
+          </p>
+
+          <!-- Highlights (corporativo) -->
+          <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+            <div class="rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-5">
+              <div class="text-sm font-semibold text-slate-600">Disponibilidad</div>
+              <div class="mt-1 text-2xl font-bold text-slate-900">99.999%</div>
+              <div class="mt-1 text-sm text-slate-600">Diseño N+1 / redundancia</div>
             </div>
-          ))}
+            <div class="rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-5">
+              <div class="text-sm font-semibold text-slate-600">Latencia objetivo</div>
+              <div class="mt-1 text-2xl font-bold text-slate-900">&lt; 10ms</div>
+              <div class="mt-1 text-sm text-slate-600">Control y telemetría crítica</div>
+            </div>
+            <div class="rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-5">
+              <div class="text-sm font-semibold text-slate-600">Recuperación</div>
+              <div class="mt-1 text-2xl font-bold text-slate-900">15 min</div>
+              <div class="mt-1 text-sm text-slate-600">MTTR promedio estimado</div>
+            </div>
+          </div>
         </div>
+
+        <!-- Columna lateral (Key benefits estilo ficha) -->
+        <aside class="lg:col-span-4">
+          <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-7">
+            <h3 class="text-lg font-bold text-slate-900 mb-5">
+              Beneficios críticos
+            </h3>
+
+            <ul class="space-y-4">
+              {contenido.beneficios.map((b) => (
+                <li class="flex items-start gap-3">
+                  <span class="mt-0.5 w-8 h-8 rounded-lg bg-slate-50 ring-1 ring-slate-200 flex items-center justify-center flex-shrink-0">
+                    <svg class="w-5 h-5 text-rose-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                  </span>
+                  <span class="text-slate-700 font-medium leading-relaxed">{b}</span>
+                </li>
+              ))}
+            </ul>
+
+            <div class="mt-6 pt-6 border-t border-slate-200">
+              <div class="text-sm font-semibold text-slate-600 mb-2">Áreas típicas</div>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 rounded-full bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-xs font-semibold">Energía</span>
+                <span class="px-3 py-1 rounded-full bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-xs font-semibold">Petróleo &amp; Gas</span>
+                <span class="px-3 py-1 rounded-full bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-xs font-semibold">Minería</span>
+              </div>
+            </div>
+          </div>
+        </aside>
       </div>
     </div>
   </section>
 
-  <!-- El costo de la inactividad (ESTADÍSTICAS DRAMÁTICAS) -->
-  <section class="py-20 bg-gradient-to-br from-red-900 via-orange-900 to-red-900 text-white">
+  <!-- 2) KPI strip (corporativo, no “sección dramática”) -->
+  <section class="py-10 bg-slate-900">
     <div class="contenedor">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl lg:text-4xl font-bold mb-4">
-          El costo de la inactividad
-        </h2>
-        <p class="text-xl text-white/90">
-          Por qué cada segundo cuenta en operaciones críticas
-        </p>
-      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+          <div class="text-xs font-semibold text-white/70 uppercase tracking-wide">Costo por inactividad</div>
+          <div class="mt-2 text-3xl font-bold text-amber-200">$5.6M</div>
+          <div class="mt-2 text-sm text-white/70">Promedio por hora (refinerías)</div>
+        </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
-        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
-          <div class="text-6xl font-bold mb-3 bg-gradient-to-r from-red-300 to-orange-300 bg-clip-text text-transparent">
-            $5.6M
-          </div>
-          <p class="text-lg text-white/90 font-medium">
-            Costo promedio por hora de inactividad en refinerías
-          </p>
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+          <div class="text-xs font-semibold text-white/70 uppercase tracking-wide">Riesgo por obsolescencia</div>
+          <div class="mt-2 text-3xl font-bold text-rose-200">72%</div>
+          <div class="mt-2 text-sm text-white/70">Incidentes vinculados a red legacy</div>
         </div>
-        
-        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
-          <div class="text-6xl font-bold mb-3 bg-gradient-to-r from-orange-300 to-yellow-300 bg-clip-text text-transparent">
-            72%
-          </div>
-          <p class="text-lg text-white/90 font-medium">
-            De incidentes causados por equipos de red obsoletos
-          </p>
-        </div>
-        
-        <div class="bg-white/10 backdrop-blur-sm rounded-2xl p-8 text-center border border-white/20">
-          <div class="text-6xl font-bold mb-3 bg-gradient-to-r from-green-300 to-emerald-300 bg-clip-text text-transparent">
-            15 min
-          </div>
-          <p class="text-lg text-white/90 font-medium">
-            MTTR promedio con infraestructura AUDITEL
-          </p>
+
+        <div class="rounded-2xl bg-white/5 ring-1 ring-white/10 p-6">
+          <div class="text-xs font-semibold text-white/70 uppercase tracking-wide">Recuperación</div>
+          <div class="mt-2 text-3xl font-bold text-emerald-200">15 min</div>
+          <div class="mt-2 text-sm text-white/70">MTTR estimado con AUDITEL</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Características (sin imágenes, más técnico) -->
+  <!-- 3) Capacidades y arquitectura (corporativo, ordenado) -->
   <section class="py-16 lg:py-20 bg-white">
     <div class="contenedor">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
+      <div class="max-w-3xl mx-auto text-center mb-14">
+        <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
           Arquitectura para operaciones críticas
         </h2>
-        <p class="text-xl text-gray-600">
-          Diseñada para entornos donde el fallo no es una opción
+        <p class="text-xl text-slate-600">
+          Diseñada para resiliencia, seguridad y control en tiempo real.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
         {contenido.caracteristicas.map((caracteristica, index) => {
           const iconos = ['escudo', 'chip', 'red'];
           const colores = ['rojo', 'naranja', 'azul'];
@@ -110,111 +140,198 @@ const contenido = sectoresDetalle['empresas-criticas'];
           );
         })}
       </div>
+
+      <!-- Tabla de especificaciones (muy enterprise) -->
+      <div class="mt-14 rounded-2xl ring-1 ring-slate-200 overflow-hidden">
+        <div class="bg-slate-50 px-6 py-4 border-b border-slate-200">
+          <h3 class="text-lg font-bold text-slate-900">Especificaciones técnicas</h3>
+          <p class="text-sm text-slate-600">Parámetros típicos de despliegue en entornos críticos.</p>
+        </div>
+
+        <div class="bg-white">
+          <div class="grid grid-cols-1 md:grid-cols-2">
+            <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-slate-200">
+              <div class="text-sm font-semibold text-slate-600">Redundancia</div>
+              <div class="mt-1 text-slate-900 font-medium">N+1 / N+2 (enlaces y energía)</div>
+            </div>
+            <div class="px-6 py-5 border-b border-slate-200">
+              <div class="text-sm font-semibold text-slate-600">Failover</div>
+              <div class="mt-1 text-slate-900 font-medium">&lt; 50 ms (objetivo de diseño)</div>
+            </div>
+
+            <div class="px-6 py-5 border-b md:border-b-0 md:border-r border-slate-200">
+              <div class="text-sm font-semibold text-slate-600">Protección industrial</div>
+              <div class="mt-1 text-slate-900 font-medium">IP67 / anticorrosión (según escenario)</div>
+            </div>
+            <div class="px-6 py-5">
+              <div class="text-sm font-semibold text-slate-600">Seguridad</div>
+              <div class="mt-1 text-slate-900 font-medium">Segmentación + control ICS/SCADA</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cumplimiento / estándares -->
+      <div class="mt-10 grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-7">
+          <h4 class="text-lg font-bold text-slate-900 mb-3">Cumplimiento y estándares</h4>
+          <ul class="space-y-3 text-slate-700">
+            <li class="flex gap-3">
+              <span class="w-7 h-7 rounded-lg bg-white ring-1 ring-slate-200 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 11c1.657 0 3-1.343 3-3S13.657 5 12 5 9 6.343 9 8s1.343 3 3 3z"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M5 21a7 7 0 0114 0"></path>
+                </svg>
+              </span>
+              <span><strong>ATEX/IECEx</strong> para ambientes explosivos (según requerimiento).</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-7 h-7 rounded-lg bg-white ring-1 ring-slate-200 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                </svg>
+              </span>
+              <span><strong>IEC 61850</strong> para control y automatización en subestaciones.</span>
+            </li>
+            <li class="flex gap-3">
+              <span class="w-7 h-7 rounded-lg bg-white ring-1 ring-slate-200 flex items-center justify-center flex-shrink-0">
+                <svg class="w-4 h-4 text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M12 8v4l3 3"></path>
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+              </span>
+              <span><strong>NERC CIP</strong> como guía de hardening en infra crítica (cuando aplique).</span>
+            </li>
+          </ul>
+        </div>
+
+        <div class="rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm p-7">
+          <h4 class="text-lg font-bold text-slate-900 mb-3">Entregables típicos</h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 font-semibold text-sm">Diseño de red y redundancia</div>
+            <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 font-semibold text-sm">Plan de seguridad ICS</div>
+            <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 font-semibold text-sm">Telemetría + alertamiento</div>
+            <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 font-semibold text-sm">Validación y pruebas</div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Casos extremos (texto + badges, SIN imágenes) -->
-  <section class="py-16 lg:py-20 bg-gradient-to-br from-gray-50 to-orange-50">
-    <div class="contenedor">
-      <div class="text-center mb-16">
-        <h2 class="text-3xl lg:text-4xl font-bold text-gray-900 mb-4">
-          Casos de uso en entornos extremos
-        </h2>
-        <p class="text-xl text-gray-600">
-          Conectividad que resiste lo imposible
+  <!-- 4) Casos de uso (sin botones, solo información) -->
+<section class="py-16 lg:py-20 bg-slate-50">
+  <div class="contenedor">
+    <div class="max-w-3xl mx-auto text-center mb-12">
+      <h2 class="text-3xl lg:text-4xl font-bold text-slate-900 mb-4">
+        Casos de uso
+      </h2>
+      <p class="text-xl text-slate-600">
+        Ejemplos de despliegue con requerimientos críticos.
+      </p>
+    </div>
+
+    <div class="max-w-5xl mx-auto space-y-6">
+      <!-- Caso 1 -->
+      <article class="bg-white rounded-2xl ring-1 ring-slate-200 p-7 lg:p-8">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full bg-blue-50 text-blue-700 ring-1 ring-blue-100 text-xs font-semibold">
+            Plataformas Offshore
+          </span>
+          <span class="px-3 py-1 rounded-full bg-slate-50 text-slate-700 ring-1 ring-slate-200 text-xs font-semibold">
+            Redundancia / Conmutación
+          </span>
+        </div>
+
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">
+          Conectividad en alta mar
+        </h3>
+        <p class="text-slate-700 leading-relaxed mb-5">
+          Plataformas a cientos de kilómetros requieren enlaces redundantes y conmutación automática para mantener el control remoto.
         </p>
-      </div>
 
-      <div class="max-w-5xl mx-auto space-y-8">
-        <!-- Caso 1 -->
-        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-blue-600">
-          <div class="flex items-start gap-6">
-            <div class="flex-shrink-0">
-              <div class="w-16 h-16 bg-gradient-to-br from-blue-500 to-cyan-500 rounded-xl flex items-center justify-center">
-                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
-                </svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <div class="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold mb-3">
-                Plataformas Offshore
-              </div>
-              <h3 class="text-2xl font-bold text-gray-900 mb-3">
-                Conectividad en alta mar
-              </h3>
-              <p class="text-gray-700 mb-4 leading-relaxed">
-                Plataformas petrolíferas a 300km de la costa requieren enlaces satelitales redundantes con conmutación automática. Nuestra solución hybrid (VSAT + LTE marítimo) garantiza control remoto de válvulas críticas incluso en tormentas categoría 5.
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold">Equipos IP67 anticorrosión</span>
-                <span class="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold">Baterías 72 horas</span>
-                <span class="px-4 py-2 bg-blue-50 text-blue-700 rounded-lg text-sm font-semibold">Redundancia N+2</span>
-              </div>
-            </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            IP67 anticorrosión
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            Baterías 72h
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            Redundancia N+2
           </div>
         </div>
+      </article>
 
-        <!-- Caso 2 -->
-        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-green-600">
-          <div class="flex items-start gap-6">
-            <div class="flex-shrink-0">
-              <div class="w-16 h-16 bg-gradient-to-br from-green-500 to-emerald-500 rounded-xl flex items-center justify-center">
-                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
-                </svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <div class="inline-block px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-semibold mb-3">
-                Plantas Solares
-              </div>
-              <h3 class="text-2xl font-bold text-gray-900 mb-3">
-                Gestión de 10,000+ inversores
-              </h3>
-              <p class="text-gray-700 mb-4 leading-relaxed">
-                Parques solares de 500MW+ requieren monitoreo en tiempo real de cada panel. Nuestra red edge computing procesa 2 millones de métricas/segundo localmente, enviando solo alertas críticas al NOC central.
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-green-50 text-green-700 rounded-lg text-sm font-semibold">Fibra óptica redundante</span>
-                <span class="px-4 py-2 bg-green-50 text-green-700 rounded-lg text-sm font-semibold">-40°C a +75°C</span>
-                <span class="px-4 py-2 bg-green-50 text-green-700 rounded-lg text-sm font-semibold">Edge computing local</span>
-              </div>
-            </div>
-          </div>
+      <!-- Caso 2 -->
+      <article class="bg-white rounded-2xl ring-1 ring-slate-200 p-7 lg:p-8">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100 text-xs font-semibold">
+            Plantas Solares
+          </span>
+          <span class="px-3 py-1 rounded-full bg-slate-50 text-slate-700 ring-1 ring-slate-200 text-xs font-semibold">
+            Edge / Telemetría
+          </span>
         </div>
 
-        <!-- Caso 3 -->
-        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-4 border-purple-600">
-          <div class="flex items-start gap-6">
-            <div class="flex-shrink-0">
-              <div class="w-16 h-16 bg-gradient-to-br from-purple-500 to-pink-500 rounded-xl flex items-center justify-center">
-                <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
-                </svg>
-              </div>
-            </div>
-            <div class="flex-1">
-              <div class="inline-block px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold mb-3">
-                Subestaciones Eléctricas
-              </div>
-              <h3 class="text-2xl font-bold text-gray-900 mb-3">
-                Control SCADA crítico
-              </h3>
-              <p class="text-gray-700 mb-4 leading-relaxed">
-                Subestaciones de transmisión de 500kV requieren control remoto con latencia 10ms. Protocolos IEC 61850 sobre red determinística garantizan operación de breakers en tiempo real durante fallas de grid.
-              </p>
-              <div class="flex flex-wrap gap-3">
-                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-semibold">Latencia <10ms</span>
-                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-semibold">IEC 61850 nativo</span>
-                <span class="px-4 py-2 bg-purple-50 text-purple-700 rounded-lg text-sm font-semibold">NERC CIP compliant</span>
-              </div>
-            </div>
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">
+          Gestión de 10,000+ inversores
+        </h3>
+        <p class="text-slate-700 leading-relaxed mb-5">
+          Monitoreo en tiempo real con edge computing para procesar métricas localmente y reportar solo alertas relevantes.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            Fibra redundante
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            -40°C a +75°C
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            Edge local
           </div>
         </div>
-      </div>
+      </article>
+
+      <!-- Caso 3 -->
+      <article class="bg-white rounded-2xl ring-1 ring-slate-200 p-7 lg:p-8">
+        <div class="flex flex-wrap items-center gap-2 mb-4">
+          <span class="px-3 py-1 rounded-full bg-violet-50 text-violet-700 ring-1 ring-violet-100 text-xs font-semibold">
+            Subestaciones Eléctricas
+          </span>
+          <span class="px-3 py-1 rounded-full bg-slate-50 text-slate-700 ring-1 ring-slate-200 text-xs font-semibold">
+            ICS / SCADA
+          </span>
+        </div>
+
+        <h3 class="text-2xl font-bold text-slate-900 mb-3">
+          Control SCADA crítico
+        </h3>
+        <p class="text-slate-700 leading-relaxed mb-5">
+          Redes determinísticas y protocolos industriales para accionar equipos críticos con baja latencia y alta confiabilidad.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            Latencia &lt; 10ms
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            IEC 61850
+          </div>
+          <div class="px-4 py-3 rounded-xl bg-slate-50 ring-1 ring-slate-200 text-slate-700 text-sm font-semibold">
+            Hardening
+          </div>
+        </div>
+      </article>
+
+      <p class="text-sm text-slate-500 text-center pt-2">
+        *Contenido demostrativo. Los parámetros pueden variar según el escenario y el diseño final.
+      </p>
     </div>
-  </section>
+  </div>
+</section>
+
 
   <!-- CTA final -->
   <SeccionLlamada

@@ -1,0 +1,99 @@
+---
+// src/pages/noticias/detalle.astro
+import LayoutBase from '../../layouts/LayoutBase.astro';
+
+const slug = Astro.url.searchParams.get('slug') ?? '';
+
+const noticias = [
+  {
+    slug: 'comunicaciones-cuanticas',
+    fecha: '15 de enero, 2026',
+    categoria: 'Innovación',
+    titulo: 'AUDITEL presenta avances en comunicaciones cuánticas',
+    extracto: 'Nueva tecnología de distribución de claves cuánticas alcanza récord de distancia en pruebas de campo.',
+    imagen: '/assets/noticia_1.jpg',
+    contenido: [
+      'AUDITEL anunció resultados de pruebas de campo enfocadas en comunicaciones cuánticas y seguridad aplicada.',
+      'Los ensayos validaron estabilidad, resiliencia y un marco de adopción progresiva para entornos críticos.',
+      'Esta línea de innovación refuerza la estrategia de conectividad segura para infraestructura digital.'
+    ]
+  },
+  {
+    slug: 'plataforma-open-ran',
+    fecha: '28 de diciembre, 2025',
+    categoria: 'Tecnología',
+    titulo: 'Lanzamiento de plataforma Open RAN',
+    extracto: 'Nueva solución de radio acceso abierto compatible con múltiples vendors reduce costos operativos en 35%.',
+    imagen: '/assets/noticia_4.jpg',
+    contenido: [
+      'AUDITEL presentó una plataforma Open RAN orientada a interoperabilidad multi-vendor y eficiencia operativa.',
+      'La arquitectura permite escalar capacidad, agilizar despliegues y optimizar operación con automatización.',
+      'La adopción se prevé progresiva en escenarios urbanos y zonas de crecimiento acelerado.'
+    ]
+  },
+];
+
+const noticia = noticias.find((n) => n.slug === slug);
+
+// ✅ fallback seguro (NUNCA 500)
+const data = noticia ?? {
+  slug: slug || 'noticia',
+  fecha: '—',
+  categoria: 'Noticias',
+  titulo: 'Detalle de noticia',
+  extracto: 'Esta es una plantilla de detalle. Aquí irá el contenido completo de la noticia seleccionada.',
+  imagen: '/assets/auditel.jpg',
+  contenido: [
+    'Este es un contenido de ejemplo para la plantilla.',
+    'Cuando selecciones una noticia válida, aquí se mostrará su contenido.'
+  ]
+};
+---
+
+<LayoutBase titulo={`${data.titulo} | AUDITEL`} descripcion={data.extracto}>
+  <section class="bg-gradient-to-r from-blue-600 to-cyan-600 text-white py-16">
+    <div class="contenedor">
+      <div class="max-w-4xl mx-auto">
+        <a href="/noticias" class="inline-flex items-center gap-2 text-white/90 hover:text-white transition-colors">
+          <span aria-hidden="true">←</span> Volver a noticias
+        </a>
+
+        <div class="mt-6">
+          <div class="flex flex-wrap items-center gap-3 text-sm text-white/85">
+            <span>{data.fecha}</span>
+            <span class="inline-block px-3 py-1 bg-white/15 backdrop-blur-sm rounded-full font-semibold">
+              {data.categoria}
+            </span>
+          </div>
+
+          <h1 class="mt-4 text-4xl lg:text-5xl font-bold leading-tight">
+            {data.titulo}
+          </h1>
+
+          <p class="mt-4 text-white/90 text-lg leading-relaxed">
+            {data.extracto}
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-10 bg-white">
+    <div class="contenedor-estrecho">
+      <div class="rounded-2xl overflow-hidden shadow-lg">
+        <img
+          src={data.imagen}
+          alt={data.titulo}
+          class="w-full h-[320px] md:h-[420px] object-cover"
+          loading="eager"
+        />
+      </div>
+
+      <article class="mt-10 space-y-5 text-gray-800">
+        {data.contenido.map((p) => (
+          <p class="leading-relaxed">{p}</p>
+        ))}
+      </article>
+    </div>
+  </section>
+</LayoutBase>

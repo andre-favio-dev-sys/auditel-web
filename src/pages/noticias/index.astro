@@ -9,15 +9,15 @@ const noticias = [
     titulo: 'AUDITEL presenta avances en comunicaciones cuánticas',
     extracto: 'Nueva tecnología de distribución de claves cuánticas alcanza récord de distancia en pruebas de campo.',
     imagen: '/assets/noticia_1.jpg',
-    slug: '#'
+    slug: 'comunicaciones-cuanticas'
   },
   {
     fecha: '10 de enero, 2026',
-    categoria: 'Smart Cities',
+    categoria: 'Ciudades inteligentes',
     titulo: 'Alianza estratégica para ciudades inteligentes',
     extracto: 'Colaboración con gobiernos municipales para desplegar infraestructura 5G en 20 ciudades.',
     imagen: '/assets/noticia_2.jpg',
-    slug: '#'
+    slug: 'ciudades-inteligentes'
   },
   {
     fecha: '5 de enero, 2026',
@@ -25,7 +25,7 @@ const noticias = [
     titulo: 'Compromiso con energía renovable',
     extracto: 'AUDITEL alcanza 100% de operaciones con energía limpia a nivel global.',
     imagen: '/assets/noticia_3.jpg',
-    slug: '#'
+    slug: 'energia-renovable'
   },
   {
     fecha: '28 de diciembre, 2025',
@@ -33,7 +33,7 @@ const noticias = [
     titulo: 'Lanzamiento de plataforma Open RAN',
     extracto: 'Nueva solución de radio acceso abierto compatible con múltiples vendors reduce costos operativos en 35%.',
     imagen: '/assets/noticia_4.jpg',
-    slug: '#'
+    slug: 'plataforma-open-ran'
   },
   {
     fecha: '20 de diciembre, 2025',
@@ -41,7 +41,7 @@ const noticias = [
     titulo: 'Premiados por innovación en IA para redes',
     extracto: 'Reconocimiento internacional por soluciones de machine learning aplicado a optimización de tráfico.',
     imagen: '/assets/noticia_5.jpg',
-    slug: '#'
+    slug: 'premio-ia-redes'
   },
   {
     fecha: '15 de diciembre, 2025',
@@ -49,7 +49,7 @@ const noticias = [
     titulo: 'Nuevo datacenter hyperscale en Latinoamérica',
     extracto: 'Inauguración de instalación de 50MW con arquitectura spine-leaf escalable a 100,000 servidores.',
     imagen: '/assets/noticia_6.jpg',
-    slug: '#'
+    slug: 'datacenter-hyperscale'
   },
   {
     fecha: '8 de diciembre, 2025',
@@ -57,7 +57,7 @@ const noticias = [
     titulo: 'Certificación FIPS 140-3 para productos gubernamentales',
     extracto: 'Línea completa de equipos certificados para uso en agencias federales y defensa.',
     imagen: '/assets/noticia_7.jpg',
-    slug: '#'
+    slug: 'certificacion-fips'
   },
   {
     fecha: '1 de diciembre, 2025',
@@ -65,15 +65,15 @@ const noticias = [
     titulo: 'Avances en comunicaciones terahertz para 6G',
     extracto: 'Laboratorio alcanza transmisión exitosa a 300 GHz con throughput de 1 Tbps en distancias cortas.',
     imagen: '/assets/noticia_8.jpg',
-    slug: '#'
+    slug: 'terahertz-6g'
   },
   {
     fecha: '25 de noviembre, 2025',
-    categoria: 'Partners',
+    categoria: 'Alianzas',
     titulo: 'Colaboración con universidades líderes en 5G',
     extracto: 'Programa conjunto de investigación con 15 instituciones académicas en 3 continentes.',
     imagen: '/assets/noticia_9.jpg',
-    slug: '#'
+    slug: 'universidades-5g'
   }
 ];
 ---
@@ -121,12 +121,14 @@ const noticias = [
               <p class="text-gray-600 mb-4 leading-relaxed">
                 {noticia.extracto}
               </p>
+
+              <!--  Enlace a plantilla estable (NO dinámico) -->
               <a 
-                href={noticia.slug}
+                href={`/noticias/detalle?slug=${encodeURIComponent(noticia.slug)}`}
                 class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all"
               >
                 Leer más
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path>
                 </svg>
               </a>

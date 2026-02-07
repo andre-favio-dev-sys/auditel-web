@@ -199,19 +199,6 @@ Líneas de código: ~8,000+
 
 Tiempo de build: ~5 segundos
 
-🔮 Próximos pasos sugeridos
-
-Newsletter en footer
-
-Formulario de contacto funcional
-
-Blog / CMS
-
-Búsqueda global
-
-Modo oscuro
-
-Internacionalización (i18n)
 
 👤 Autor
 

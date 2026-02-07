@@ -8,39 +8,24 @@ interface Props {
   colorAccento?: 'azul' | 'morado' | 'verde' | 'naranja' | 'rojo';
 }
 
-const { 
+const {
   icono = 'rayo',
-  titulo, 
+  titulo,
   descripcion,
   colorAccento = 'azul'
 } = Astro.props;
 
-const colores = {
-  azul: {
-    fondo: 'from-blue-500 to-cyan-500',
-    hover: 'hover:shadow-blue-200',
-    borde: 'hover:border-blue-300'
-  },
-  morado: {
-    fondo: 'from-purple-500 to-pink-500',
-    hover: 'hover:shadow-purple-200',
-    borde: 'hover:border-purple-300'
-  },
-  verde: {
-    fondo: 'from-green-500 to-emerald-500',
-    hover: 'hover:shadow-green-200',
-    borde: 'hover:border-green-300'
-  },
-  naranja: {
-    fondo: 'from-orange-500 to-amber-500',
-    hover: 'hover:shadow-orange-200',
-    borde: 'hover:border-orange-300'
-  },
-  rojo: {
-    fondo: 'from-red-500 to-rose-500',
-    hover: 'hover:shadow-red-200',
-    borde: 'hover:border-red-300'
-  }
+/**
+ * Paleta corporativa SUAVE:
+ * - nada de gradientes fuertes en fondos
+ * - acentos controlados solo en barra + icono
+ */
+const acentos = {
+  azul:    { icon: 'text-blue-600',    barra: 'bg-blue-500',    ring: 'ring-blue-100/70',    hoverRing: 'hover:ring-blue-200/70' },
+  morado:  { icon: 'text-purple-600',  barra: 'bg-purple-500',  ring: 'ring-purple-100/70',  hoverRing: 'hover:ring-purple-200/70' },
+  verde:   { icon: 'text-emerald-600', barra: 'bg-emerald-500', ring: 'ring-emerald-100/70', hoverRing: 'hover:ring-emerald-200/70' },
+  naranja: { icon: 'text-amber-600',   barra: 'bg-amber-500',   ring: 'ring-amber-100/70',   hoverRing: 'hover:ring-amber-200/70' },
+  rojo:    { icon: 'text-rose-600',    barra: 'bg-rose-500',    ring: 'ring-rose-100/70',    hoverRing: 'hover:ring-rose-200/70' }
 };
 
 const iconos = {
@@ -52,24 +37,28 @@ const iconos = {
   grafico: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z'
 };
 
-const colorActual = colores[colorAccento];
+const a = acentos[colorAccento];
 ---
 
-<article class={`bg-white rounded-2xl p-8 border border-gray-100 ${colorActual.hover} ${colorActual.borde} transition-all duration-300 ease-in-out hover:shadow-xl group`}>
-  <!-- Icono -->
-  <div class={`w-16 h-16 bg-gradient-to-br ${colorActual.fondo} rounded-xl flex items-center justify-center mb-6 transform group-hover:scale-110 transition-transform duration-300`}>
-    <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d={iconos[icono]}></path>
-    </svg>
+<article class={`bg-white rounded-2xl p-8 border border-slate-200/70 shadow-sm ring-1 ring-transparent ${a.hoverRing} hover:shadow-lg transition-all duration-300`}>
+  <!-- Acento superior -->
+  <div class={`h-1 w-12 rounded-full ${a.barra} mb-6 opacity-90`}></div>
+
+  <div class="flex items-start gap-4">
+    <!-- Icono corporativo suave -->
+    <div class={`w-12 h-12 rounded-xl bg-slate-50 ring-1 ${a.ring} flex items-center justify-center flex-shrink-0`}>
+      <svg class={`w-6 h-6 ${a.icon}`} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d={iconos[icono]}></path>
+      </svg>
+    </div>
+
+    <div>
+      <h3 class="text-lg font-semibold text-slate-900 mb-2">
+        {titulo}
+      </h3>
+      <p class="text-slate-600 leading-relaxed">
+        {descripcion}
+      </p>
+    </div>
   </div>
-  
-  <!-- Título -->
-  <h3 class="text-xl font-bold text-gray-900 mb-4 group-hover:text-blue-600 transition-colors">
-    {titulo}
-  </h3>
-  
-  <!-- Descripción -->
-  <p class="text-gray-600 leading-relaxed">
-    {descripcion}
-  </p>
 </article>

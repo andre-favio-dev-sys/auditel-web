@@ -39,7 +39,7 @@ export const sectores: Sector[] = [
     titulo: "Manufactura",
     subtitulo: "Producción industrial",
     descripcion: "Conectividad que impulsa la automatización y eficiencia en procesos productivos modernos.",
-    imagen: "/assets/sector-manufactura.jpg",
+    imagen: "/assets/Manufactura.jpg",
     caracteristicas: [
       "Conectividad industrial",
       "Bajo tiempo de latencia",
@@ -51,7 +51,7 @@ export const sectores: Sector[] = [
     titulo: "Entretenimiento",
     subtitulo: "Estadios y eventos masivos",
     descripcion: "Redes de alto desempeño para experiencias inmersivas en eventos de gran escala.",
-    imagen: "/assets/sector-entretenimiento.jpg",
+    imagen: "/assets/estadio.jpg",
     caracteristicas: [
       "Capacidad masiva de usuarios",
       "Experiencias interactivas",
@@ -63,7 +63,7 @@ export const sectores: Sector[] = [
     titulo: "Transporte y logística",
     subtitulo: "Movilidad conectada",
     descripcion: "Infraestructura que habilita la logística inteligente y el transporte del futuro.",
-    imagen: "/assets/sector-transporte.jpg",
+    imagen: "/assets/movilidad_inteligente.jpg",
     caracteristicas: [
       "Seguimiento en tiempo real",
       "Conectividad vehicular",
@@ -81,6 +81,7 @@ export const categoriasServicio = [
   {
     titulo: "Proveedores de nube",
     descripcion: "Infraestructura cloud avanzada",
+    // Si NO tienes esta página, cámbialo por una que sí exista o elimínalo del menú/lista
     enlace: "/soluciones/proveedores-nube"
   },
   {
