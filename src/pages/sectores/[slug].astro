@@ -1,0 +1,192 @@
+---
+// src/pages/sectores/[slug].astro
+import LayoutInterno from '../../layouts/LayoutInterno.astro';
+import { sectores } from '../../datos/sectores';
+import GridCategorias from '../../componentes/internos/GridCategorias.astro';
+import SeccionLlamada from '../../componentes/internos/SeccionLlamada.astro';
+
+// Generar rutas estáticas para cada sector
+export function getStaticPaths() {
+  return sectores.map((sector) => ({
+    params: { slug: sector.id }
+  }));
+}
+
+const { slug } = Astro.params;
+const sector = sectores.find((s) => s.id === slug);
+
+// Fallback: si no existe, usar el primer sector
+const data = sector ?? sectores[0];
+
+// Sectores relacionados (excluyendo el actual)
+const relacionados = sectores
+  .filter((s) => s.id !== data.id)
+  .slice(0, 3);
+---
+
+<LayoutInterno
+  titulo={`${data.titulo} | AUDITEL`}
+  descripcion={data.descripcion}
+  heroTitulo={data.titulo}
+  heroSubtitulo={data.subtitulo}
+  heroDescripcion={data.descripcion}
+  heroImagen={data.imagen}
+>
+  <!-- Breadcrumb -->
+  <section class="py-6 bg-white border-b border-gray-200">
+    <div class="contenedor">
+      <nav class="text-sm text-gray-600">
+        <a href="/" class="hover:text-blue-600 transition-colors">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/sectores" class="hover:text-blue-600 transition-colors">Sectores</a>
+        <span class="mx-2">/</span>
+        <span class="text-gray-900 font-semibold">{data.titulo}</span>
+      </nav>
+    </div>
+  </section>
+
+  <!-- Contenido Principal -->
+  <section class="py-20 bg-white">
+    <div class="contenedor">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        <!-- Columna principal -->
+        <div class="lg:col-span-8">
+          <div class="prose prose-lg max-w-none">
+            <h2 class="text-3xl font-bold text-gray-900 mb-6">
+              Descripción del sector
+            </h2>
+            
+            <p class="text-lg text-gray-700 leading-relaxed mb-8">
+              {data.descripcion}
+            </p>
+
+            <div class="bg-blue-50 border-l-4 border-blue-600 p-6 my-8">
+              <h3 class="text-xl font-bold text-gray-900 mb-4">
+                Características clave
+              </h3>
+              <ul class="space-y-3">
+                {data.caracteristicas.map((caracteristica) => (
+                  <li class="flex items-start gap-3">
+                    <svg class="w-6 h-6 text-blue-600 mt-0.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span class="text-gray-700 font-medium">{caracteristica}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <h3 class="text-2xl font-bold text-gray-900 mb-4 mt-12">
+              Soluciones especializadas
+            </h3>
+            
+            <p class="text-gray-700 leading-relaxed mb-6">
+              En AUDITEL ofrecemos soluciones diseñadas específicamente para los desafíos únicos de {data.titulo.toLowerCase()}. 
+              Nuestra infraestructura garantiza conectividad confiable, segura y escalable que impulsa la transformación digital.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+              <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                  </svg>
+                </div>
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Seguridad avanzada</h4>
+                <p class="text-gray-600">Protección integral para datos y operaciones críticas</p>
+              </div>
+
+              <div class="bg-white border border-gray-200 rounded-xl p-6 hover:shadow-lg transition-shadow">
+                <div class="w-12 h-12 bg-cyan-100 rounded-lg flex items-center justify-center mb-4">
+                  <svg class="w-6 h-6 text-cyan-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                  </svg>
+                </div>
+                <h4 class="text-lg font-bold text-gray-900 mb-2">Alto rendimiento</h4>
+                <p class="text-gray-600">Infraestructura optimizada para máxima eficiencia</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Sidebar -->
+        <aside class="lg:col-span-4">
+          <div class="sticky top-24 space-y-8">
+            <!-- Información rápida -->
+            <div class="bg-gray-50 rounded-xl p-6 border border-gray-200">
+              <h3 class="text-lg font-bold text-gray-900 mb-4">
+                Información rápida
+              </h3>
+              <div class="space-y-3 text-sm">
+                <div>
+                  <span class="font-semibold text-gray-900">Sector:</span>
+                  <span class="text-gray-700 ml-2">{data.titulo}</span>
+                </div>
+                <div>
+                  <span class="font-semibold text-gray-900">Categoría:</span>
+                  <span class="text-gray-700 ml-2">{data.subtitulo}</span>
+                </div>
+              </div>
+              
+              <div class="mt-6 pt-6 border-t border-gray-200">
+                <a
+                  href="/contacto"
+                  class="block w-full bg-blue-600 text-white text-center px-6 py-3 rounded-lg font-semibold hover:bg-blue-700 transition-colors"
+                >
+                  Contactar experto
+                </a>
+              </div>
+            </div>
+
+            <!-- Recursos relacionados -->
+            <div class="bg-white rounded-xl p-6 border border-gray-200">
+              <h3 class="text-lg font-bold text-gray-900 mb-4">
+                Recursos relacionados
+              </h3>
+              <div class="space-y-3">
+                <a href="/soluciones" class="block text-sm text-blue-600 hover:text-blue-700 font-medium">
+                  → Ver todas las soluciones
+                </a>
+                <a href="/innovacion" class="block text-sm text-blue-600 hover:text-blue-700 font-medium">
+                  → Innovación y tecnología
+                </a>
+                <a href="/noticias" class="block text-sm text-blue-600 hover:text-blue-700 font-medium">
+                  → Últimas noticias
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sectores relacionados -->
+  {relacionados.length > 0 && (
+    <section class="py-20 bg-gray-50">
+      <div class="contenedor">
+        <h2 class="text-3xl font-bold text-gray-900 mb-12">
+          Otros sectores
+        </h2>
+        
+        <GridCategorias 
+          categorias={relacionados.map((s) => ({
+            titulo: s.titulo,
+            descripcion: s.descripcion,
+            imagen: s.imagen,
+            enlace: `/sectores/${s.id}`
+          }))}
+          columnas={3}
+        />
+      </div>
+    </section>
+  )}
+
+  <!-- CTA Final -->
+  <SeccionLlamada 
+    titulo="¿Listo para transformar tu sector?"
+    descripcion="Descubre cómo nuestras soluciones especializadas pueden impulsar tu industria"
+    textoBoton="Hablar con un experto"
+    enlaceBoton="/contacto"
+  />
+</LayoutInterno>

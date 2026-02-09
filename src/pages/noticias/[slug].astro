@@ -1,0 +1,160 @@
+---
+// src/pages/noticias/[slug].astro
+import LayoutBase from '../../layouts/LayoutBase.astro';
+import {
+  noticias,
+  getNoticiaBySlug,
+  getUltimasNoticias
+} from '../../datos/noticias';
+
+// 🔑 Astro SSG - genera rutas estáticas
+export function getStaticPaths() {
+  return noticias.map((n) => ({
+    params: { slug: n.slug }
+  }));
+}
+
+const { slug } = Astro.params;
+const noticia = getNoticiaBySlug(slug || '');
+
+// Si no existe, usa la primera noticia como fallback
+const data = noticia ?? noticias[0];
+const relacionadas = getUltimasNoticias(data.slug, 3);
+---
+
+<LayoutBase titulo={`${data.titulo} | AUDITEL`} descripcion={data.extracto}>
+  <!-- Hero -->
+  <section class="bg-slate-950 text-white">
+    <div class="contenedor py-12 lg:py-14">
+      <nav class="text-sm text-white/75">
+        <a href="/" class="hover:text-white transition-colors">Inicio</a>
+        <span class="mx-2">/</span>
+        <a href="/noticias" class="hover:text-white transition-colors">Noticias</a>
+        <span class="mx-2">/</span>
+        <span class="text-white/90">{data.categoria}</span>
+      </nav>
+
+      <div class="mt-6 max-w-4xl">
+        <div class="flex flex-wrap items-center gap-3 text-sm text-white/80">
+          <span class="inline-flex items-center px-3 py-1 rounded-full bg-white/10 ring-1 ring-white/15 font-semibold">
+            {data.categoria}
+          </span>
+          <span>{data.fecha}</span>
+          <span aria-hidden="true">•</span>
+          <span>{data.autor ?? 'AUDITEL'}</span>
+          <span aria-hidden="true">•</span>
+          <span>{data.lecturaMin ?? 4} min lectura</span>
+        </div>
+
+        <h1 class="mt-4 text-4xl lg:text-5xl font-bold leading-tight">
+          {data.titulo}
+        </h1>
+
+        <p class="mt-4 text-white/80 text-lg leading-relaxed">
+          {data.extracto}
+        </p>
+
+        {data.tags?.length ? (
+          <div class="mt-6 flex flex-wrap gap-2">
+            {data.tags.map((t) => (
+              <span class="px-3 py-1 rounded-full bg-white/10 ring-1 ring-white/15 text-xs font-semibold text-white/85">
+                {t}
+              </span>
+            ))}
+          </div>
+        ) : null}
+
+        <div class="mt-8">
+          <a href="/noticias" class="inline-flex items-center gap-2 text-white/85 hover:text-white transition-colors">
+            <span aria-hidden="true">←</span> Volver a noticias
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contenido -->
+  <section class="py-10 bg-white">
+    <div class="contenedor grid grid-cols-1 lg:grid-cols-12 gap-10">
+      <!-- Columna principal -->
+      <div class="lg:col-span-8">
+        <div class="rounded-2xl overflow-hidden ring-1 ring-slate-200 shadow-sm">
+          <img
+            src={data.imagen}
+            alt={data.titulo}
+            class="w-full h-[320px] md:h-[420px] object-cover"
+            loading="eager"
+          />
+        </div>
+
+        <article class="mt-10 space-y-5 text-slate-800">
+          {data.contenido.map((p) => (
+            <p class="leading-relaxed text-[17px]">{p}</p>
+          ))}
+        </article>
+      </div>
+
+      <!-- Sidebar -->
+      <aside class="lg:col-span-4">
+        <div class="rounded-2xl bg-slate-50 ring-1 ring-slate-200 p-7">
+          <div class="flex items-center justify-between">
+            <h2 class="text-lg font-bold text-slate-900">Resumen ejecutivo</h2>
+            <span class="text-xs font-semibold text-slate-500">AUDITEL</span>
+          </div>
+
+          {data.puntosClave?.length ? (
+            <ul class="mt-5 space-y-3">
+              {data.puntosClave.map((x) => (
+                <li class="flex items-start gap-3">
+                  <svg class="w-5 h-5 text-sky-700 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                  </svg>
+                  <span class="text-slate-700">{x}</span>
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="mt-5 text-slate-600">—</p>
+          )}
+
+          <div class="mt-7 pt-7 border-t border-slate-200">
+            <h3 class="text-sm font-bold text-slate-900 mb-3">Información</h3>
+            <div class="space-y-2 text-sm text-slate-600">
+              <p><span class="font-semibold text-slate-800">Categoría:</span> {data.categoria}</p>
+              <p><span class="font-semibold text-slate-800">Fecha:</span> {data.fecha}</p>
+              <p><span class="font-semibold text-slate-800">Lectura:</span> {data.lecturaMin ?? 4} min</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Más noticias -->
+        <div class="mt-8 rounded-2xl bg-white ring-1 ring-slate-200 p-7">
+          <h2 class="text-lg font-bold text-slate-900 mb-5">Más noticias</h2>
+          <div class="space-y-4">
+            {relacionadas.map((n) => (
+              <a href={`/noticias/${n.slug}`} class="flex items-start gap-4 group">
+                <div class="w-16 h-14 rounded-xl overflow-hidden ring-1 ring-slate-200 bg-slate-100 flex-shrink-0">
+                  <img
+                    src={n.imagen}
+                    alt={n.titulo}
+                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="min-w-0">
+                  <p class="text-xs text-slate-500">{n.fecha}</p>
+                  <p class="text-sm font-bold text-slate-900 leading-snug group-hover:text-sky-700 transition-colors line-clamp-2">
+                    {n.titulo}
+                  </p>
+                  <p class="text-xs text-slate-600 mt-1 line-clamp-2">
+                    {n.extracto}
+                  </p>
+                </div>
+              </a>
+            ))}
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</LayoutBase>

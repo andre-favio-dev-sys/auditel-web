@@ -1,81 +1,7 @@
 ---
 // src/pages/noticias/index.astro
 import LayoutBase from '../../layouts/LayoutBase.astro';
-
-const noticias = [
-  {
-    fecha: '15 de enero, 2026',
-    categoria: 'Innovación',
-    titulo: 'AUDITEL presenta avances en comunicaciones cuánticas',
-    extracto: 'Nueva tecnología de distribución de claves cuánticas alcanza récord de distancia en pruebas de campo.',
-    imagen: '/assets/noticia_1.jpg',
-    slug: 'comunicaciones-cuanticas'
-  },
-  {
-    fecha: '10 de enero, 2026',
-    categoria: 'Ciudades inteligentes',
-    titulo: 'Alianza estratégica para ciudades inteligentes',
-    extracto: 'Colaboración con gobiernos municipales para desplegar infraestructura 5G en 20 ciudades.',
-    imagen: '/assets/noticia_2.jpg',
-    slug: 'ciudades-inteligentes'
-  },
-  {
-    fecha: '5 de enero, 2026',
-    categoria: 'Sostenibilidad',
-    titulo: 'Compromiso con energía renovable',
-    extracto: 'AUDITEL alcanza 100% de operaciones con energía limpia a nivel global.',
-    imagen: '/assets/noticia_3.jpg',
-    slug: 'energia-renovable'
-  },
-  {
-    fecha: '28 de diciembre, 2025',
-    categoria: 'Tecnología',
-    titulo: 'Lanzamiento de plataforma Open RAN',
-    extracto: 'Nueva solución de radio acceso abierto compatible con múltiples vendors reduce costos operativos en 35%.',
-    imagen: '/assets/noticia_4.jpg',
-    slug: 'plataforma-open-ran'
-  },
-  {
-    fecha: '20 de diciembre, 2025',
-    categoria: 'Reconocimientos',
-    titulo: 'Premiados por innovación en IA para redes',
-    extracto: 'Reconocimiento internacional por soluciones de machine learning aplicado a optimización de tráfico.',
-    imagen: '/assets/noticia_5.jpg',
-    slug: 'premio-ia-redes'
-  },
-  {
-    fecha: '15 de diciembre, 2025',
-    categoria: 'Infraestructura',
-    titulo: 'Nuevo datacenter hyperscale en Latinoamérica',
-    extracto: 'Inauguración de instalación de 50MW con arquitectura spine-leaf escalable a 100,000 servidores.',
-    imagen: '/assets/noticia_6.jpg',
-    slug: 'datacenter-hyperscale'
-  },
-  {
-    fecha: '8 de diciembre, 2025',
-    categoria: 'Seguridad',
-    titulo: 'Certificación FIPS 140-3 para productos gubernamentales',
-    extracto: 'Línea completa de equipos certificados para uso en agencias federales y defensa.',
-    imagen: '/assets/noticia_7.jpg',
-    slug: 'certificacion-fips'
-  },
-  {
-    fecha: '1 de diciembre, 2025',
-    categoria: 'Investigación',
-    titulo: 'Avances en comunicaciones terahertz para 6G',
-    extracto: 'Laboratorio alcanza transmisión exitosa a 300 GHz con throughput de 1 Tbps en distancias cortas.',
-    imagen: '/assets/noticia_8.jpg',
-    slug: 'terahertz-6g'
-  },
-  {
-    fecha: '25 de noviembre, 2025',
-    categoria: 'Alianzas',
-    titulo: 'Colaboración con universidades líderes en 5G',
-    extracto: 'Programa conjunto de investigación con 15 instituciones académicas en 3 continentes.',
-    imagen: '/assets/noticia_9.jpg',
-    slug: 'universidades-5g'
-  }
-];
+import { noticias } from '../../datos/noticias';
 ---
 
 <LayoutBase 
@@ -96,23 +22,27 @@ const noticias = [
     </div>
   </section>
 
-  <!-- Grid de noticias -->
+  <!-- Grid -->
   <section class="py-20 bg-white">
     <div class="contenedor">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
         {noticias.map((noticia) => (
           <article class="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300">
-            <!-- Imagen -->
-            <div class="relative h-48 bg-gradient-to-br from-blue-500 to-cyan-500">
-              <div class="absolute inset-0 bg-cover bg-center" style={`background-image: url('${noticia.imagen}');`}></div>
+            <div class="relative h-48 bg-slate-100">
+              <img
+                src={noticia.imagen}
+                alt={noticia.titulo}
+                class="absolute inset-0 w-full h-full object-cover"
+                loading="lazy"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-slate-900/30 to-transparent"></div>
               <div class="absolute top-4 left-4">
-                <span class="inline-block px-3 py-1 bg-white/90 backdrop-blur-sm text-blue-600 text-xs font-semibold rounded-full">
+                <span class="inline-block px-3 py-1 bg-white/90 backdrop-blur-sm text-blue-700 text-xs font-semibold rounded-full">
                   {noticia.categoria}
                 </span>
               </div>
             </div>
 
-            <!-- Contenido -->
             <div class="p-6">
               <p class="text-sm text-gray-500 mb-3">{noticia.fecha}</p>
               <h3 class="text-xl font-bold text-gray-900 mb-3 leading-tight">
@@ -122,10 +52,9 @@ const noticias = [
                 {noticia.extracto}
               </p>
 
-              <!--  Enlace a plantilla estable (NO dinámico) -->
               <a 
-                href={`/noticias/detalle?slug=${encodeURIComponent(noticia.slug)}`}
-                class="inline-flex items-center gap-2 text-blue-600 font-semibold hover:gap-3 transition-all"
+                href={`/noticias/${noticia.slug}`}
+                class="inline-flex items-center gap-2 text-blue-700 font-semibold hover:gap-3 transition-all"
               >
                 Leer más
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
