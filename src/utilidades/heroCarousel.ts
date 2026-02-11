@@ -80,7 +80,7 @@ function initHeroCarousel(root: El) {
   const start = () => {
     stop();
     // autoplay opcional (puedes cambiar 7000 o apagarlo comentando start())
-    timer = window.setInterval(() => go(index + 1), 7000);
+    timer = window.setInterval(() => go(index + 1), 5000);
   };
 
   // Click en pills

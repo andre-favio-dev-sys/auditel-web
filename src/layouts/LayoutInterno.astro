@@ -10,6 +10,8 @@ interface Props {
   heroSubtitulo?: string;
   heroDescripcion?: string;
   heroImagen?: string;
+  imagen?: string; // Para SEO/Open Graph
+  tipo?: 'website' | 'article';
 }
 
 const { 
@@ -18,11 +20,18 @@ const {
   heroTitulo,
   heroSubtitulo,
   heroDescripcion,
-  heroImagen
+  heroImagen,
+  imagen,
+  tipo
 } = Astro.props;
 ---
 
-<LayoutBase titulo={titulo} descripcion={descripcion}>
+<LayoutBase 
+  titulo={titulo} 
+  descripcion={descripcion}
+  imagen={imagen || heroImagen}
+  tipo={tipo}
+>
   <HeroInterno 
     titulo={heroTitulo}
     subtitulo={heroSubtitulo}
